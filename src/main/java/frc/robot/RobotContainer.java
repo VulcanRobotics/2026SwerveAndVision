@@ -23,6 +23,7 @@ import frc.robot.commands.DriveCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.vision.Vision;
+import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
@@ -93,8 +94,14 @@ public class RobotContainer {
         vision =
             new Vision(
                 drive::addVisionMeasurement,
-                new VisionIOPhotonVision(camera0Name, robotToCamera0),
-                new VisionIOPhotonVision(camera1Name, robotToCamera1));
+                new VisionIOPhotonVision(
+                    VisionConstants.cameraNameFL, VisionConstants.robotToCameraFL),
+                new VisionIOPhotonVision(
+                    VisionConstants.cameraNameBL, VisionConstants.robotToCameraBL),
+                new VisionIOPhotonVision(
+                    VisionConstants.cameraNameBR, VisionConstants.robotToCameraBR),
+                new VisionIOPhotonVision(
+                    VisionConstants.cameraNameFR, VisionConstants.robotToCameraFR));
         break;
 
       case SIM:
@@ -115,8 +122,22 @@ public class RobotContainer {
         vision = // new Vision(drive::addVisionMeasurement);
             new Vision(
                 drive::addVisionMeasurement,
-                new VisionIOPhotonVisionSim(camera0Name, robotToCamera0, drive::getPose),
-                new VisionIOPhotonVisionSim(camera1Name, robotToCamera1, drive::getPose));
+                new VisionIOPhotonVisionSim(
+                    VisionConstants.cameraNameFL,
+                    VisionConstants.robotToCameraFL,
+                    driveSimulation::getSimulatedDriveTrainPose),
+                new VisionIOPhotonVisionSim(
+                    VisionConstants.cameraNameBL,
+                    VisionConstants.robotToCameraBL,
+                    driveSimulation::getSimulatedDriveTrainPose),
+                new VisionIOPhotonVisionSim(
+                    VisionConstants.cameraNameBR,
+                    VisionConstants.robotToCameraBR,
+                    driveSimulation::getSimulatedDriveTrainPose),
+                new VisionIOPhotonVisionSim(
+                    VisionConstants.cameraNameFR,
+                    VisionConstants.robotToCameraFR,
+                    driveSimulation::getSimulatedDriveTrainPose));
 
         break;
 
