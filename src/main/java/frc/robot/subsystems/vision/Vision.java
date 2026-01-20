@@ -100,6 +100,10 @@ public class Vision extends SubsystemBase {
                 || Math.abs(observation.pose().getZ())
                     > maxZError // Must have realistic Z coordinate
 
+                // Reject if past Max Distance
+                || observation.pose().getTranslation().getNorm()
+                    > VisionConstants.MAX_DETECTION_DIST
+
                 // Must be within the field boundaries
                 || observation.pose().getX() < 0.0
                 || observation.pose().getX() > aprilTagLayout.getFieldLength()
