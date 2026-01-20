@@ -10,7 +10,7 @@ package frc.robot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import org.ironmaple.simulation.SimulatedArena;
-// import org.ironmaple.simulation.seasonspecific.rebuilt2026.*;
+import org.ironmaple.simulation.seasonspecific.rebuilt2026.*;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -143,7 +143,17 @@ public class Robot extends LoggedRobot {
 
   /** This function is called once when the robot is first started up. */
   @Override
-  public void simulationInit() {}
+  public void simulationInit() {
+    System.out.println("********* simulationInit");
+
+    // This doesn't seem to work - creates a different instance of SimulationArena
+    // SimulatedArena.overrideInstance(new Arena2026Rebuilt(false));
+
+    Arena2026Rebuilt arena2026 = (Arena2026Rebuilt) SimulatedArena.getInstance();
+    arena2026.setEfficiencyMode(false);
+
+    SimulatedArena.getInstance().resetFieldForAuto();
+  }
 
   /** This function is called periodically whilst in simulation. */
   @Override
