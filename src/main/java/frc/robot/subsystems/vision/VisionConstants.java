@@ -33,8 +33,8 @@ public class VisionConstants {
 
   // SIMULATED - Camera Properties - OV2311 2MP - 50 FPS
   // Only used in VisionIOPhotonVisionSim for initial design
-  public static int CAMERA_PX_WIDTH = 640;
-  public static int CAMERA_PX_HEIGHT = 480;
+  public static int CAMERA_PX_WIDTH = 800;
+  public static int CAMERA_PX_HEIGHT = 600;
   public static double HORZ_FOV_RAD = 75.0 * Math.PI / 180.0;
   public static double CAMERA_PX_ERROR_MEAN = 0.4;
   public static double CAMERA_PX_ERROR_STD = 0.1;
@@ -103,5 +103,8 @@ public class VisionConstants {
       Double.POSITIVE_INFINITY; // No rotation data available
 
   // Settings to Improve Simulation Realism
-  public static double MAX_DETECTION_DIST = 6; // Meters - Set based on In Lab Testing
+  public static double MIN_TARGET_AREA = 0.05; // Percent - Match Contour Filtering
+  public static double MAX_DETECTION_DIST_800_600 = 6.0; // Meters - Set based on In Lab Testing
+  public static double MAX_DETECTION_DIST_640_480 = 5.0; // Meters - Set based on In Lab Testing
+  public static double MAX_DETECTION_DIST_320_240 = 4.0; // Meters - Set based on In Lab Testing
 }
