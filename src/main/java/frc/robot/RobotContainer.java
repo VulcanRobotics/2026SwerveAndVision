@@ -20,8 +20,10 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.ShooterCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.simulation.OpposingRobotSimulation;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
@@ -118,6 +120,7 @@ public class RobotContainer {
                 new VisionIOPhotonVisionSim(camera0Name, robotToCamera0, drive::getPose),
                 new VisionIOPhotonVisionSim(camera1Name, robotToCamera1, drive::getPose));
 
+        OpposingRobotSimulation.startOpponentRobotSimulations();
         break;
 
       default:
@@ -200,7 +203,7 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
-    // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
+    controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
   }
 
   /**
@@ -227,6 +230,8 @@ public class RobotContainer {
     Logger.recordOutput(
         "FieldSimulation/FuelOnField",
         SimulatedArena.getInstance().getGamePiecesArrayByType("Fuel"));
+    Logger.recordOutput(
+        "FieldSimulation/OpponentRobotPositions", OpposingRobotSimulation.getOpponentRobotPoses());
   }
 
   /* public void UseVision(boolean use_vision) {
