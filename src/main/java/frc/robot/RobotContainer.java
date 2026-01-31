@@ -10,7 +10,6 @@ package frc.robot;
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
-import frc.robot.commands.ShooterCommands.*;
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -21,8 +20,11 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.ShooterCommands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.shooter.ShooterIOReal;
+import frc.robot.subsystems.shooter.ShooterIOSim;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
@@ -84,7 +86,7 @@ public class RobotContainer {
                 new VisionIOPhotonVision(
                     VisionConstants.cameraNameFR, VisionConstants.robotToCameraFR));
 
-        shooterSubsystem = new ShooterSubsystem();
+        shooterSubsystem = new ShooterSubsystem(new ShooterIOReal());
         break;
 
       case SIM:
@@ -121,7 +123,7 @@ public class RobotContainer {
                     VisionConstants.cameraNameFR,
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
-            shooterSubsystem = new ShooterSubsystem();
+        shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
         break;
 
       default:
@@ -137,7 +139,7 @@ public class RobotContainer {
 
         // (Use same number of dummy implementations as the real robot)
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
-        shooterSubsystem = new ShooterSubsystem();
+        shooterSubsystem = new ShooterSubsystem(null);
         break;
     }
 
@@ -203,10 +205,9 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
+    driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
 
-
-                
-    operatorController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+    driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
