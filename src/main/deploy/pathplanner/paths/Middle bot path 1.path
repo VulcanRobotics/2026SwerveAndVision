@@ -1,0 +1,95 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.5,
+        "y": 4.0
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.6620968700475438,
+        "y": 3.951717140451664
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 0.5072242476851856,
+        "y": 6.096482928240741
+      },
+      "prevControl": {
+        "x": 0.6505176504629633,
+        "y": 6.377820891203704
+      },
+      "nextControl": {
+        "x": 0.38749159315493165,
+        "y": 5.861403430701488
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 0.5072242476851856,
+        "y": 3.828654875578704
+      },
+      "prevControl": {
+        "x": 0.5022378472222228,
+        "y": 5.355543185763889
+      },
+      "nextControl": {
+        "x": 0.5181288467340996,
+        "y": 0.4895518615479242
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.0984466145833336,
+        "y": 0.6546797598379634
+      },
+      "prevControl": {
+        "x": 0.5622714843750005,
+        "y": 0.6412296006944456
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 2,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 8.0,
+    "maxAngularVelocity": 300.0,
+    "maxAngularAcceleration": 600.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 91.08092418666095
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -0.4969903367897382
+  },
+  "useDefaultConstraints": false
+}

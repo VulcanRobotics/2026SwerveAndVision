@@ -11,6 +11,7 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.commands.PathPlannerAuto;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.GenericHID;
@@ -18,16 +19,19 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.ShooterCommands;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.intake.IntakeIOSim;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.simulation.OpposingRobotSimulation;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
+import java.util.HashMap;
+import java.util.Map;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.ironmaple.simulation.seasonspecific.rebuilt2026.*;
@@ -46,12 +50,16 @@ public class RobotContainer {
   private SwerveDriveSimulation driveSimulation = null;
 
   private final Vision vision;
+  private IntakeSubsystem intakeSubsystem;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
+
+  private final Map<Command, String> commandToName = new HashMap<>();
+  private String selectedAutoName = "None";
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -120,6 +128,8 @@ public class RobotContainer {
                 new VisionIOPhotonVisionSim(camera0Name, robotToCamera0, drive::getPose),
                 new VisionIOPhotonVisionSim(camera1Name, robotToCamera1, drive::getPose));
 
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
+        // drive.resetOdometry(new Pose2d(3.5, 4.0, new Rotation2d()));
         OpposingRobotSimulation.startOpponentRobotSimulations();
         break;
 
@@ -143,8 +153,31 @@ public class RobotContainer {
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
+    // Default option
+    // Command doNothing = null; // or new InstantCommand()
+    // autoChooser.addDefaultOption("None", doNothing);
+    // commandToName.put(doNothing, "Do Nothing");
+
+    // Add every PathPlanner .auto file by name
+    for (String name : AutoBuilder.getAllAutoNames()) {
+      Command cmd = AutoBuilder.buildAuto(name);
+      autoChooser.addOption(name, cmd);
+      commandToName.put(cmd, name);
+    }
+
+    // Track selection changes
+    autoChooser.onChange(
+        cmd -> {
+          selectedAutoName = commandToName.getOrDefault(cmd, "Unknown");
+          Logger.recordOutput("Auto/SelectedName", selectedAutoName);
+          Pose2d autoStartPose = new PathPlannerAuto(selectedAutoName).getStartingPose();
+          if (autoStartPose != null) {
+            drive.resetOdometry(autoStartPose);
+          }
+        });
+
     // Set up SysId routines
-    autoChooser.addOption(
+    /* autoChooser.addOption(
         "Drive Wheel Radius Characterization", DriveCommands.wheelRadiusCharacterization(drive));
     autoChooser.addOption(
         "Drive Simple FF Characterization", DriveCommands.feedforwardCharacterization(drive));
@@ -158,6 +191,7 @@ public class RobotContainer {
         "Drive SysId (Dynamic Forward)", drive.sysIdDynamic(SysIdRoutine.Direction.kForward));
     autoChooser.addOption(
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
+    */
 
     // Configure the button bindings
     configureButtonBindings();
@@ -203,7 +237,9 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
-    controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
+    controller
+        .rightTrigger()
+        .whileTrue(ShooterCommands.ShootFuel(driveSimulation, intakeSubsystem));
   }
 
   /**
@@ -212,6 +248,10 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
+    // Set the pose to the start of the auto
+    // Pose2d autoStartPose = new PathPlannerAuto(selectedAutoName).getStartingPose();
+    // drive.resetOdometry(autoStartPose);
+
     return autoChooser.get();
   }
 

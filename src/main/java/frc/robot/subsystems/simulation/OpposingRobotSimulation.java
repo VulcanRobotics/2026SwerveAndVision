@@ -14,20 +14,32 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.XboxController;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.function.Supplier;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SelfControlledSwerveDriveSimulation;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
 import org.ironmaple.utils.FieldMirroringUtils;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 public class OpposingRobotSimulation extends SubsystemBase {
   /* OLD METHOD: If an opponent robot is not on the field, it is placed in a queening position for performance. */
@@ -58,6 +70,13 @@ public class OpposingRobotSimulation extends SubsystemBase {
   private final int id;
 
   // private PathPlannerPath autoPath;
+  // Set up auto menu
+  private final LoggedDashboardChooser<Command> pathChooser =
+      new LoggedDashboardChooser<>("Path Choices");
+
+  // Optional: track selected name
+  private final Map<Command, String> cmdToName = new IdentityHashMap<>();
+  private String selectedPathName = "None";
 
   /* The drivetrain configuration for the opponent robots in the maple-sim simulation. */
   private static final DriveTrainSimulationConfig DRIVETRAIN_CONFIG =
@@ -86,12 +105,12 @@ public class OpposingRobotSimulation extends SubsystemBase {
       instances[0] = new OpposingRobotSimulation(0);
       // Builds the behavior chooser for the first AI robot
       instances[0].configureRobot(
-          new XboxController(2), PathPlannerPath.fromPathFile("opponent robot cycle path 0"));
+          new XboxController(2)); // , PathPlannerPath.fromPathFile("opponent robot cycle path 0"));
 
       // Same of the following:
       instances[1] = new OpposingRobotSimulation(1);
       instances[1].configureRobot(
-          new XboxController(3), PathPlannerPath.fromPathFile("opponent robot cycle path 1"));
+          new XboxController(3)); // , PathPlannerPath.fromPathFile("opponent robot cycle path 1"));
 
       // instances[2] = new OpposingRobotSimulation(2);
       // instances[2].configureRobot(new XboxController(4));
@@ -127,17 +146,8 @@ public class OpposingRobotSimulation extends SubsystemBase {
     SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation.getDriveTrainSimulation());
   }
 
-  public void configureRobot(XboxController joystick, PathPlannerPath path) {
-    // this.autoPath = path;
-
-    SendableChooser<Command> behaviorChooser = new SendableChooser<>();
-
-    // PathPlannerAuto thisAuto = new PathPlannerAuto("Auto 1");
-
-    // Set up auto menu
-    // LoggedDashboardChooser<Command> autoChooser =
-    //    new LoggedDashboardChooser<>("Opp " + id + " Auto Choices",
-    // AutoBuilder.buildAutoChooser());
+  public void configureRobot(XboxController joystick) {
+    // SendableChooser<Command> behaviorChooser = new SendableChooser<>();
 
     // Supplier to disable the robot: sets the robot's pose to the queening position and stops its
     // movement
@@ -151,34 +161,52 @@ public class OpposingRobotSimulation extends SubsystemBase {
                                 new ChassisSpeeds(), new Translation2d(), false, false)))
                 .ignoringDisable(true);
 
-    // The option for the robot to perform an Auto
-    behaviorChooser.setDefaultOption("Follow Path", opponentRobotFollowPath(path));
+    pathChooser.addDefaultOption("Disable", disable.get());
+    cmdToName.put(disable.get(), "Disable");
 
-    // The option for manual joystick control of the robot
-    behaviorChooser.addOption("Joystick Drive", joystickDrive(joystick));
+    pathChooser.addOption("Joystick Drive", joystickDrive(joystick));
+    cmdToName.put(joystickDrive(joystick), "Joystick Drive");
 
-    // The option to disable the robot
-    behaviorChooser.addOption("Disable", disable.get());
+    for (String pathName : listDeployedPathPlannerPaths()) {
+      try {
+        PathPlannerPath path = PathPlannerPath.fromPathFile(pathName);
+        Command cmd = opponentRobotFollowPath(path);
+        pathChooser.addOption(pathName, cmd);
+        cmdToName.put(cmd, pathName);
+      } catch (Exception e) {
+        // If a file is malformed or can't be loaded, skip it
+        System.out.println("Failed to load path '" + pathName + "': " + e.getMessage());
+      }
+    }
+
+    pathChooser.onChange(
+        cmd -> {
+          selectedPathName = cmdToName.getOrDefault(cmd, "Unknown");
+          Logger.recordOutput("Path/SelectedName", selectedPathName);
+
+          try {
+            PathPlannerPath path = PathPlannerPath.fromPathFile(selectedPathName);
+            Optional<Pose2d> pathStartPose = path.getStartingHolonomicPose();
+            instances[this.id].driveSimulation.setSimulationWorldPose(pathStartPose.get());
+          } catch (Exception e) {
+            // If a file is malformed or can't be loaded, skip it
+            System.out.println("Failed to load path '" + selectedPathName + "': " + e.getMessage());
+          }
+        });
 
     // Schedule the selected command when another behavior is chosen
-    behaviorChooser.onChange((Command::schedule));
+    // behaviorChooser.onChange((Command::schedule));
 
     // Schedule the command when teleop mode is enabled
-    RobotModeTriggers.teleop()
-        .onTrue(Commands.runOnce(() -> behaviorChooser.getSelected().schedule()));
+    RobotModeTriggers.teleop().onTrue(Commands.runOnce(() -> pathChooser.get().schedule()));
 
-    RobotModeTriggers.autonomous()
-        .onTrue(Commands.runOnce(() -> behaviorChooser.getSelected().schedule()));
-    // .onTrue(Commands.runOnce(() -> thisAuto.schedule()));
+    RobotModeTriggers.autonomous().onTrue(Commands.runOnce(() -> pathChooser.get().schedule()));
 
     // Disable the robot when the user robot is disabled
     RobotModeTriggers.disabled().onTrue(disable.get());
 
-    // Display the behavior chooser on the dashboard for the user to select the desired robot
-    // behavior
-    SmartDashboard.putData("OtherRobots/Alliance Bot " + id + " Behavior", behaviorChooser);
-
-    // SmartDashboard.putData("OpposingRobots/Opponent Robot " + id + " Auto", autoChooser);
+    SmartDashboard.putData(
+        "OtherRobots/Alliance Bot " + id + " Behavior", pathChooser.getSendableChooser());
   }
 
   private Command joystickDrive(XboxController joystick) {
@@ -270,5 +298,37 @@ public class OpposingRobotSimulation extends SubsystemBase {
         .equals(DriverStation.Alliance.Blue), */
         this // OpposingRobotSimulaton is a subsystem, so the command uses it as a requirement
         );
+  }
+
+  /** Returns path names in the format PathPlannerPath.fromPathFile expects (no ".path"). */
+  private static List<String> listDeployedPathPlannerPaths() {
+    Path deploy = Filesystem.getDeployDirectory().toPath();
+
+    // Try common locations
+    List<Path> roots =
+        List.of(deploy.resolve("pathplanner").resolve("paths"), deploy.resolve("pathplanner"));
+
+    Set<String> results = new TreeSet<>();
+
+    for (Path root : roots) {
+      if (!Files.isDirectory(root)) continue;
+
+      try {
+        Files.walk(root)
+            .filter(p -> Files.isRegularFile(p))
+            .filter(p -> p.getFileName().toString().endsWith(".path"))
+            .forEach(
+                p -> {
+                  // Make name relative to root, strip extension, use forward slashes
+                  Path rel = root.relativize(p);
+                  String name = rel.toString().replace('\\', '/');
+                  name = name.substring(0, name.length() - ".path".length());
+                  results.add(name);
+                });
+      } catch (IOException ignored) {
+      }
+    }
+
+    return new ArrayList<>(results);
   }
 }
