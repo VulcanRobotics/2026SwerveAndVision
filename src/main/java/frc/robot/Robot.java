@@ -54,6 +54,9 @@ public class Robot extends LoggedRobot {
       case SIM:
         // Running a physics simulator, log to NT
         Logger.addDataReceiver(new NT4Publisher());
+        // This sets the ramps to be passable (works when setting this in the Robot constructor, not SimulationInit).
+        SimulatedArena.overrideInstance(new Arena2026Rebuilt(false));
+
         break;
 
       case REPLAY:
