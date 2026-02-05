@@ -28,4 +28,8 @@ public final class Constants {
     /** Replaying from a log file. */
     REPLAY
   }
+
+  public static class Turret {
+    public static double motorAngleThreshold = 0.01;
+  }
 }
