@@ -21,8 +21,12 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.ShooterCommands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.shooter.ShooterIOReal;
+import frc.robot.subsystems.shooter.ShooterIOSim;
+import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -52,13 +56,15 @@ public class RobotContainer {
   private SwerveDriveSimulation driveSimulation = null;
 
   private final Vision vision;
+  private final ShooterSubsystem shooterSubsystem;
 
   private final Kicker kicker;
   private final Spindexer spindexer;
 
 
   // Controller
-  private final CommandXboxController controller = new CommandXboxController(0);
+  private final CommandXboxController driverController = new CommandXboxController(0);
+  private final CommandXboxController operatorController = new CommandXboxController(1);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -86,29 +92,6 @@ public class RobotContainer {
                 new SpindexerIOReal());
 
 
-        // The ModuleIOTalonFXS implementation provides an example implementation for
-        // TalonFXS controller connected to a CANdi with a PWM encoder. The
-        // implementations
-        // of ModuleIOTalonFX, ModuleIOTalonFXS, and ModuleIOSpark (from the Spark
-        // swerve
-        // template) can be freely intermixed to support alternative hardware
-        // arrangements.
-        // Please see the AdvantageKit template documentation for more information:
-        // https://docs.advantagekit.org/getting-started/template-projects/talonfx-swerve-template#custom-module-implementations
-        //
-        // drive =
-        // new Drive(
-        // new GyroIOPigeon2(),
-        // new ModuleIOTalonFXS(TunerConstants.FrontLeft),
-        // new ModuleIOTalonFXS(TunerConstants.FrontRight),
-        // new ModuleIOTalonFXS(TunerConstants.BackLeft),
-        // new ModuleIOTalonFXS(TunerConstants.BackRight));
-
-        // vision =
-        //     new Vision(
-        //         drive::addVisionMeasurement,
-        //         new VisionIOLimelight(camera0Name, drive::getRotation),
-        //         new VisionIOLimelight(camera1Name, drive::getRotation));
         vision =
             new Vision(
                 drive::addVisionMeasurement,
@@ -120,6 +103,8 @@ public class RobotContainer {
                     VisionConstants.cameraNameBR, VisionConstants.robotToCameraBR),
                 new VisionIOPhotonVision(
                     VisionConstants.cameraNameFR, VisionConstants.robotToCameraFR));
+
+        shooterSubsystem = new ShooterSubsystem(new ShooterIOReal());
         break;
 
       case SIM:
@@ -159,6 +144,7 @@ public class RobotContainer {
                     
         kicker = new Kicker(new KickerIOSim());
         spindexer = new Spindexer(new SpindexerIOSim());
+        shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
         break;
 
       default:
@@ -177,6 +163,7 @@ public class RobotContainer {
         kicker = new Kicker(new KickerIO() {});
         spindexer = new Spindexer(new SpindexerIO() {});
 
+        shooterSubsystem = new ShooterSubsystem(null);
         break;
     }
 
@@ -214,25 +201,25 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
-            () -> -controller.getLeftY(),
-            () -> -controller.getLeftX(),
-            () -> -controller.getRightX()));
+            () -> -driverController.getLeftY(),
+            () -> -driverController.getLeftX(),
+            () -> -driverController.getRightX()));
 
     // Lock to 0° when A button is held
-    controller
+    driverController
         .a()
         .whileTrue(
             DriveCommands.joystickDriveAtAngle(
                 drive,
-                () -> -controller.getLeftY(),
-                () -> -controller.getLeftX(),
+                () -> -driverController.getLeftY(),
+                () -> -driverController.getLeftX(),
                 () -> Rotation2d.kZero));
 
     // Switch to X pattern when X button is pressed
-    controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
+    driverController.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     // Reset gyro to 0° when B button is pressed
-    controller
+    driverController
         .b()
         .onTrue(
             Commands.runOnce(
@@ -242,7 +229,10 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    controller.rightTrigger().whileTrue(new FeedTurret(kicker, spindexer));
+    controller.leftTrigger().whileTrue(new FeedTurret(kicker, spindexer));
+    driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+
+    driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
