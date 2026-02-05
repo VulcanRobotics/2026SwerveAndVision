@@ -17,6 +17,7 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
@@ -208,6 +209,14 @@ public class RobotContainer {
     driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
+
+    driverController
+        .start()
+        .onTrue(
+            new InstantCommand(
+                () -> {
+                  shooterSubsystem.ApplyPID();
+                }));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

@@ -10,16 +10,16 @@ public class ShooterIOReal implements ShooterIO {
   TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
   double shooterMotorSpeed = 0.0;
-  double shooterMotorVelocity = 0.0;
+  double targetShooterMotorVelocity = 0.0;
 
   public ShooterIOReal() {
     var slot0Configs = motorConfig.Slot0;
-    slot0Configs.kS = 0;
-    slot0Configs.kV = 0;
-    slot0Configs.kA = 0;
-    slot0Configs.kP = 0;
-    slot0Configs.kI = 0;
-    slot0Configs.kD = 0;
+    slot0Configs.kS = shooterKS.get();
+    slot0Configs.kV = shooterKV.get();
+    slot0Configs.kA = shooterKA.get();
+    slot0Configs.kP = shooterKP.get();
+    slot0Configs.kI = shooterKI.get();
+    slot0Configs.kD = shooterKD.get();
 
     shooterMotor.getConfigurator().apply(motorConfig);
   }
@@ -33,12 +33,26 @@ public class ShooterIOReal implements ShooterIO {
   @Override
   public void SetShooterVelocity(double vel) {
     shooterMotor.setControl(new MotionMagicVelocityVoltage(vel / 60));
-    shooterMotorVelocity = vel;
+    targetShooterMotorVelocity = vel;
+  }
+
+  @Override
+  public void ApplyPID() {
+    var slot0Configs = motorConfig.Slot0;
+    slot0Configs.kS = shooterKS.get();
+    slot0Configs.kV = shooterKV.get();
+    slot0Configs.kA = shooterKA.get();
+    slot0Configs.kP = shooterKP.get();
+    slot0Configs.kI = shooterKI.get();
+    slot0Configs.kD = shooterKD.get();
+
+    shooterMotor.getConfigurator().apply(motorConfig);
   }
 
   @Override
   public void updateInputs(ShooterIOInputs inputs) {
     inputs.shooterMotorSpeed = shooterMotorSpeed;
-    inputs.shooterMotorVelocity = shooterMotorVelocity;
+    inputs.targetShooterMotorVelocity = targetShooterMotorVelocity;
+    inputs.shooterMotorVelocity = shooterMotor.getVelocity().getValueAsDouble();
   }
 }

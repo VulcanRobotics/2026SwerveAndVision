@@ -28,4 +28,13 @@ public final class Constants {
     /** Replaying from a log file. */
     REPLAY
   }
+
+  public final class Shooter {
+    public static double shooterKP;
+    public static double shooterKI;
+    public static double shooterKD;
+    public static double shooterKS;
+    public static double shooterKV;
+    public static double shooterKA;
+  }
 }

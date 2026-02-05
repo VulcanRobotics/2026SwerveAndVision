@@ -24,7 +24,7 @@ public class SimShootFuel extends Command {
 
   @Override
   public void initialize() {
-    double vel = shooterSubsystem.GetShooterVelocity() / 60;
+    double vel = shooterSubsystem.GetTargetShooterVelocity() / 60;
 
     SimulatedArena.getInstance()
         .addGamePieceProjectile(
