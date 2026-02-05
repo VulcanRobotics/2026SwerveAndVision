@@ -11,7 +11,6 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.GenericHID;
@@ -21,12 +20,15 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.FeedTurret;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.ShooterIOReal;
 import frc.robot.subsystems.shooter.ShooterIOSim;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.spindexer.*;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -37,12 +39,6 @@ import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.ironmaple.simulation.seasonspecific.rebuilt2026.*;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
-import frc.robot.commands.FeedTurret;
-import frc.robot.subsystems.kicker.*;
-import frc.robot.subsystems.spindexer.*;
-import frc.robot.Constants.Mode;
-
-
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -60,7 +56,6 @@ public class RobotContainer {
 
   private final Kicker kicker;
   private final Spindexer spindexer;
-
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -84,13 +79,8 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight),
                 (robotPose) -> {});
-        kicker = 
-            new Kicker(
-                new KickerIOReal());
-        spindexer = 
-            new Spindexer(
-                new SpindexerIOReal());
-
+        kicker = new Kicker(new KickerIOReal());
+        spindexer = new Spindexer(new SpindexerIOReal());
 
         vision =
             new Vision(
@@ -141,7 +131,7 @@ public class RobotContainer {
                     VisionConstants.cameraNameFR,
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
-                    
+
         kicker = new Kicker(new KickerIOSim());
         spindexer = new Spindexer(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
@@ -229,8 +219,8 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    controller.leftTrigger().whileTrue(new FeedTurret(kicker, spindexer));
-    driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+    driverController.rightTrigger().whileTrue(new FeedTurret(kicker, spindexer));
+    operatorController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
 

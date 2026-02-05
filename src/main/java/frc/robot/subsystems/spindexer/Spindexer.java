@@ -1,9 +1,17 @@
 package frc.robot.subsystems.spindexer;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.littletonrobotics.junction.Logger;
 
 public class Spindexer extends SubsystemBase {
+  private final SpindexerIOInputsAutoLogged inputs = new SpindexerIOInputsAutoLogged();
   private final SpindexerIO io;
+
+  @Override
+  public void periodic() {
+    io.updateInputs(inputs);
+    Logger.processInputs("Spindexer", inputs);
+  }
 
   public Spindexer(SpindexerIO io) {
     this.io = io;

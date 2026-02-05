@@ -17,7 +17,7 @@ public class FeedTurret extends Command {
 
   @Override
   public void execute() {
-    kicker.spinUp();
+    kicker.run();
 
     if (kicker.atSpeed()) {
       spindexer.spin();

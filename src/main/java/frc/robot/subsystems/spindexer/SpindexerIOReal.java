@@ -15,4 +15,9 @@ public class SpindexerIOReal implements SpindexerIO {
   public double getVelocity() {
     return motor.getVelocity().getValue().in(Units.RotationsPerSecond);
   }
+
+  @Override
+  public void updateInputs(SpindexerIOInputs inputs) {
+    inputs.velocityRPM = motor.getVelocity().getValueAsDouble() * 60.0;
+  }
 }
