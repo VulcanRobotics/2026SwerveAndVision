@@ -11,6 +11,7 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.GenericHID;
@@ -32,6 +33,12 @@ import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.ironmaple.simulation.seasonspecific.rebuilt2026.*;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
+import frc.robot.commands.FeedTurret;
+import frc.robot.subsystems.kicker.*;
+import frc.robot.subsystems.spindexer.*;
+import frc.robot.Constants.Mode;
+
+
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -45,6 +52,10 @@ public class RobotContainer {
   private SwerveDriveSimulation driveSimulation = null;
 
   private final Vision vision;
+
+  private final Kicker kicker;
+  private final Spindexer spindexer;
+
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -67,6 +78,13 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight),
                 (robotPose) -> {});
+        kicker = 
+            new Kicker(
+                new KickerIOReal());
+        spindexer = 
+            new Spindexer(
+                new SpindexerIOReal());
+
 
         // The ModuleIOTalonFXS implementation provides an example implementation for
         // TalonFXS controller connected to a CANdi with a PWM encoder. The
@@ -138,7 +156,9 @@ public class RobotContainer {
                     VisionConstants.cameraNameFR,
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
-
+                    
+        kicker = new Kicker(new KickerIOSim());
+        spindexer = new Spindexer(new SpindexerIOSim());
         break;
 
       default:
@@ -154,6 +174,8 @@ public class RobotContainer {
 
         // (Use same number of dummy implementations as the real robot)
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
+        kicker = new Kicker(new KickerIO() {});
+        spindexer = new Spindexer(new SpindexerIO() {});
 
         break;
     }
@@ -219,6 +241,8 @@ public class RobotContainer {
                             new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                     drive)
                 .ignoringDisable(true));
+
+    controller.rightTrigger().whileTrue(new FeedTurret(kicker, spindexer));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
