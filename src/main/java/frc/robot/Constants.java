@@ -30,11 +30,11 @@ public final class Constants {
   }
 
   public final class Shooter {
-    public static double shooterKP;
-    public static double shooterKI;
-    public static double shooterKD;
-    public static double shooterKS;
-    public static double shooterKV;
-    public static double shooterKA;
+    public static double shooterKP = 0;
+    public static double shooterKI = 0;
+    public static double shooterKD = 0;
+    public static double shooterKS = 0.21;
+    public static double shooterKV = 0.113;
+    public static double shooterKA = 0;
   }
 }
