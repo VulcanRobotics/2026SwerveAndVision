@@ -1,5 +1,6 @@
 package frc.robot.subsystems.spindexer;
 
+
 public class SpindexerIOSim implements SpindexerIO {
   private double velocity = 0.0;
 
@@ -9,7 +10,7 @@ public class SpindexerIOSim implements SpindexerIO {
   }
 
   @Override
-  public double getVelocity() {
-    return velocity;
+  public void updateInputs(SpindexerIOInputs inputs) {
+    inputs.velocityRPM = velocity;
   }
 }
