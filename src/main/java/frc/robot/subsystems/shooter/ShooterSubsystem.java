@@ -33,7 +33,7 @@ public class ShooterSubsystem extends SubsystemBase {
   public void periodic() {
     io.updateInputs(shooterInputs);
 
-    SmartDashboard.putNumber("Shooter motor velocity", shooterInputs.shooterMotorVelocity);
+    SmartDashboard.putNumber("Shooter motor velocity", -shooterInputs.shooterMotorVelocity * 60);
     SmartDashboard.putNumber(
         "Target shooter motor velocity", shooterInputs.targetShooterMotorVelocity);
   }

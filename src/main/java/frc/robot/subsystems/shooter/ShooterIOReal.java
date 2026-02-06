@@ -1,11 +1,16 @@
 package frc.robot.subsystems.shooter;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
+import com.ctre.phoenix6.controls.Follower;
+import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 public class ShooterIOReal implements ShooterIO {
   TalonFX shooterMotor = new TalonFX(15);
+  TalonFX followerMotor = new TalonFX(16);
+
+  Follower followerControl = new Follower(15, MotorAlignmentValue.Opposed);
 
   TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
@@ -22,17 +27,21 @@ public class ShooterIOReal implements ShooterIO {
     slot0Configs.kD = shooterKD.get();
 
     shooterMotor.getConfigurator().apply(motorConfig);
+    followerMotor.getConfigurator().apply(motorConfig);
   }
 
   @Override
   public void SetShooterSpeed(double speed) {
     shooterMotor.set(speed);
+    followerMotor.setControl(followerControl);
     shooterMotorSpeed = speed;
   }
 
   @Override
   public void SetShooterVelocity(double vel) {
-    shooterMotor.setControl(new MotionMagicVelocityVoltage(vel / 60));
+    shooterMotor.setControl(
+        new VelocityVoltage(-(vel / 60))); // convert to rps and then half because two motors
+    followerMotor.setControl(followerControl);
     targetShooterMotorVelocity = vel;
   }
 
