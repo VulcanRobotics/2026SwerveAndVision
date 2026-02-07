@@ -4,27 +4,25 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
-// ;import com.google.flatbuffers.Constants;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
-// import frc.robot.subsystems.intake.IntakeIO.IntakeIOInputs;
 
 public class IntakeIOReal implements IntakeIO {
   TalonFX deployMotor = new TalonFX(10);
   TalonFX intakeMotor = new TalonFX(11);
   CANcoder deployEncoder = new CANcoder(5);
   TalonFXConfiguration deploymotorConfig = new TalonFXConfiguration();
-
   double intakeMotorSpeed = 0.0;
   double deployMotorPostion = 0.0;
 
   public IntakeIOReal() {
     var slot0Configs = deploymotorConfig.Slot0;
-    slot0Configs.kS = 0;
-    slot0Configs.kV = 0;
-    slot0Configs.kA = 0;
-    slot0Configs.kP = 0;
-    slot0Configs.kI = 0;
-    slot0Configs.kD = 0;
+    slot0Configs.kS = deployKS.get();
+    slot0Configs.kV = deployKV.get();
+    slot0Configs.kA = deployKA.get();
+    slot0Configs.kP = deployKP.get();
+    slot0Configs.kI = deployKI.get();
+    slot0Configs.kD = deployKD.get();
 
     deployMotor.getConfigurator().apply(deploymotorConfig);
 
@@ -60,6 +58,8 @@ public class IntakeIOReal implements IntakeIO {
 
   @Override
   public void updateInputs(IntakeIOInputs inputs) {
+    SmartDashboard.putNumber(
+        "Intake Deploy Motor Actual Position:", deployMotor.getPosition().getValueAsDouble());
     inputs.intakeMotorSpeed = intakeMotorSpeed;
     inputs.deployMotorPostion = deployMotorPostion;
   }

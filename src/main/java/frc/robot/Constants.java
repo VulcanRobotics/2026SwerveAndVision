@@ -30,7 +30,12 @@ public final class Constants {
   }
 
   public static class Intake {
-
+    public static final double kDeployKP = 0;
+    public static final double kDeployKI = 0;
+    public static final double kDeployKD = 0;
+    public static final double kDeployKS = 0;
+    public static final double kDeployKV = 0;
+    public static final double kDeployKA = 0;
     public static double kDeployEncoderZeroPosition = 0;
     public static double kDeployEncoderToMotorEncoder = 0;
     public static double kDeployMotorAccuracy = 0;
