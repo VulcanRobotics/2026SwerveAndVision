@@ -20,8 +20,8 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.FeedTurret;
 import frc.robot.commands.ShooterCommands.*;
+import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.kicker.*;
@@ -54,8 +54,8 @@ public class RobotContainer {
   private final Vision vision;
   private final ShooterSubsystem shooterSubsystem;
 
-  private final Kicker kicker;
-  private final Spindexer spindexer;
+  private final KickerSubsystem kicker;
+  private final SpindexerSubsystem spindexer;
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -79,8 +79,8 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight),
                 (robotPose) -> {});
-        kicker = new Kicker(new KickerIOReal());
-        spindexer = new Spindexer(new SpindexerIOReal());
+        kicker = new KickerSubsystem(new KickerIOReal());
+        spindexer = new SpindexerSubsystem(new SpindexerIOReal());
 
         vision =
             new Vision(
@@ -132,8 +132,8 @@ public class RobotContainer {
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
 
-        kicker = new Kicker(new KickerIOSim());
-        spindexer = new Spindexer(new SpindexerIOSim());
+        kicker = new KickerSubsystem(new KickerIOSim());
+        spindexer = new SpindexerSubsystem(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
         break;
 
@@ -150,8 +150,8 @@ public class RobotContainer {
 
         // (Use same number of dummy implementations as the real robot)
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
-        kicker = new Kicker(new KickerIO() {});
-        spindexer = new Spindexer(new SpindexerIO() {});
+        kicker = new KickerSubsystem(new KickerIO() {});
+        spindexer = new SpindexerSubsystem(new SpindexerIO() {});
 
         shooterSubsystem = new ShooterSubsystem(null);
         break;

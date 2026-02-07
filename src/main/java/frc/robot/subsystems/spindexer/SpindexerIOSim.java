@@ -1,16 +1,19 @@
 package frc.robot.subsystems.spindexer;
 
+import static edu.wpi.first.units.Units.RPM;
+
+import edu.wpi.first.units.measure.AngularVelocity;
 
 public class SpindexerIOSim implements SpindexerIO {
-  private double velocity = 0.0;
+  private AngularVelocity spindexerMotorVelocity = RPM.of(0);
 
   @Override
-  public void setVoltage(double volts) {
-    velocity = volts * 100;
+  public void SetSpindexerVelocity(AngularVelocity velocity) {
+    spindexerMotorVelocity = velocity;
   }
 
   @Override
   public void updateInputs(SpindexerIOInputs inputs) {
-    inputs.velocityRPM = velocity;
+    inputs.spindexerMotorVelocity = spindexerMotorVelocity;
   }
 }

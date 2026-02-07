@@ -1,13 +1,14 @@
 package frc.robot.subsystems.spindexer;
 
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.Logger;
 
-public class Spindexer extends SubsystemBase {
+public class SpindexerSubsystem extends SubsystemBase {
   private final SpindexerIOInputsAutoLogged inputs = new SpindexerIOInputsAutoLogged();
   private final SpindexerIO io;
 
-  public Spindexer(SpindexerIO io) {
+  public SpindexerSubsystem(SpindexerIO io) {
     this.io = io;
   }
 
@@ -17,11 +18,7 @@ public class Spindexer extends SubsystemBase {
     Logger.processInputs("Spindexer", inputs);
   }
 
-  public void spin() {
-    io.setVoltage(6.0);
-  }
-
-  public void stop() {
-    io.setVoltage(0.0);
+  public void SetSpindexerVelocity(AngularVelocity velocity) {
+    io.SetSpindexerVelocity(velocity);
   }
 }
