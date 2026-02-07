@@ -20,9 +20,15 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.IntakeCommands.EjectIntake;
+import frc.robot.commands.IntakeCommands.RunIntake;
+import frc.robot.commands.IntakeCommands.ToggleIntake;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.intake.IntakeIOReal;
+import frc.robot.subsystems.intake.IntakeIOSim;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.shooter.ShooterIOReal;
 import frc.robot.subsystems.shooter.ShooterIOSim;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
@@ -50,6 +56,7 @@ public class RobotContainer {
 
   private final Vision vision;
   private final ShooterSubsystem shooterSubsystem;
+  private final IntakeSubsystem intakeSubsystem;
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -87,6 +94,7 @@ public class RobotContainer {
                     VisionConstants.cameraNameFR, VisionConstants.robotToCameraFR));
 
         shooterSubsystem = new ShooterSubsystem(new ShooterIOReal());
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOReal());
         break;
 
       case SIM:
@@ -124,6 +132,8 @@ public class RobotContainer {
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
+
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim());
         break;
 
       default:
@@ -140,6 +150,8 @@ public class RobotContainer {
         // (Use same number of dummy implementations as the real robot)
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
         shooterSubsystem = new ShooterSubsystem(null);
+
+        intakeSubsystem = new IntakeSubsystem(null);
         break;
     }
 
@@ -206,6 +218,10 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+
+    driverController.leftBumper().onTrue(new ToggleIntake(intakeSubsystem));
+    driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
+    driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
 

@@ -2,14 +2,16 @@ package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
-
+// ;import com.google.flatbuffers.Constants;
+import frc.robot.Constants;
 // import frc.robot.subsystems.intake.IntakeIO.IntakeIOInputs;
 
 public class IntakeIOReal implements IntakeIO {
   TalonFX deployMotor = new TalonFX(10);
   TalonFX intakeMotor = new TalonFX(11);
-
+  CANcoder deployEncoder = new CANcoder(5);
   TalonFXConfiguration deploymotorConfig = new TalonFXConfiguration();
 
   double intakeMotorSpeed = 0.0;
@@ -25,12 +27,29 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kD = 0;
 
     deployMotor.getConfigurator().apply(deploymotorConfig);
+
+    ZeroEncoder();
+  }
+
+  public void ZeroEncoder() {
+    var offset =
+        deployEncoder.getPosition().getValueAsDouble()
+            - Constants.Intake.kDeployEncoderZeroPosition;
+    deployMotor.setPosition(offset * Constants.Intake.kDeployEncoderZeroPosition);
   }
 
   @Override
-  public void SetDeployMotorPosition(double position) {
-    deployMotor.setControl(new MotionMagicVoltage(position));
-    deployMotorPostion = position;
+  public boolean SetDeployMotorPosition(double position) {
+
+    double actualpos = deployMotor.getPosition().getValueAsDouble();
+
+    if (Math.abs(actualpos - position) <= Constants.Intake.kDeployMotorAccuracy) {
+      return true;
+    } else {
+      deployMotor.setControl(new MotionMagicVoltage(position));
+      deployMotorPostion = position;
+      return false;
+    }
   }
 
   @Override

@@ -16,8 +16,8 @@ public class IntakeSubsystem extends SubsystemBase {
     io.SetIntakeMotorSpeed(speed);
   }
 
-  public void SetDeployMotorPosition(double position) {
-    io.SetDeployMotorPosition(position);
+  public boolean SetDeployMotorPosition(double position) {
+    return io.SetDeployMotorPosition(position);
   }
 
   @Override

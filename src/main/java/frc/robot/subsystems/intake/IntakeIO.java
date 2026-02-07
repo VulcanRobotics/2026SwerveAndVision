@@ -11,7 +11,9 @@ public interface IntakeIO {
     public int numFuel = 0;
   }
 
-  public default void SetDeployMotorPosition(double position) {}
+  public default boolean SetDeployMotorPosition(double position) {
+    return false;
+  }
 
   public default void SetIntakeMotorSpeed(double speed) {}
 

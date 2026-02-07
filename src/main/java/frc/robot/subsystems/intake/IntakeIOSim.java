@@ -8,8 +8,9 @@ public class IntakeIOSim implements IntakeIO {
   private IntakeSimulation intakeSimulation;
 
   @Override
-  public void SetDeployMotorPosition(double position) {
+  public boolean SetDeployMotorPosition(double position) {
     deployMotorPostion = position;
+    return false;
   }
 
   @Override

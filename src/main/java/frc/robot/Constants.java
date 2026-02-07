@@ -31,7 +31,11 @@ public final class Constants {
 
   public static class Intake {
 
-    public double kDeployEncoderZeroPosition = 0;
-
+    public static double kDeployEncoderZeroPosition = 0;
+    public static double kDeployEncoderToMotorEncoder = 0;
+    public static double kDeployMotorAccuracy = 0;
+    public static double kDeployMotorUpPos = 0;
+    public static double kDeployMotorDownPos = 0;
+    public static double kIntakeMotorSpeed = 0;
   }
 }
