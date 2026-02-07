@@ -9,6 +9,7 @@ import org.littletonrobotics.junction.Logger;
 public class IntakeIOSim implements IntakeIO {
 
   private final IntakeSimulation intakeSimulation;
+  private static int PRELOADED_FUEL = 8;
 
   public IntakeIOSim(AbstractDriveTrainSimulation driveTrain) {
     // Here, create the intake simulation with respect to the intake on your real robot
@@ -25,14 +26,10 @@ public class IntakeIOSim implements IntakeIO {
             // The intake can hold up to 1 note
             25);
 
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
-    this.intakeSimulation.addGamePieceToIntake();
+    // Add 8 initial Fuel
+    for (int f=0; f<PRELOADED_FUEL; f++) {
+      this.intakeSimulation.addGamePieceToIntake();
+    }
   }
 
   @Override // Defined by IntakeIO
