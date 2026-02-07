@@ -7,6 +7,8 @@
 
 package frc.robot;
 
+import edu.wpi.first.hal.AllianceStationID;
+import edu.wpi.first.wpilibj.simulation.DriverStationSim;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import org.ironmaple.simulation.SimulatedArena;
@@ -155,8 +157,11 @@ public class Robot extends LoggedRobot {
 
     Arena2026Rebuilt arena2026 = (Arena2026Rebuilt) SimulatedArena.getInstance();
     arena2026.setEfficiencyMode(false);
-
     SimulatedArena.getInstance().resetFieldForAuto();
+
+    // For simulation, always set Alliance to Blue
+    DriverStationSim.setAllianceStationId(AllianceStationID.Blue1);
+    DriverStationSim.notifyNewData();
   }
 
   /** This function is called periodically whilst in simulation. */
