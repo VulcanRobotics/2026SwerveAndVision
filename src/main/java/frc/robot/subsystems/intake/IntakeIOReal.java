@@ -51,6 +51,19 @@ public class IntakeIOReal implements IntakeIO {
   }
 
   @Override
+  public void ApplyPID() {
+    var slot0Configs = deploymotorConfig.Slot0;
+    slot0Configs.kS = deployKS.get();
+    slot0Configs.kV = deployKV.get();
+    slot0Configs.kA = deployKA.get();
+    slot0Configs.kP = deployKP.get();
+    slot0Configs.kI = deployKI.get();
+    slot0Configs.kD = deployKD.get();
+
+    deployMotor.getConfigurator().apply(deploymotorConfig);
+  }
+
+  @Override
   public void SetIntakeMotorSpeed(double speed) {
     intakeMotor.set(speed);
     intakeMotorSpeed = speed;

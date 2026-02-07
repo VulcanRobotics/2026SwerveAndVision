@@ -30,6 +30,8 @@ public interface IntakeIO {
     return false;
   }
 
+  public default void ApplyPID() {}
+
   public default void SetIntakeMotorSpeed(double speed) {}
 
   public default void updateInputs(IntakeIOInputs inputs) {}

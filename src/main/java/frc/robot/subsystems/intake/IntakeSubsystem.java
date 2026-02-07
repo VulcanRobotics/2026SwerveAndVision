@@ -16,6 +16,10 @@ public class IntakeSubsystem extends SubsystemBase {
     io.SetIntakeMotorSpeed(speed);
   }
 
+  public void ApplyPID() {
+    io.ApplyPID();
+  }
+
   public boolean SetDeployMotorPosition(double position) {
     return io.SetDeployMotorPosition(position);
   }
