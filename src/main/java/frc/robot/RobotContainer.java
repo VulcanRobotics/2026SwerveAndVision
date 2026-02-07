@@ -20,18 +20,16 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.ShooterCommands;
+import frc.robot.commands.ShootCommands;
+import frc.robot.commands.ShooterCommands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.intake.IntakeIOSim;
 import frc.robot.subsystems.intake.IntakeSubsystem;
-import frc.robot.subsystems.simulation.OpposingRobotSimulation;
-import frc.robot.commands.ShooterCommands.*;
-import frc.robot.generated.TunerConstants;
-import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.shooter.ShooterIOReal;
 import frc.robot.subsystems.shooter.ShooterIOSim;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.simulation.OpposingRobotSimulation;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -136,6 +134,9 @@ public class RobotContainer {
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
+
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
+        OpposingRobotSimulation.startOpponentRobotSimulations();
         break;
 
       default:
@@ -246,9 +247,9 @@ public class RobotContainer {
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
-    controller
+    driverController
         .rightTrigger()
-        .whileTrue(ShooterCommands.ShootFuel(driveSimulation, intakeSubsystem));
+        .whileTrue(ShootCommands.ShootFuel(driveSimulation, intakeSubsystem));
   }
 
   /**

@@ -19,7 +19,7 @@ import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.ironmaple.simulation.gamepieces.GamePieceProjectile;
 import org.ironmaple.simulation.seasonspecific.rebuilt2026.RebuiltFuelOnFly;
 
-public class ShooterCommands {
+public class ShootCommands {
 
   public static class ShootParams {
     public Rotation2d shootRotation;

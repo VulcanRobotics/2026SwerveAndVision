@@ -27,7 +27,7 @@ public class IntakeIOSim implements IntakeIO {
             25);
 
     // Add 8 initial Fuel
-    for (int f=0; f<PRELOADED_FUEL; f++) {
+    for (int f = 0; f < PRELOADED_FUEL; f++) {
       this.intakeSimulation.addGamePieceToIntake();
     }
   }
