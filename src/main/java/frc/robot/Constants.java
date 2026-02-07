@@ -33,6 +33,7 @@ public final class Constants {
   public static class Kicker {
     public static AngularVelocity kKickerVelocity;
     public static double kKickerVelocityThreshold;
+
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
@@ -43,5 +44,12 @@ public final class Constants {
 
   public static class Spindexer {
     public static AngularVelocity kSpindexerVelocity;
+
+    public static final double kSpindexerKP = 0;
+    public static final double kSpindexerKI = 0;
+    public static final double kSpindexerKD = 0;
+    public static final double kSpindexerKS = 0;
+    public static final double kSpindexerKV = 0;
+    public static final double kSpindexerKA = 0;
   }
 }

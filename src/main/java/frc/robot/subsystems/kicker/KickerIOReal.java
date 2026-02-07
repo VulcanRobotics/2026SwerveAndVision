@@ -12,18 +12,30 @@ public class KickerIOReal implements KickerIO {
 
   public KickerIOReal() {
     var slot0Configs = kickerMotorConfig.Slot0;
-    slot0Configs.kP = 0;
-    slot0Configs.kI = 0;
-    slot0Configs.kD = 0;
-    slot0Configs.kS = 0;
-    slot0Configs.kV = 0;
-    slot0Configs.kA = 0;
+    slot0Configs.kP = kickerKP.get();
+    slot0Configs.kI = kickerKI.get();
+    slot0Configs.kD = kickerKD.get();
+    slot0Configs.kS = kickerKS.get();
+    slot0Configs.kV = kickerKV.get();
+    slot0Configs.kA = kickerKA.get();
     motor.getConfigurator().apply(kickerMotorConfig);
   }
 
   @Override
   public void SetKickerVelocity(AngularVelocity velocity) {
     motor.setControl(new MotionMagicVelocityVoltage(velocity));
+  }
+
+  @Override
+  public void ApplyPID() {
+    var slot0Configs = kickerMotorConfig.Slot0;
+    slot0Configs.kP = kickerKP.get();
+    slot0Configs.kI = kickerKI.get();
+    slot0Configs.kD = kickerKD.get();
+    slot0Configs.kS = kickerKS.get();
+    slot0Configs.kV = kickerKV.get();
+    slot0Configs.kA = kickerKA.get();
+    motor.getConfigurator().apply(kickerMotorConfig);
   }
 
   @Override

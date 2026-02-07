@@ -13,12 +13,6 @@ public class KickerSubsystem extends SubsystemBase {
     this.io = io;
   }
 
-  @Override
-  public void periodic() {
-    io.updateInputs(inputs);
-    Logger.processInputs("Kicker", inputs);
-  }
-
   public void SetKickerVelocity(AngularVelocity velocity) {
     io.SetKickerVelocity(velocity);
   }
@@ -28,5 +22,15 @@ public class KickerSubsystem extends SubsystemBase {
             inputs.kickerMotorVelocity.magnitude() - inputs.kickerMotorTargetVelocity.magnitude())
         <= Constants.Kicker.kKickerVelocityThreshold;
     // Velocity is in RadPS
+  }
+
+  public void ApplyPID() {
+    io.ApplyPID();
+  }
+
+  @Override
+  public void periodic() {
+    io.updateInputs(inputs);
+    Logger.processInputs("Kicker", inputs);
   }
 }

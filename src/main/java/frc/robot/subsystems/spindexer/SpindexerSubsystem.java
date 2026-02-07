@@ -12,13 +12,17 @@ public class SpindexerSubsystem extends SubsystemBase {
     this.io = io;
   }
 
-  @Override
+  public void SetSpindexerVelocity(AngularVelocity velocity) {
+    io.SetSpindexerVelocity(velocity);
+  }
+
+  public void ApplyPID() {
+    io.ApplyPID();
+  }
+
+    @Override
   public void periodic() {
     io.updateInputs(inputs);
     Logger.processInputs("Spindexer", inputs);
-  }
-
-  public void SetSpindexerVelocity(AngularVelocity velocity) {
-    io.SetSpindexerVelocity(velocity);
   }
 }

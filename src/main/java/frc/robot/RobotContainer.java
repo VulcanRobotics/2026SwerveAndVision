@@ -17,6 +17,7 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
@@ -54,8 +55,8 @@ public class RobotContainer {
   private final Vision vision;
   private final ShooterSubsystem shooterSubsystem;
 
-  private final KickerSubsystem kicker;
-  private final SpindexerSubsystem spindexer;
+  private final KickerSubsystem kickerSubsystem;
+  private final SpindexerSubsystem spindexerSubsystem;
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -79,8 +80,8 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight),
                 (robotPose) -> {});
-        kicker = new KickerSubsystem(new KickerIOReal());
-        spindexer = new SpindexerSubsystem(new SpindexerIOReal());
+        kickerSubsystem = new KickerSubsystem(new KickerIOReal());
+        spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOReal());
 
         vision =
             new Vision(
@@ -132,8 +133,8 @@ public class RobotContainer {
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
 
-        kicker = new KickerSubsystem(new KickerIOSim());
-        spindexer = new SpindexerSubsystem(new SpindexerIOSim());
+        kickerSubsystem = new KickerSubsystem(new KickerIOSim());
+        spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
         break;
 
@@ -150,8 +151,8 @@ public class RobotContainer {
 
         // (Use same number of dummy implementations as the real robot)
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
-        kicker = new KickerSubsystem(new KickerIO() {});
-        spindexer = new SpindexerSubsystem(new SpindexerIO() {});
+        kickerSubsystem = new KickerSubsystem(new KickerIO() {});
+        spindexerSubsystem = new SpindexerSubsystem(new SpindexerIO() {});
 
         shooterSubsystem = new ShooterSubsystem(null);
         break;
@@ -219,10 +220,17 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    driverController.rightTrigger().whileTrue(new FeedTurret(kicker, spindexer));
+    driverController.rightTrigger().whileTrue(new FeedTurret(kickerSubsystem, spindexerSubsystem));
     operatorController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
+
+    driverController.start().onTrue(new InstantCommand(
+        () -> {
+            spindexerSubsystem.ApplyPID();
+            kickerSubsystem.ApplyPID();
+        }
+    ));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

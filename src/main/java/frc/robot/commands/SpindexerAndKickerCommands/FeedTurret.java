@@ -6,11 +6,20 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.kicker.KickerSubsystem;
 import frc.robot.subsystems.spindexer.SpindexerSubsystem;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class FeedTurret extends Command {
   private final KickerSubsystem kicker;
   private final SpindexerSubsystem spindexer;
   private boolean reachedKickerSpeed;
+
+  LoggedNetworkNumber kickerVelocity =
+      new LoggedNetworkNumber(
+          "Tuning/Kicker/KickerMotor/TargetVelocity", Constants.Kicker.kKickerVelocity.in(RPM));
+  LoggedNetworkNumber spindexerVelocity =
+      new LoggedNetworkNumber(
+          "Tuning/Spindexer/SpindexerMotor/TargetVelocity",
+          Constants.Spindexer.kSpindexerVelocity.in(RPM));
 
   public FeedTurret(KickerSubsystem kicker, SpindexerSubsystem spindexer) {
     this.kicker = kicker;
@@ -26,14 +35,14 @@ public class FeedTurret extends Command {
 
   @Override
   public void execute() {
-    kicker.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+    kicker.SetKickerVelocity(RPM.of(kickerVelocity.get()));
 
     if (kicker.AtSpeed() && !reachedKickerSpeed) {
       reachedKickerSpeed = true;
     }
 
     if (reachedKickerSpeed) {
-      spindexer.SetSpindexerVelocity(Constants.Spindexer.kSpindexerVelocity);
+      spindexer.SetSpindexerVelocity(RPM.of(spindexerVelocity.get()));
     }
   }
 

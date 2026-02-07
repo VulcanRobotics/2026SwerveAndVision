@@ -11,12 +11,12 @@ public class SpindexerIOReal implements SpindexerIO {
 
   public SpindexerIOReal() {
     var slot0Configs = spindexerMotorConfig.Slot0;
-    slot0Configs.kS = 0;
-    slot0Configs.kV = 0;
-    slot0Configs.kA = 0;
-    slot0Configs.kP = 0;
-    slot0Configs.kI = 0;
-    slot0Configs.kD = 0;
+    slot0Configs.kP = spindexerKP.get();
+    slot0Configs.kI = spindexerKI.get();
+    slot0Configs.kD = spindexerKD.get();
+    slot0Configs.kS = spindexerKS.get();
+    slot0Configs.kV = spindexerKV.get();
+    slot0Configs.kA = spindexerKA.get();
 
     spindexerMotor.getConfigurator().apply(spindexerMotorConfig);
   }
@@ -24,6 +24,19 @@ public class SpindexerIOReal implements SpindexerIO {
   @Override
   public void SetSpindexerVelocity(AngularVelocity velocity) {
     spindexerMotor.setControl(new MotionMagicVelocityVoltage(velocity));
+  }
+
+  @Override
+  public void ApplyPID() {
+    var slot0Configs = spindexerMotorConfig.Slot0;
+    slot0Configs.kP = spindexerKP.get();
+    slot0Configs.kI = spindexerKI.get();
+    slot0Configs.kD = spindexerKD.get();
+    slot0Configs.kS = spindexerKS.get();
+    slot0Configs.kV = spindexerKV.get();
+    slot0Configs.kA = spindexerKA.get();
+
+    spindexerMotor.getConfigurator().apply(spindexerMotorConfig);
   }
 
   @Override
