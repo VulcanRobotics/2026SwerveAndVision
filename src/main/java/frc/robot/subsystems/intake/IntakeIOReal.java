@@ -4,6 +4,7 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
@@ -14,8 +15,10 @@ public class IntakeIOReal implements IntakeIO {
   TalonFXConfiguration deploymotorConfig = new TalonFXConfiguration();
   double intakeMotorSpeed = 0.0;
   double deployMotorPostion = 0.0;
+  double deployMotorTargetPostion = 0.0;
 
   public IntakeIOReal() {
+
     var slot0Configs = deploymotorConfig.Slot0;
     slot0Configs.kS = deployKS.get();
     slot0Configs.kV = deployKV.get();
@@ -23,6 +26,12 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kP = deployKP.get();
     slot0Configs.kI = deployKI.get();
     slot0Configs.kD = deployKD.get();
+
+    deploymotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
+    deploymotorConfig.MotionMagic.MotionMagicAcceleration = 500;
+    deploymotorConfig.MotionMagic.MotionMagicJerk = 1600;
+    // deploymotorConfig.MotorOutput.NeutralMode.Brake;
+    deployMotor.setNeutralMode(NeutralModeValue.Brake);
 
     deployMotor.getConfigurator().apply(deploymotorConfig);
 
@@ -33,19 +42,19 @@ public class IntakeIOReal implements IntakeIO {
     var offset =
         deployEncoder.getPosition().getValueAsDouble()
             - Constants.Intake.kDeployEncoderZeroPosition;
-    deployMotor.setPosition(offset * Constants.Intake.kDeployEncoderZeroPosition);
+    deployMotor.setPosition(offset * Constants.Intake.kDeployEncoderToMotorEncoder);
   }
 
   @Override
   public boolean SetDeployMotorPosition(double position) {
-
+    // System.out.println(position);
     double actualpos = deployMotor.getPosition().getValueAsDouble();
 
     if (Math.abs(actualpos - position) <= Constants.Intake.kDeployMotorAccuracy) {
       return true;
     } else {
       deployMotor.setControl(new MotionMagicVoltage(position));
-      deployMotorPostion = position;
+      deployMotorTargetPostion = position;
       return false;
     }
   }
@@ -61,6 +70,8 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kD = deployKD.get();
 
     deployMotor.getConfigurator().apply(deploymotorConfig);
+
+    System.out.println("THE COMMAND IS RUNNING ");
   }
 
   @Override
@@ -73,7 +84,10 @@ public class IntakeIOReal implements IntakeIO {
   public void updateInputs(IntakeIOInputs inputs) {
     SmartDashboard.putNumber(
         "Intake Deploy Motor Actual Position:", deployMotor.getPosition().getValueAsDouble());
+    SmartDashboard.putNumber(
+        "Intake Deploy Encoder Actual Position:", deployEncoder.getPosition().getValueAsDouble());
     inputs.intakeMotorSpeed = intakeMotorSpeed;
-    inputs.deployMotorPostion = deployMotorPostion;
+    inputs.deployMotorTargetPostion = deployMotorTargetPostion;
+    inputs.deployMotorActualPosition = deployMotor.getPosition().getValueAsDouble();
   }
 }

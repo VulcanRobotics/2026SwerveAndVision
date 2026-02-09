@@ -19,21 +19,17 @@ public class ToggleIntake extends Command {
 
   @Override
   public void initialize() {
+    System.out.println("COMMAND STARTED");
     reachedTarget = false;
   }
 
   @Override
   public void execute() {
     if (intakeDown == true) {
-      reachedTarget = intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
+      intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
     } else {
-      reachedTarget = intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
+      intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
     }
-  }
-
-  @Override
-  public boolean isFinished() {
-    return reachedTarget;
   }
 
   @Override

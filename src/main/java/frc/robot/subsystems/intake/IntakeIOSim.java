@@ -21,7 +21,7 @@ public class IntakeIOSim implements IntakeIO {
   @Override
   public void updateInputs(IntakeIOInputs inputs) {
     inputs.intakeMotorSpeed = intakeMotorSpeed;
-    inputs.deployMotorPostion = deployMotorPostion;
+    inputs.deployMotorTargetPostion = deployMotorPostion;
 
     inputs.numFuel = intakeSimulation.getGamePiecesAmount();
   }

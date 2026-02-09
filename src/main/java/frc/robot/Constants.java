@@ -30,17 +30,17 @@ public final class Constants {
   }
 
   public static class Intake {
-    public static final double kDeployKP = 0;
+    public static final double kDeployKP = 0.8;
     public static final double kDeployKI = 0;
     public static final double kDeployKD = 0;
     public static final double kDeployKS = 0;
     public static final double kDeployKV = 0;
     public static final double kDeployKA = 0;
-    public static double kDeployEncoderZeroPosition = 0;
-    public static double kDeployEncoderToMotorEncoder = 0;
-    public static double kDeployMotorAccuracy = 0;
+    public static double kDeployEncoderZeroPosition = -0.0075;
+    public static double kDeployEncoderToMotorEncoder = (60.0 / 12.0) * (36.0 / 22.0);
+    public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
-    public static double kDeployMotorDownPos = 0;
-    public static double kIntakeMotorSpeed = 0;
+    public static double kDeployMotorDownPos = 2.30;
+    public static double kIntakeMotorSpeed = 1;
   }
 }
