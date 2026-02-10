@@ -16,7 +16,7 @@ public class IntakeDeploy extends Command {
   }
 
   @Override
-  public void execute() {
+  public void initialize() {
     System.out.println("GOING DOWN");
     intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
   }

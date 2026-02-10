@@ -18,6 +18,7 @@ public class RunIntake extends Command {
   @Override
   public void execute() {
     intakeSubsystem.SetIntakeMotorSpeed(Constants.Intake.kIntakeMotorSpeed);
+    intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
   }
 
   @Override
