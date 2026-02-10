@@ -220,7 +220,7 @@ public class RobotContainer {
 
     driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
     driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
-    driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
+    driverController.leftBumper().onTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 

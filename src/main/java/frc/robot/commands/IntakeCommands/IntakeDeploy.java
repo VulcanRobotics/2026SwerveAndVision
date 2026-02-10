@@ -23,6 +23,7 @@ public class IntakeDeploy extends Command {
 
   @Override
   public void end(boolean interrupted) {
-    new IntakeRetract(intakeSubsystem);
+    System.out.println("GOING UP");
+    intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
   }
 }

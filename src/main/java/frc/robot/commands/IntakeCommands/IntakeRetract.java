@@ -23,15 +23,10 @@ public class IntakeRetract extends Command {
 
   @Override
   public void execute() {
-    if (reachedTarget = false) {
-      System.out.println("GOING UP");
-      reachedTarget = intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
-    }
-  }
-
-  @Override
-  public boolean isFinished() {
-    return reachedTarget;
+    // if (reachedTarget = false) {
+    System.out.println("GOING UP");
+    reachedTarget = intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
+    // }
   }
 
   @Override
