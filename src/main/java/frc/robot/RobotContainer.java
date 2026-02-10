@@ -22,8 +22,8 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.IntakeCommands.EjectIntake;
+import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
-import frc.robot.commands.IntakeCommands.ToggleIntake;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
@@ -220,7 +220,7 @@ public class RobotContainer {
 
     driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
     driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
-    driverController.leftBumper().onTrue(new ToggleIntake(intakeSubsystem));
+    driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 

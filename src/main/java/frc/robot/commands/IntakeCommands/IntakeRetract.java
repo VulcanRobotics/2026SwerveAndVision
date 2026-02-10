@@ -4,13 +4,12 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 
-public class ToggleIntake extends Command {
+public class IntakeRetract extends Command {
 
   IntakeSubsystem intakeSubsystem;
-  public boolean intakeDown = false;
   public boolean reachedTarget = false;
 
-  public ToggleIntake(IntakeSubsystem intake) {
+  public IntakeRetract(IntakeSubsystem intake) {
 
     intakeSubsystem = intake;
 
@@ -19,21 +18,22 @@ public class ToggleIntake extends Command {
 
   @Override
   public void initialize() {
-    System.out.println("COMMAND STARTED");
     reachedTarget = false;
   }
 
   @Override
   public void execute() {
-    if (intakeDown == true) {
-      intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
-    } else {
-      intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
+    if (reachedTarget = false) {
+      System.out.println("GOING UP");
+      reachedTarget = intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
     }
   }
 
   @Override
-  public void end(boolean interrupted) {
-    intakeDown = !intakeDown;
+  public boolean isFinished() {
+    return reachedTarget;
   }
+
+  @Override
+  public void end(boolean interrupted) {}
 }
