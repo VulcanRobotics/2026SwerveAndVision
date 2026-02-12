@@ -51,7 +51,8 @@ public final class Constants {
     public static final double kSpindexerKS = 0;
     public static final double kSpindexerKV = 0;
     public static final double kSpindexerKA = 0;
-
+  }
+  
   public static class Intake {
     public static final double kDeployKP = 0.8;
     public static final double kDeployKI = 0;

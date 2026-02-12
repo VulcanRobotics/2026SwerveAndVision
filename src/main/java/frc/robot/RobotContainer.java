@@ -28,8 +28,8 @@ import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
-import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.intake.*;
+import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.*;
 import frc.robot.subsystems.spindexer.*;
 import frc.robot.subsystems.vision.Vision;
@@ -237,12 +237,14 @@ public class RobotContainer {
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
 
-    driverController.start().onTrue(new InstantCommand(
-        () -> {
-            spindexerSubsystem.ApplyPID();
-            kickerSubsystem.ApplyPID();
-        }
-    ));
+    driverController
+        .start()
+        .onTrue(
+            new InstantCommand(
+                () -> {
+                  spindexerSubsystem.ApplyPID();
+                  kickerSubsystem.ApplyPID();
+                }));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

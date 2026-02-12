@@ -20,7 +20,7 @@ public class SpindexerSubsystem extends SubsystemBase {
     io.ApplyPID();
   }
 
-    @Override
+  @Override
   public void periodic() {
     io.updateInputs(inputs);
     Logger.processInputs("Spindexer", inputs);
