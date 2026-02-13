@@ -25,14 +25,13 @@ import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.ShooterCommands.*;
+import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
-import frc.robot.subsystems.intake.IntakeIOReal;
-import frc.robot.subsystems.intake.IntakeIOSim;
-import frc.robot.subsystems.intake.IntakeSubsystem;
-import frc.robot.subsystems.shooter.ShooterIOReal;
-import frc.robot.subsystems.shooter.ShooterIOSim;
-import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.intake.*;
+import frc.robot.subsystems.kicker.*;
+import frc.robot.subsystems.shooter.*;
+import frc.robot.subsystems.spindexer.*;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -59,6 +58,9 @@ public class RobotContainer {
   private final ShooterSubsystem shooterSubsystem;
   private final IntakeSubsystem intakeSubsystem;
 
+  private final KickerSubsystem kickerSubsystem;
+  private final SpindexerSubsystem spindexerSubsystem;
+
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
   private final CommandXboxController operatorController = new CommandXboxController(1);
@@ -81,6 +83,8 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight),
                 (robotPose) -> {});
+        kickerSubsystem = new KickerSubsystem(new KickerIOReal());
+        spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOReal());
 
         vision =
             new Vision(
@@ -132,6 +136,9 @@ public class RobotContainer {
                     VisionConstants.cameraNameFR,
                     VisionConstants.robotToCameraFR,
                     driveSimulation::getSimulatedDriveTrainPose));
+
+        kickerSubsystem = new KickerSubsystem(new KickerIOSim());
+        spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
 
         intakeSubsystem = new IntakeSubsystem(new IntakeIOSim());
@@ -150,6 +157,9 @@ public class RobotContainer {
 
         // (Use same number of dummy implementations as the real robot)
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
+        kickerSubsystem = new KickerSubsystem(new KickerIO() {});
+        spindexerSubsystem = new SpindexerSubsystem(new SpindexerIO() {});
+
         shooterSubsystem = new ShooterSubsystem(null);
 
         intakeSubsystem = new IntakeSubsystem(null);
@@ -218,13 +228,23 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    driverController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+    driverController.rightTrigger().whileTrue(new FeedTurret(kickerSubsystem, spindexerSubsystem));
+    operatorController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
     driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
+
+    driverController
+        .start()
+        .onTrue(
+            new InstantCommand(
+                () -> {
+                  spindexerSubsystem.ApplyPID();
+                  kickerSubsystem.ApplyPID();
+                }));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
