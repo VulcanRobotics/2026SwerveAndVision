@@ -7,6 +7,9 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Degrees;
+
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -30,6 +33,18 @@ public final class Constants {
   }
 
   public static class Turret {
-    public static double motorAngleThreshold = 0.01;
+    public static final Angle motorAngleThreshold = Degrees.of(0.01);
+
+    public static final double kTurretKP = 0;
+    public static final double kTurretKI = 0;
+    public static final double kTurretKD = 0;
+    public static final double kTurretKS = 0;
+    public static final double kTurretKV = 0;
+    public static final double kTurretKA = 0;
+
+    public static final int turretEncoder1Teeth = 10;
+    public static final int turretEncoder2Teeth = 9;
+
+    public static final int turretGearTeeth = 90;
   }
 }
