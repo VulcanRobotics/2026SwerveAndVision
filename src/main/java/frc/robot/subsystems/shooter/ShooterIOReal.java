@@ -1,10 +1,13 @@
 package frc.robot.subsystems.shooter;
 
+import static edu.wpi.first.units.Units.RPM;
+
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
+import edu.wpi.first.units.measure.AngularVelocity;
 
 public class ShooterIOReal implements ShooterIO {
   TalonFX shooterMotor = new TalonFX(15);
@@ -14,8 +17,7 @@ public class ShooterIOReal implements ShooterIO {
 
   TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
-  double shooterMotorSpeed = 0.0;
-  double targetShooterMotorVelocity = 0.0;
+  AngularVelocity targetShooterMotorVelocity = RPM.of(0);
 
   public ShooterIOReal() {
     var slot0Configs = motorConfig.Slot0;
@@ -31,18 +33,10 @@ public class ShooterIOReal implements ShooterIO {
   }
 
   @Override
-  public void SetShooterSpeed(double speed) {
-    shooterMotor.set(speed);
+  public void SetShooterVelocity(AngularVelocity velocity) {
+    shooterMotor.setControl(new VelocityVoltage(velocity));
     followerMotor.setControl(followerControl);
-    shooterMotorSpeed = speed;
-  }
-
-  @Override
-  public void SetShooterVelocity(double vel) {
-    shooterMotor.setControl(
-        new VelocityVoltage(-(vel / 60))); // convert to rps and then half because two motors
-    followerMotor.setControl(followerControl);
-    targetShooterMotorVelocity = vel;
+    targetShooterMotorVelocity = velocity;
   }
 
   @Override
@@ -60,8 +54,7 @@ public class ShooterIOReal implements ShooterIO {
 
   @Override
   public void updateInputs(ShooterIOInputs inputs) {
-    inputs.shooterMotorSpeed = shooterMotorSpeed;
     inputs.targetShooterMotorVelocity = targetShooterMotorVelocity;
-    inputs.shooterMotorVelocity = shooterMotor.getVelocity().getValueAsDouble();
+    inputs.shooterMotorVelocity = shooterMotor.getVelocity().getValue();
   }
 }

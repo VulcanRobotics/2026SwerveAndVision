@@ -3,6 +3,7 @@ package frc.robot.commands.ShooterCommands;
 import static edu.wpi.first.units.Units.*;
 
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import org.ironmaple.simulation.SimulatedArena;
@@ -24,7 +25,7 @@ public class SimShootFuel extends Command {
 
   @Override
   public void initialize() {
-    double vel = shooterSubsystem.GetTargetShooterVelocity() / 60;
+    AngularVelocity vel = shooterSubsystem.GetTargetShooterVelocity();
 
     SimulatedArena.getInstance()
         .addGamePieceProjectile(
@@ -34,7 +35,7 @@ public class SimShootFuel extends Command {
                 driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative(),
                 driveSimulation.getSimulatedDriveTrainPose().getRotation(),
                 Meters.of(0.2),
-                MetersPerSecond.of(vel),
+                MetersPerSecond.of(vel.in(RotationsPerSecond)),
                 Degrees.of(45)));
   }
 }

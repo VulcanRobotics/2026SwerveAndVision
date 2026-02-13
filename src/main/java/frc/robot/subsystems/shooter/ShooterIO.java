@@ -1,5 +1,8 @@
 package frc.robot.subsystems.shooter;
 
+import static edu.wpi.first.units.Units.RPM;
+
+import edu.wpi.first.units.measure.AngularVelocity;
 import frc.robot.Constants;
 import org.littletonrobotics.junction.AutoLog;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
@@ -21,14 +24,11 @@ public interface ShooterIO {
 
   @AutoLog
   public static class ShooterIOInputs {
-    public double shooterMotorSpeed = 0.0;
-    public double targetShooterMotorVelocity = 0.0;
-    public double shooterMotorVelocity = 0.0;
+    public AngularVelocity targetShooterMotorVelocity = RPM.of(0);
+    public AngularVelocity shooterMotorVelocity = RPM.of(0);
   }
 
-  public default void SetShooterSpeed(double speed) {}
-
-  public default void SetShooterVelocity(double vel) {}
+  public default void SetShooterVelocity(AngularVelocity velocity) {}
 
   public default void ApplyPID() {}
 
