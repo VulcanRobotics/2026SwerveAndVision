@@ -1,5 +1,9 @@
 package frc.robot.subsystems.shooter;
 
+import static edu.wpi.first.units.Units.RPM;
+
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ShooterSubsystem extends SubsystemBase {
@@ -12,20 +16,24 @@ public class ShooterSubsystem extends SubsystemBase {
     io = newIo;
   }
 
-  public void SetShooterSpeed(double speed) {
-    io.SetShooterSpeed(speed);
+  public void SetShooterVelocity(AngularVelocity velocity) {
+    io.SetShooterVelocity(velocity);
   }
 
-  public void SetShooterVelocity(double vel) {
-    io.SetShooterVelocity(vel);
+  public AngularVelocity GetTargetShooterVelocity() {
+    return shooterInputs.targetShooterMotorVelocity;
   }
 
-  public double GetShooterVelocity() {
-    return shooterInputs.shooterMotorVelocity;
+  public void ApplyPID() {
+    io.ApplyPID();
   }
 
   @Override
   public void periodic() {
     io.updateInputs(shooterInputs);
+
+    SmartDashboard.putNumber("Shooter motor velocity", shooterInputs.shooterMotorVelocity.in(RPM));
+    SmartDashboard.putNumber(
+        "Target shooter motor velocity", shooterInputs.targetShooterMotorVelocity.in(RPM));
   }
 }

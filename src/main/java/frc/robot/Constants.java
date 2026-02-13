@@ -32,10 +32,18 @@ public final class Constants {
     REPLAY
   }
 
+  public final class Shooter {
+    public static double shooterKP = 0;
+    public static double shooterKI = 0;
+    public static double shooterKD = 0;
+    public static double shooterKS = 0.21;
+    public static double shooterKV = 0.113;
+    public static double shooterKA = 0;
+  }
+  
   public static class Kicker {
     public static AngularVelocity kKickerVelocity = RPM.of(-300);
     public static double kKickerVelocityThreshold = 0;
-
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
@@ -46,7 +54,6 @@ public final class Constants {
 
   public static class Spindexer {
     public static AngularVelocity kSpindexerVelocity = RPM.of(300);
-
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;
