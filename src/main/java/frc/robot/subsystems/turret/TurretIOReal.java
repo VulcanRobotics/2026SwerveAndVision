@@ -56,23 +56,34 @@ public class TurretIOReal implements TurretIO {
   @Override
   public Angle GetTurretAngle() {
 
-    double e1Rot = (turretEncoder1.getAbsolutePosition().getValueAsDouble() + 1.0)/2.0; // needs to include offset
-    double e2Rot = (turretEncoder2.getAbsolutePosition().getValueAsDouble() + 1.0)/2.0; // right now this just converts the -1 to 1 to 0 to 1
+    double e1Rot =
+        (turretEncoder1.getAbsolutePosition().getValueAsDouble() + 1.0)
+            / 2.0; // needs to include offset
+    double e2Rot =
+        (turretEncoder2.getAbsolutePosition().getValueAsDouble() + 1.0)
+            / 2.0; // right now this just converts the -1 to 1 to 0 to 1
 
-    double[] possibleRots1 = new double[Math.max(Constants.Turret.turretEncoder1Teeth, Constants.Turret.turretEncoder2Teeth)];
+    double[] possibleRots1 =
+        new double
+            [Math.max(Constants.Turret.turretEncoder1Teeth, Constants.Turret.turretEncoder2Teeth)];
     double[] possibleRots2 = new double[possibleRots1.length];
 
-    for (int i = 0; i < possibleRots1.length; i++) {    // populate arrays
-      possibleRots1[i] = (i + e1Rot) * ((double)Constants.Turret.turretEncoder1Teeth / Constants.Turret.turretGearTeeth);
-      possibleRots2[i] = (i + e2Rot) * ((double)Constants.Turret.turretEncoder2Teeth / Constants.Turret.turretGearTeeth);
+    for (int i = 0; i < possibleRots1.length; i++) { // populate arrays
+      possibleRots1[i] =
+          (i + e1Rot)
+              * ((double) Constants.Turret.turretEncoder1Teeth / Constants.Turret.turretGearTeeth);
+      possibleRots2[i] =
+          (i + e2Rot)
+              * ((double) Constants.Turret.turretEncoder2Teeth / Constants.Turret.turretGearTeeth);
     }
 
     double foundRot = -99999; // placeholder
 
-    for (int i = 0; i < possibleRots1.length; i++) {    // find the value present in both arrays
+    for (int i = 0; i < possibleRots1.length; i++) { // find the value present in both arrays
       for (int j = 0; j < possibleRots2.length; j++) {
-        if (Math.abs(possibleRots1[i] - possibleRots2[j]) <= Constants.Turret.turretEncoderDeadband) {
-          foundRot = possibleRots1[i]; 
+        if (Math.abs(possibleRots1[i] - possibleRots2[j])
+            <= Constants.Turret.turretEncoderDeadband) {
+          foundRot = possibleRots1[i];
           break;
         }
       }

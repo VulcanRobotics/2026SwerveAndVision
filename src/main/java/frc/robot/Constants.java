@@ -46,5 +46,10 @@ public final class Constants {
     public static final int turretEncoder2Teeth = 9;
 
     public static final int turretGearTeeth = 90;
+
+    public static final double turretEncoderDeadband = 0.000001;
+
+    public static final double turretEncoder1ZeroPosition = 0;
+    public static final double turretEncoder2ZeroPosition = 0;
   }
 }
