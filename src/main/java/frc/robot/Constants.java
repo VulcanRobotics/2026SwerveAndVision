@@ -7,6 +7,9 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.RPM;
+
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -36,5 +39,41 @@ public final class Constants {
     public static double shooterKS = 0.21;
     public static double shooterKV = 0.113;
     public static double shooterKA = 0;
+  }
+  
+  public static class Kicker {
+    public static AngularVelocity kKickerVelocity = RPM.of(-300);
+    public static double kKickerVelocityThreshold = 0;
+    public static final double kKickerKP = 0;
+    public static final double kKickerKI = 0;
+    public static final double kKickerKD = 0;
+    public static final double kKickerKS = 0;
+    public static final double kKickerKV = 1.1;
+    public static final double kKickerKA = 0;
+  }
+
+  public static class Spindexer {
+    public static AngularVelocity kSpindexerVelocity = RPM.of(300);
+    public static final double kSpindexerKP = 0;
+    public static final double kSpindexerKI = 0;
+    public static final double kSpindexerKD = 0;
+    public static final double kSpindexerKS = 0;
+    public static final double kSpindexerKV = 1.14;
+    public static final double kSpindexerKA = 0;
+  }
+
+  public static class Intake {
+    public static final double kDeployKP = 0.8;
+    public static final double kDeployKI = 0;
+    public static final double kDeployKD = 0;
+    public static final double kDeployKS = 0;
+    public static final double kDeployKV = 0;
+    public static final double kDeployKA = 0;
+    public static double kDeployEncoderZeroPosition = -0.0075;
+    public static double kDeployEncoderToMotorEncoder = (60.0 / 12.0) * (36.0 / 22.0);
+    public static double kDeployMotorAccuracy = 0.1;
+    public static double kDeployMotorUpPos = 0;
+    public static double kDeployMotorDownPos = 2.30;
+    public static double kIntakeMotorSpeed = 1;
   }
 }
