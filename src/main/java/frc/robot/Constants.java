@@ -7,6 +7,8 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.RPM;
+
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.RobotBase;
 
@@ -31,28 +33,28 @@ public final class Constants {
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity;
-    public static double kKickerVelocityThreshold;
+    public static AngularVelocity kKickerVelocity = RPM.of(-300);
+    public static double kKickerVelocityThreshold = 0;
 
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
     public static final double kKickerKS = 0;
-    public static final double kKickerKV = 0;
+    public static final double kKickerKV = 1.1;
     public static final double kKickerKA = 0;
   }
 
   public static class Spindexer {
-    public static AngularVelocity kSpindexerVelocity;
+    public static AngularVelocity kSpindexerVelocity = RPM.of(300);
 
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;
     public static final double kSpindexerKS = 0;
-    public static final double kSpindexerKV = 0;
+    public static final double kSpindexerKV = 1.14;
     public static final double kSpindexerKA = 0;
   }
-  
+
   public static class Intake {
     public static final double kDeployKP = 0.8;
     public static final double kDeployKI = 0;

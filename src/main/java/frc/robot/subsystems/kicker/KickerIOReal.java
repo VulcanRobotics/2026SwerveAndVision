@@ -18,6 +18,10 @@ public class KickerIOReal implements KickerIO {
     slot0Configs.kS = kickerKS.get();
     slot0Configs.kV = kickerKV.get();
     slot0Configs.kA = kickerKA.get();
+
+    kickerMotorConfig.MotionMagic.MotionMagicAcceleration = 1500;
+    kickerMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 600;
+    kickerMotorConfig.MotionMagic.MotionMagicJerk = 300;
     motor.getConfigurator().apply(kickerMotorConfig);
   }
 

@@ -15,10 +15,10 @@ public class FeedTurret extends Command {
 
   LoggedNetworkNumber kickerVelocity =
       new LoggedNetworkNumber(
-          "Tuning/Kicker/KickerMotor/TargetVelocity", Constants.Kicker.kKickerVelocity.in(RPM));
+          "/Tuning/Kicker/KickerMotor/TargetVelocity", Constants.Kicker.kKickerVelocity.in(RPM));
   LoggedNetworkNumber spindexerVelocity =
       new LoggedNetworkNumber(
-          "Tuning/Spindexer/SpindexerMotor/TargetVelocity",
+          "/Tuning/Spindexer/SpindexerMotor/TargetVelocity",
           Constants.Spindexer.kSpindexerVelocity.in(RPM));
 
   public FeedTurret(KickerSubsystem kicker, SpindexerSubsystem spindexer) {

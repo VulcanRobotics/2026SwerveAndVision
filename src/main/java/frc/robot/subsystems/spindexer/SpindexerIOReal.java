@@ -17,7 +17,9 @@ public class SpindexerIOReal implements SpindexerIO {
     slot0Configs.kS = spindexerKS.get();
     slot0Configs.kV = spindexerKV.get();
     slot0Configs.kA = spindexerKA.get();
-
+    spindexerMotorConfig.MotionMagic.MotionMagicAcceleration = 1500;
+    spindexerMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 600;
+    spindexerMotorConfig.MotionMagic.MotionMagicJerk = 300;
     spindexerMotor.getConfigurator().apply(spindexerMotorConfig);
   }
 
