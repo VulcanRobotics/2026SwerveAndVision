@@ -1,22 +1,19 @@
 package frc.robot.subsystems.shooter;
 
+import static edu.wpi.first.units.Units.RPM;
+
+import edu.wpi.first.units.measure.AngularVelocity;
+
 public class ShooterIOSim implements ShooterIO {
-  double shooterMotorSpeed = 0.0;
-  double shooterMotorVelocity = 0.0;
+  AngularVelocity shooterMotorVelocity = RPM.of(0);
 
   @Override
-  public void SetShooterSpeed(double speed) {
-    shooterMotorSpeed = speed;
-  }
-
-  @Override
-  public void SetShooterVelocity(double vel) {
-    shooterMotorVelocity = vel;
+  public void SetShooterVelocity(AngularVelocity velocity) {
+    shooterMotorVelocity = velocity;
   }
 
   @Override
   public void updateInputs(ShooterIOInputs inputs) {
-    inputs.shooterMotorSpeed = shooterMotorSpeed;
     inputs.shooterMotorVelocity = shooterMotorVelocity;
   }
 }

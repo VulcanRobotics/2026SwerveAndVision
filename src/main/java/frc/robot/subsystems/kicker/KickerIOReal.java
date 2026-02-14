@@ -1,0 +1,49 @@
+package frc.robot.subsystems.kicker;
+
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
+import com.ctre.phoenix6.hardware.TalonFX;
+import edu.wpi.first.units.measure.AngularVelocity;
+
+public class KickerIOReal implements KickerIO {
+  private final TalonFX motor = new TalonFX(13);
+
+  TalonFXConfiguration kickerMotorConfig = new TalonFXConfiguration();
+
+  public KickerIOReal() {
+    var slot0Configs = kickerMotorConfig.Slot0;
+    slot0Configs.kP = kickerKP.get();
+    slot0Configs.kI = kickerKI.get();
+    slot0Configs.kD = kickerKD.get();
+    slot0Configs.kS = kickerKS.get();
+    slot0Configs.kV = kickerKV.get();
+    slot0Configs.kA = kickerKA.get();
+
+    kickerMotorConfig.MotionMagic.MotionMagicAcceleration = 1500;
+    kickerMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 600;
+    kickerMotorConfig.MotionMagic.MotionMagicJerk = 300;
+    motor.getConfigurator().apply(kickerMotorConfig);
+  }
+
+  @Override
+  public void SetKickerVelocity(AngularVelocity velocity) {
+    motor.setControl(new MotionMagicVelocityVoltage(velocity));
+  }
+
+  @Override
+  public void ApplyPID() {
+    var slot0Configs = kickerMotorConfig.Slot0;
+    slot0Configs.kP = kickerKP.get();
+    slot0Configs.kI = kickerKI.get();
+    slot0Configs.kD = kickerKD.get();
+    slot0Configs.kS = kickerKS.get();
+    slot0Configs.kV = kickerKV.get();
+    slot0Configs.kA = kickerKA.get();
+    motor.getConfigurator().apply(kickerMotorConfig);
+  }
+
+  @Override
+  public void updateInputs(KickerIOInputs inputs) {
+    inputs.kickerMotorVelocity = motor.getVelocity().getValue();
+  }
+}
