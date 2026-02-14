@@ -7,9 +7,11 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -40,7 +42,7 @@ public final class Constants {
     public static double shooterKV = 0.113;
     public static double shooterKA = 0;
   }
-  
+
   public static class Kicker {
     public static AngularVelocity kKickerVelocity = RPM.of(-300);
     public static double kKickerVelocityThreshold = 0;
@@ -75,5 +77,10 @@ public final class Constants {
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = 2.30;
     public static double kIntakeMotorSpeed = 1;
+
+    // Sim
+    public static final Distance simIntakeWidth = Inches.of(27.5);
+    public static final Distance simIntakeExtension = Inches.of(4);
+    public static final int simIntakeCapacity = 60;
   }
 }

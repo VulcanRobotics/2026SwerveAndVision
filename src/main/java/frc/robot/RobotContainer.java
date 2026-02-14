@@ -141,7 +141,7 @@ public class RobotContainer {
         spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
 
-        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim());
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
         break;
 
       default:
