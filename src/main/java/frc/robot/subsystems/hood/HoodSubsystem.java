@@ -1,0 +1,24 @@
+package frc.robot.subsystems.hood;
+
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+public class HoodSubsystem extends SubsystemBase {
+
+  HoodIO io;
+
+  final HoodIOInputsAutoLogged hoodInputs = new HoodIOInputsAutoLogged();
+
+  public HoodSubsystem(HoodIO newIo) {
+    io = newIo;
+  }
+
+  @Override
+  public void periodic() {
+    io.updateInputs(hoodInputs);
+  }
+
+  public void SetHoodPosition(double position) {
+    io.SetHoodPosition(position);
+  }
+
+}

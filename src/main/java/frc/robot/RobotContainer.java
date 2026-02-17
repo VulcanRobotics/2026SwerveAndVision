@@ -140,7 +140,7 @@ public class RobotContainer {
         kickerSubsystem = new KickerSubsystem(new KickerIOSim());
         spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
-
+        //hoodSubsystem = new HoodSubsystem(new HoodIOSim());
         intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
         break;
 

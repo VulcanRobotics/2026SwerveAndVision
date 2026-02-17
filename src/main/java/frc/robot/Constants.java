@@ -43,6 +43,15 @@ public final class Constants {
     public static double shooterKA = 0;
   }
 
+  public final class Hood {
+    public static double hoodKP = 0;
+    public static double hoodKI = 0;
+    public static double hoodKD = 0;
+    public static double hoodKS = 0;
+    public static double hoodKV = 0;
+    public static double hoodKA = 0;
+  }
+
   public static class Kicker {
     public static AngularVelocity kKickerVelocity = RPM.of(-300);
     public static double kKickerVelocityThreshold = 0;

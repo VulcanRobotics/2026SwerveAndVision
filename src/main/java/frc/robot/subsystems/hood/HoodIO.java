@@ -1,0 +1,34 @@
+package frc.robot.subsystems.hood;
+
+import frc.robot.Constants;
+import frc.robot.subsystems.hood.HoodIO.HoodIOInputs;
+
+import org.littletonrobotics.junction.AutoLog;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
+
+public interface HoodIO {
+
+  public LoggedNetworkNumber hoodKP =
+      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KP", Constants.Hood.hoodKP);
+  public LoggedNetworkNumber hoodKI =
+      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KI", Constants.Hood.hoodKI);
+  public LoggedNetworkNumber hoodKD =
+      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KD", Constants.Hood.hoodKD);
+  public LoggedNetworkNumber hoodKS =
+      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KS", Constants.Hood.hoodKS);
+  public LoggedNetworkNumber hoodKV =
+      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KV", Constants.Hood.hoodKV);
+  public LoggedNetworkNumber hoodKA =
+      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KA", Constants.Hood.hoodKA);
+
+  @AutoLog
+  public static class HoodIOInputs {
+    public double hoodMotorSpeed = 0.0;
+    public double hoodMotorTargetPostion = 0.0;
+    public double hoodMotorActualPosition = 0.0;
+  }
+
+  public default void updateInputs(HoodIOInputs inputs) {}
+
+  public default void SetHoodPosition(double position) {}
+}
