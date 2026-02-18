@@ -1,13 +1,17 @@
 package frc.robot.subsystems.hood;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.configs.TalonFXSConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
-import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 
 public class HoodIOReal implements HoodIO {
-  TalonFX hoodMotor = new TalonFX(19);
+  // TalonFX hoodMotor = new TalonFX(19);
 
-  TalonFXConfiguration motorConfig = new TalonFXConfiguration();
+  // TalonFXConfiguration motorConfig = new TalonFXConfiguration();
+
+  TalonFXS hoodMotor = new TalonFXS(19);
+
+  TalonFXSConfiguration motorConfig = new TalonFXSConfiguration();
 
   public HoodIOReal() {
     var slot0Configs = motorConfig.Slot0;
