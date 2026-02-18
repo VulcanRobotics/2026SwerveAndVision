@@ -2,7 +2,6 @@ package frc.robot.subsystems.hood;
 
 import frc.robot.Constants;
 import frc.robot.subsystems.hood.HoodIO.HoodIOInputs;
-
 import org.littletonrobotics.junction.AutoLog;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
@@ -27,6 +26,8 @@ public interface HoodIO {
     public double hoodMotorTargetPostion = 0.0;
     public double hoodMotorActualPosition = 0.0;
   }
+
+  public default void SetHoodSpeed(double speed) {}
 
   public default void updateInputs(HoodIOInputs inputs) {}
 

@@ -17,8 +17,11 @@ public class HoodSubsystem extends SubsystemBase {
     io.updateInputs(hoodInputs);
   }
 
+  public void SetHoodSpeed(double speed) {
+    io.SetHoodSpeed(speed);
+  }
+
   public void SetHoodPosition(double position) {
     io.SetHoodPosition(position);
   }
-
 }

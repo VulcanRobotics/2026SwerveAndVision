@@ -21,6 +21,7 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.HoodCommands.ManualHood;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
@@ -28,6 +29,9 @@ import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.hood.HoodIOReal;
+import frc.robot.subsystems.hood.HoodIOSim;
+import frc.robot.subsystems.hood.HoodSubsystem;
 import frc.robot.subsystems.intake.*;
 import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.*;
@@ -60,6 +64,7 @@ public class RobotContainer {
 
   private final KickerSubsystem kickerSubsystem;
   private final SpindexerSubsystem spindexerSubsystem;
+  private final HoodSubsystem hoodSubsystem;
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -85,6 +90,7 @@ public class RobotContainer {
                 (robotPose) -> {});
         kickerSubsystem = new KickerSubsystem(new KickerIOReal());
         spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOReal());
+        hoodSubsystem = new HoodSubsystem(new HoodIOReal());
 
         vision =
             new Vision(
@@ -100,6 +106,7 @@ public class RobotContainer {
 
         shooterSubsystem = new ShooterSubsystem(new ShooterIOReal());
         intakeSubsystem = new IntakeSubsystem(new IntakeIOReal());
+
         break;
 
       case SIM:
@@ -140,7 +147,8 @@ public class RobotContainer {
         kickerSubsystem = new KickerSubsystem(new KickerIOSim());
         spindexerSubsystem = new SpindexerSubsystem(new SpindexerIOSim());
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
-        //hoodSubsystem = new HoodSubsystem(new HoodIOSim());
+        hoodSubsystem = new HoodSubsystem(new HoodIOSim());
+        // hoodSubsystem = new HoodSubsystem(new HoodIOSim());
         intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
         break;
 
@@ -163,6 +171,7 @@ public class RobotContainer {
         shooterSubsystem = new ShooterSubsystem(null);
 
         intakeSubsystem = new IntakeSubsystem(null);
+        hoodSubsystem = new HoodSubsystem(null);
         break;
     }
 
@@ -236,6 +245,8 @@ public class RobotContainer {
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
+    hoodSubsystem.setDefaultCommand(
+        ManualHood.joystickHoodControl(hoodSubsystem, () -> operatorController.getLeftY()));
 
     driverController
         .start()

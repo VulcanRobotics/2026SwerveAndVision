@@ -1,31 +1,22 @@
 package frc.robot.commands.HoodCommands;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.hood.HoodSubsystem;
+import java.util.function.DoubleSupplier;
 
-import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
+public class ManualHood {
 
-import com.google.flatbuffers.Constants;
+  public static Command joystickHoodControl(
+      HoodSubsystem hoodSubsystem, DoubleSupplier axisSupply) {
+    return Commands.run(
+        () -> {
+          double speed =
+              MathUtil.applyDeadband(MathUtil.clamp(axisSupply.getAsDouble(), -1.0, 1.0), 0.1);
 
-public class ManualHood extends Command {
-  private final HoodSubsystem hood;
-
-  public ManualHood(HoodSubsystem hood) {
-    this.hood = hood;
-
-    addRequirements(hood);
-  }
-
-  @Override
-  public void initialize() {
-  }
-
-  @Override
-  public void execute() {
-  }
-
-  @Override
-  public void end(boolean interrupted) {
-    hood.SetHoodPosition(0);
+          hoodSubsystem.SetHoodSpeed(speed);
+        },
+        hoodSubsystem);
   }
 }

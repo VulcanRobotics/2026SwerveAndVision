@@ -5,32 +5,37 @@ import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 
 public class HoodIOReal implements HoodIO {
-    TalonFX hoodMotor = new TalonFX(16);
+  TalonFX hoodMotor = new TalonFX(19);
 
-    TalonFXConfiguration motorConfig = new TalonFXConfiguration();
+  TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
-    public HoodIOReal() {
-        var slot0Configs = motorConfig.Slot0;
-        slot0Configs.kS = hoodKS.get();
-        slot0Configs.kV = hoodKV.get();
-        slot0Configs.kA = hoodKA.get();
-        slot0Configs.kP = hoodKP.get();
-        slot0Configs.kI = hoodKI.get();
-        slot0Configs.kD = hoodKD.get();
+  public HoodIOReal() {
+    var slot0Configs = motorConfig.Slot0;
+    slot0Configs.kS = hoodKS.get();
+    slot0Configs.kV = hoodKV.get();
+    slot0Configs.kA = hoodKA.get();
+    slot0Configs.kP = hoodKP.get();
+    slot0Configs.kI = hoodKI.get();
+    slot0Configs.kD = hoodKD.get();
 
-        hoodMotor.getConfigurator().apply(motorConfig);
-}
+    hoodMotor.getConfigurator().apply(motorConfig);
+  }
 
-    @Override
-    public void updateInputs(HoodIOInputs inputs) {
-        inputs.hoodMotorSpeed = hoodMotor.getVelocity().getValueAsDouble();
-        inputs.hoodMotorTargetPostion = hoodMotor.getPosition().getValueAsDouble();
-        inputs.hoodMotorActualPosition = hoodMotor.getPosition().getValueAsDouble();
-    }
+  @Override
+  public void updateInputs(HoodIOInputs inputs) {
+    inputs.hoodMotorSpeed = hoodMotor.getVelocity().getValueAsDouble();
+    inputs.hoodMotorTargetPostion = hoodMotor.getPosition().getValueAsDouble();
+    inputs.hoodMotorActualPosition = hoodMotor.getPosition().getValueAsDouble();
+  }
 
-    @Override
-    public void SetHoodPosition(double position) {
-        hoodMotor.setControl(new MotionMagicVoltage(position));
-    }
+  @Override
+  public void SetHoodSpeed(double speed) {
+    System.out.println(speed);
+    hoodMotor.set(speed);
+  }
 
+  @Override
+  public void SetHoodPosition(double position) {
+    hoodMotor.setControl(new MotionMagicVoltage(position));
+  }
 }
