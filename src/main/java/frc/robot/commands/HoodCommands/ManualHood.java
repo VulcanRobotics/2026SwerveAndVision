@@ -15,7 +15,7 @@ public class ManualHood {
           double speed =
               MathUtil.applyDeadband(MathUtil.clamp(axisSupply.getAsDouble(), -1.0, 1.0), 0.1);
 
-          hoodSubsystem.SetHoodSpeed(speed);
+          hoodSubsystem.SetHoodSpeed(speed * 0.2);
         },
         hoodSubsystem);
   }
