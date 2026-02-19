@@ -1,8 +1,10 @@
 package frc.robot.subsystems.hood;
 
+import com.ctre.phoenix6.configs.CommutationConfigs;
 import com.ctre.phoenix6.configs.TalonFXSConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFXS;
+import com.ctre.phoenix6.signals.MotorArrangementValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 public class HoodIOReal implements HoodIO {
@@ -10,6 +12,7 @@ public class HoodIOReal implements HoodIO {
   TalonFXS hoodMotor = new TalonFXS(19);
 
   TalonFXSConfiguration motorConfig = new TalonFXSConfiguration();
+  CommutationConfigs communtationConfig = new CommutationConfigs();
 
   public HoodIOReal() {
     var slot0Configs = motorConfig.Slot0;
@@ -19,8 +22,11 @@ public class HoodIOReal implements HoodIO {
     slot0Configs.kP = hoodKP.get();
     slot0Configs.kI = hoodKI.get();
     slot0Configs.kD = hoodKD.get();
-
     hoodMotor.getConfigurator().apply(motorConfig);
+
+    // Set Motor Type with TalonFXS
+    communtationConfig.MotorArrangement = MotorArrangementValue.Minion_JST;
+    hoodMotor.getConfigurator().apply(communtationConfig);
     hoodMotor.setNeutralMode(NeutralModeValue.Brake);
   }
 
