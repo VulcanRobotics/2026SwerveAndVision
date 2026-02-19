@@ -6,10 +6,7 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 public class HoodIOReal implements HoodIO {
-  // TalonFX hoodMotor = new TalonFX(19);
-
-  // TalonFXConfiguration motorConfig = new TalonFXConfiguration();
-
+  
   TalonFXS hoodMotor = new TalonFXS(19);
 
   TalonFXSConfiguration motorConfig = new TalonFXSConfiguration();
@@ -23,7 +20,7 @@ public class HoodIOReal implements HoodIO {
     slot0Configs.kI = hoodKI.get();
     slot0Configs.kD = hoodKD.get();
 
-    hoodMotor.getConfigurator().apply(motorConfig);    
+    hoodMotor.getConfigurator().apply(motorConfig);
     hoodMotor.setNeutralMode(NeutralModeValue.Brake);
   }
 
