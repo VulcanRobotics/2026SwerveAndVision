@@ -24,4 +24,8 @@ public class HoodSubsystem extends SubsystemBase {
   public void SetHoodPosition(double position) {
     io.SetHoodPosition(position);
   }
+
+  public void ApplyPID() {
+    io.ApplyPID();
+  }
 }

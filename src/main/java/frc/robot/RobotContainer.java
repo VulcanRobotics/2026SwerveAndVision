@@ -29,6 +29,7 @@ import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.hood.*;
 import frc.robot.subsystems.hood.HoodIOReal;
 import frc.robot.subsystems.hood.HoodIOSim;
 import frc.robot.subsystems.hood.HoodSubsystem;
@@ -243,10 +244,9 @@ public class RobotContainer {
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
-
+    driverController.start().onTrue(new InstantCommand(() -> hoodSubsystem.ApplyPID()));
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
-    hoodSubsystem.setDefaultCommand(
-        ManualHood.joystickHoodControl(hoodSubsystem, () -> operatorController.getLeftY()));
+    driverController.rightStick().toggleOnTrue(new ManualHood(hoodSubsystem));
 
     driverController
         .start()

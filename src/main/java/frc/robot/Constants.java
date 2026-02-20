@@ -44,12 +44,16 @@ public final class Constants {
   }
 
   public final class Hood {
-    public static double hoodKP = 0;
+    public static double hoodKP = 0.8;
     public static double hoodKI = 0;
     public static double hoodKD = 0;
     public static double hoodKS = 0;
     public static double hoodKV = 0;
     public static double hoodKA = 0;
+    public static final double lowDegree = 27;
+    public static final double maxDegree = 45;
+    public static final double lowRotations = 0.28564453125;
+    public static final double maxRotations = 1.142578125;
   }
 
   public static class Kicker {

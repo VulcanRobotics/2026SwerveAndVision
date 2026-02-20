@@ -1,22 +1,43 @@
 package frc.robot.commands.HoodCommands;
 
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.Constants;
 import frc.robot.subsystems.hood.HoodSubsystem;
-import java.util.function.DoubleSupplier;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
-public class ManualHood {
+public class ManualHood extends Command {
 
-  public static Command joystickHoodControl(
-      HoodSubsystem hoodSubsystem, DoubleSupplier axisSupply) {
-    return Commands.run(
-        () -> {
-          double speed =
-              MathUtil.applyDeadband(MathUtil.clamp(axisSupply.getAsDouble(), -1.0, 1.0), 0.1);
+  HoodSubsystem hoodSubsystem;
 
-          hoodSubsystem.SetHoodSpeed(speed * 0.2);
-        },
-        hoodSubsystem);
+  public static LoggedNetworkNumber TargetPos =
+      new LoggedNetworkNumber("/Tuning/Hood/TargetPosition");
+
+  public static double hoodTargetPos = TargetPos.getAsDouble();
+
+  public ManualHood(HoodSubsystem hood) {
+
+    hoodSubsystem = hood;
+
+    addRequirements(hood);
   }
+
+  @Override
+  public void initialize() {
+
+    //hoodSubsystem.SetHoodPosition(1);
+  }
+
+  @Override
+  public void execute() {
+    double degreeToRotations =
+        (TargetPos.getAsDouble() - Constants.Hood.lowDegree)
+                * ((Constants.Hood.maxRotations - Constants.Hood.lowRotations)
+                    / (Constants.Hood.maxDegree - Constants.Hood.lowDegree))
+            + Constants.Hood.lowRotations;
+    // System.out.println(degreeToRotations);
+    hoodSubsystem.SetHoodPosition(hoodTargetPos);
+  }
+
+  @Override
+  public void end(boolean interrupted) {}
 }
