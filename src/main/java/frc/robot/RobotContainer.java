@@ -26,12 +26,15 @@ import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
+import frc.robot.commands.TurretCommands.SetTurretAngle;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.intake.*;
 import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.*;
 import frc.robot.subsystems.spindexer.*;
+import frc.robot.subsystems.turret.TurretIOReal;
+import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -60,6 +63,7 @@ public class RobotContainer {
 
   private final KickerSubsystem kickerSubsystem;
   private final SpindexerSubsystem spindexerSubsystem;
+  private final TurretSubsystem turretSubsystem;
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -100,6 +104,7 @@ public class RobotContainer {
 
         shooterSubsystem = new ShooterSubsystem(new ShooterIOReal());
         intakeSubsystem = new IntakeSubsystem(new IntakeIOReal());
+        turretSubsystem = new TurretSubsystem(new TurretIOReal());
         break;
 
       case SIM:
@@ -142,6 +147,8 @@ public class RobotContainer {
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
 
         intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
+
+        turretSubsystem = new TurretSubsystem(null);
         break;
 
       default:
@@ -163,6 +170,8 @@ public class RobotContainer {
         shooterSubsystem = new ShooterSubsystem(null);
 
         intakeSubsystem = new IntakeSubsystem(null);
+
+        turretSubsystem = new TurretSubsystem(null);
         break;
     }
 
@@ -245,6 +254,8 @@ public class RobotContainer {
                   spindexerSubsystem.ApplyPID();
                   kickerSubsystem.ApplyPID();
                 }));
+
+    operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

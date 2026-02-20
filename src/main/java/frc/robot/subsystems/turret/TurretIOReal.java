@@ -1,12 +1,16 @@
 package frc.robot.subsystems.turret;
 
+import static edu.wpi.first.units.Units.Degree;
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Rotations;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
+import edu.wpi.first.math.controller.ProfiledPIDController;
+import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class TurretIOReal implements TurretIO {
@@ -19,34 +23,37 @@ public class TurretIOReal implements TurretIO {
 
   private Angle targetTurretAngle;
 
+  private Constraints trapezoidConstraints = new Constraints(1000, 500);
+  private ProfiledPIDController turretController =
+      new ProfiledPIDController(
+          turretKP.get(), turretKI.get(), turretKD.get(), trapezoidConstraints);
+
   public TurretIOReal() {
-    var slot0Configs = turretMotorConfig.Slot0;
+    /*var slot0Configs = turretMotorConfig.Slot0;
     slot0Configs.kP = turretKP.get();
     slot0Configs.kI = turretKI.get();
     slot0Configs.kD = turretKD.get();
     slot0Configs.kS = turretKS.get();
     slot0Configs.kV = turretKV.get();
-    slot0Configs.kA = turretKA.get();
+    slot0Configs.kA = turretKA.get();*/
 
-    turretMotor.getConfigurator().apply(turretMotorConfig);
-
-    ZeroTurretEncoder();
+    // turretMotor.getConfigurator().apply(turretMotorConfig);
   }
-
-  private void ZeroTurretEncoder() {}
 
   @Override
   public boolean SetTurretAngle(Angle angle) {
 
     boolean reachedTarget =
         angle.minus(GetTurretAngle()).abs(Degrees)
-            <= Constants.Turret.motorAngleThreshold.magnitude();
+            <= Constants.Turret.motorAngleThreshold.in(Degrees);
 
     if (reachedTarget) {
       return true;
     }
 
-    turretMotor.setControl(new MotionMagicVoltage(angle));
+    double pidVoltage = turretController.calculate(GetTurretAngle().in(Degrees), angle.in(Degrees));
+    System.err.println(turretController.getP());
+    turretMotor.setVoltage(pidVoltage);
 
     targetTurretAngle = angle;
 
@@ -57,11 +64,16 @@ public class TurretIOReal implements TurretIO {
   public Angle GetTurretAngle() {
 
     double e1Rot =
-        (turretEncoder1.getAbsolutePosition().getValueAsDouble() + 1.0)
-            / 2.0; // needs to include offset
+        ((turretEncoder1.getAbsolutePosition().getValueAsDouble() + 0.5)
+                - Constants.Turret.turretEncoder1ZeroPosition
+                + 1)
+            % 1; // right now this just converts the -0.5 to 0.5 to 0 to 1
     double e2Rot =
-        (turretEncoder2.getAbsolutePosition().getValueAsDouble() + 1.0)
-            / 2.0; // right now this just converts the -1 to 1 to 0 to 1
+        ((turretEncoder2.getAbsolutePosition().getValueAsDouble() + 0.5)
+                - Constants.Turret.turretEncoder2ZeroPosition
+                + 1)
+            % 1; // the modulo is used to handle wrapping around when the offset is added so the
+    // range is kept from 0-1
 
     double[] possibleRots1 =
         new double
@@ -92,25 +104,30 @@ public class TurretIOReal implements TurretIO {
     if (foundRot != -99999) {
       return Degrees.of(foundRot * 360);
     } else {
-      return null;
+      return Degree.of(-1);
     }
   }
 
-  public void ApplyPID() {
-    var slot0Configs = turretMotorConfig.Slot0;
-    slot0Configs.kP = turretKP.get();
-    slot0Configs.kI = turretKI.get();
-    slot0Configs.kD = turretKD.get();
-    slot0Configs.kS = turretKS.get();
-    slot0Configs.kV = turretKV.get();
-    slot0Configs.kA = turretKA.get();
+  @Override
+  public void SetTurretMotorSpeed(double speed) {
+    turretMotor.set(0);
+  }
 
-    turretMotor.getConfigurator().apply(turretMotorConfig);
+  public void ApplyPID() {
+    turretController.setPID(turretKP.get(), turretKI.get(), turretKD.get());
   }
 
   @Override
   public void updateInputs(TurretIOInputs inputs) {
     inputs.targetTurretAngle = targetTurretAngle;
     inputs.currentTurretAngle = GetTurretAngle();
+
+    SmartDashboard.putNumber(
+        "TurretEncoder1 Angle",
+        (turretEncoder1.getAbsolutePosition().getValue().in(Rotations) + 0.5));
+
+    SmartDashboard.putNumber(
+        "TurretEncoder2 Angle",
+        (turretEncoder2.getAbsolutePosition().getValue().in(Rotations) + 0.5));
   }
 }

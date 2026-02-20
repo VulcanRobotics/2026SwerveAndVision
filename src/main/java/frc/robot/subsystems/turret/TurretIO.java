@@ -1,5 +1,7 @@
 package frc.robot.subsystems.turret;
 
+import static edu.wpi.first.units.Units.Degrees;
+
 import edu.wpi.first.units.measure.*;
 import frc.robot.Constants;
 import org.littletonrobotics.junction.AutoLog;
@@ -22,9 +24,11 @@ public interface TurretIO {
 
   @AutoLog
   public static class TurretIOInputs {
-    public Angle targetTurretAngle;
-    public Angle currentTurretAngle;
+    public Angle targetTurretAngle = Degrees.of(0);
+    public Angle currentTurretAngle = Degrees.of(0);
   }
+
+  public default void SetTurretMotorSpeed(double speed) {}
 
   public default boolean SetTurretAngle(Angle angle) {
     return false;

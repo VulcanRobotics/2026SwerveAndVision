@@ -8,11 +8,10 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Degrees;
-
-import edu.wpi.first.units.measure.Angle;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.RobotBase;
@@ -52,12 +51,12 @@ public final class Constants {
 
     public static final int turretGearTeeth = 90;
 
-    public static final double turretEncoderDeadband = 0.000001;
+    public static final double turretEncoderDeadband = 0.005;
 
-    public static final double turretEncoder1ZeroPosition = 0;
-    public static final double turretEncoder2ZeroPosition = 0;
+    public static final double turretEncoder1ZeroPosition = 0.784;
+    public static final double turretEncoder2ZeroPosition = 0.041;
   }
-  
+
   public final class Shooter {
     public static double shooterKP = 0;
     public static double shooterKI = 0;
