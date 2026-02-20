@@ -253,6 +253,7 @@ public class RobotContainer {
                 () -> {
                   spindexerSubsystem.ApplyPID();
                   kickerSubsystem.ApplyPID();
+                  turretSubsystem.ApplyPID();
                 }));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));

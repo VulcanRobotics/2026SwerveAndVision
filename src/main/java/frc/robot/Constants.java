@@ -37,7 +37,7 @@ public final class Constants {
   }
 
   public static class Turret {
-    public static final Angle motorAngleThreshold = Degrees.of(0.01);
+    public static final Angle motorAngleThreshold = Degrees.of(0.5);
 
     public static final double kTurretKP = 0;
     public static final double kTurretKI = 0;

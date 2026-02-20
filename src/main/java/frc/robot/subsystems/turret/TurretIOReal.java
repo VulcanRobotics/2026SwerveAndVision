@@ -14,7 +14,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class TurretIOReal implements TurretIO {
-  private TalonFX turretMotor = new TalonFX(13);
+  private TalonFX turretMotor = new TalonFX(14);
 
   private TalonFXConfiguration turretMotorConfig = new TalonFXConfiguration();
 
@@ -23,7 +23,7 @@ public class TurretIOReal implements TurretIO {
 
   private Angle targetTurretAngle;
 
-  private Constraints trapezoidConstraints = new Constraints(1000, 500);
+  private Constraints trapezoidConstraints = new Constraints(30, 10);
   private ProfiledPIDController turretController =
       new ProfiledPIDController(
           turretKP.get(), turretKI.get(), turretKD.get(), trapezoidConstraints);
@@ -38,6 +38,8 @@ public class TurretIOReal implements TurretIO {
     slot0Configs.kA = turretKA.get();*/
 
     // turretMotor.getConfigurator().apply(turretMotorConfig);
+
+    turretController.enableContinuousInput(0, 360);
   }
 
   @Override
@@ -52,7 +54,7 @@ public class TurretIOReal implements TurretIO {
     }
 
     double pidVoltage = turretController.calculate(GetTurretAngle().in(Degrees), angle.in(Degrees));
-    System.err.println(turretController.getP());
+
     turretMotor.setVoltage(pidVoltage);
 
     targetTurretAngle = angle;
@@ -113,8 +115,11 @@ public class TurretIOReal implements TurretIO {
     turretMotor.set(0);
   }
 
+  @Override
   public void ApplyPID() {
     turretController.setPID(turretKP.get(), turretKI.get(), turretKD.get());
+
+    System.out.println(turretKP.get());
   }
 
   @Override

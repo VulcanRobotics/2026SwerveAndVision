@@ -30,6 +30,10 @@ public class TurretSubsystem extends SubsystemBase {
     io.SetTurretMotorSpeed(speed);
   }
 
+  public void ApplyPID() {
+    io.ApplyPID();
+  }
+
   @Override
   public void periodic() {
     turretAngleLogger.set(turretInputs.currentTurretAngle.in(Degrees));

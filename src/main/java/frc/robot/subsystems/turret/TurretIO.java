@@ -38,5 +38,7 @@ public interface TurretIO {
     return null;
   }
 
+  public default void ApplyPID() {}
+
   public default void updateInputs(TurretIOInputs inputs) {}
 }
