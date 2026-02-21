@@ -55,16 +55,16 @@ public class VisionConstants {
   public static double CAMERA_CORNER_Z_MEASURE = 7.903;
   public static Transform3d robotToCameraFL =
       new Transform3d(
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_Z_MEASURE),
-          new Rotation3d(Degrees.of(0.0), Degrees.of(-20), Degrees.of(45)));
+          Inches.of(-5.3),
+          Inches.of(12.5),
+          Inches.of(18.5),
+          new Rotation3d(Degrees.of(0.0), Degrees.of(-15), Degrees.of(45)));
   public static Transform3d robotToCameraFR =
       new Transform3d(
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(-CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_Z_MEASURE),
-          new Rotation3d(Degrees.of(0.0), Degrees.of(-20), Degrees.of(-45)));
+          Inches.of(-5.3),
+          Inches.of(12.5),
+          Inches.of(18.5),
+          new Rotation3d(Degrees.of(0.0), Degrees.of(-15), Degrees.of(-45)));
   public static Transform3d robotToCameraBL =
       new Transform3d(
           Inches.of(-CAMERA_CORNER_XY_MEASURE),
