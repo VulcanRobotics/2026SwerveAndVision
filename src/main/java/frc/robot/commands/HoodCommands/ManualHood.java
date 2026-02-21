@@ -24,7 +24,7 @@ public class ManualHood extends Command {
   @Override
   public void initialize() {
 
-    //hoodSubsystem.SetHoodPosition(1);
+    // hoodSubsystem.SetHoodPosition(1);
   }
 
   @Override

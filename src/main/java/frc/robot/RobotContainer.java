@@ -21,7 +21,8 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.HoodCommands.ManualHood;
+import frc.robot.commands.HoodCommands.RunHoodMotorDown;
+import frc.robot.commands.HoodCommands.RunHoodMotorUp;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
@@ -246,7 +247,8 @@ public class RobotContainer {
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
     driverController.start().onTrue(new InstantCommand(() -> hoodSubsystem.ApplyPID()));
     driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
-    driverController.rightStick().toggleOnTrue(new ManualHood(hoodSubsystem));
+    driverController.povUp().whileTrue(new RunHoodMotorUp(hoodSubsystem));
+    driverController.povDown().whileTrue(new RunHoodMotorDown(hoodSubsystem));
 
     driverController
         .start()
