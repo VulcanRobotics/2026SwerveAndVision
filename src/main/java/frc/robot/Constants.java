@@ -42,7 +42,7 @@ public final class Constants {
     public static final double kTurretKP = 0;
     public static final double kTurretKI = 0;
     public static final double kTurretKD = 0;
-    public static final double kTurretKS = 0;
+    public static final double kTurretKS = 0.33;
     public static final double kTurretKV = 0;
     public static final double kTurretKA = 0;
 

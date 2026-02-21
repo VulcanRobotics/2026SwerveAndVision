@@ -26,6 +26,7 @@ import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
+import frc.robot.commands.TurretCommands.ManualTurretJoystick;
 import frc.robot.commands.TurretCommands.SetTurretAngle;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
@@ -213,6 +214,8 @@ public class RobotContainer {
             () -> -driverController.getLeftX(),
             () -> -driverController.getRightX()));
 
+    turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
+
     // Lock to 0° when A button is held
     driverController
         .a()
@@ -286,6 +289,10 @@ public class RobotContainer {
     Logger.recordOutput(
         "FieldSimulation/FuelOnField",
         SimulatedArena.getInstance().getGamePiecesArrayByType("Fuel"));
+  }
+
+  private Command GetTurretDefaultCommand() {
+    return new ManualTurretJoystick(turretSubsystem, () -> -operatorController.getRightX());
   }
 
   /* public void UseVision(boolean use_vision) {

@@ -10,7 +10,7 @@ public class SetTurretAngle extends Command {
 
   TurretSubsystem turretSubsystem;
 
-  LoggedNetworkNumber targetVelocity = new LoggedNetworkNumber("/Tuning/Turret/TargetAngle", 90);
+  LoggedNetworkNumber targetAngle = new LoggedNetworkNumber("/Tuning/Turret/TargetAngle", 90);
 
   boolean reachedTarget = false;
 
@@ -27,7 +27,7 @@ public class SetTurretAngle extends Command {
 
   @Override
   public void execute() {
-    reachedTarget = turretSubsystem.SetTurretAngle(Degrees.of(targetVelocity.get()));
+    reachedTarget = turretSubsystem.SetTurretAngle(Degrees.of(targetAngle.get()));
   }
 
   @Override
