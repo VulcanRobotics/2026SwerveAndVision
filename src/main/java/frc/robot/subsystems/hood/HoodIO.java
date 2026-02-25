@@ -19,6 +19,8 @@ public interface HoodIO {
       new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KV", Constants.Hood.hoodKV);
   public LoggedNetworkNumber hoodKA =
       new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KA", Constants.Hood.hoodKA);
+  public LoggedNetworkNumber targetSpeed =
+      new LoggedNetworkNumber("/Tuning/Hood/TargetHoodSpeed", Constants.Hood.hoodSpeed);
 
   @AutoLog
   public static class HoodIOInputs {

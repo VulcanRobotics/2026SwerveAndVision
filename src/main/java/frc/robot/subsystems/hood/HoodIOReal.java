@@ -45,7 +45,8 @@ public class HoodIOReal implements HoodIO {
 
   @Override
   public void SetHoodPosition(double hoodPosition) { // in degrees of big gear
-    hoodMotor.setControl(new MotionMagicVoltage(MathUtil.clamp(((hoodPosition/360.0)*Constants.Hood.gearRatio), Constants.Hood.lowDegree, Constants.Hood.maxDegree)));
+    hoodMotor.setControl(new MotionMagicVoltage(
+      MathUtil.clamp(((hoodPosition/360.0)*Constants.Hood.gearRatio), Constants.Hood.lowDegree, Constants.Hood.maxDegree)));
   }
 
   @Override

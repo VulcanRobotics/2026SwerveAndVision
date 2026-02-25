@@ -1,16 +1,12 @@
 package frc.robot.commands.HoodCommands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.Constants;
+import frc.robot.subsystems.hood.HoodIO;
 import frc.robot.subsystems.hood.HoodSubsystem;
-import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class RunHoodMotorDown extends Command {
 
   HoodSubsystem hoodSubsystem;
-
-  public static LoggedNetworkNumber TargetDownSpeed =
-      new LoggedNetworkNumber("/Tuning/Hood/TargetHoodDownSpeed", Constants.Hood.hoodSpeed);
 
   public RunHoodMotorDown(HoodSubsystem hood) {
 
@@ -24,7 +20,7 @@ public class RunHoodMotorDown extends Command {
 
   @Override
   public void execute() {
-    hoodSubsystem.SetHoodSpeed(-TargetDownSpeed.getAsDouble());
+    hoodSubsystem.SetHoodSpeed(HoodIO.targetSpeed.getAsDouble());
   }
 
   @Override

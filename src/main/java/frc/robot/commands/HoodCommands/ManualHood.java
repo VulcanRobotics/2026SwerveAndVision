@@ -5,6 +5,7 @@ import frc.robot.Constants;
 import frc.robot.subsystems.hood.HoodSubsystem;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 import edu.wpi.first.math.MathUtil;
+
 public class ManualHood extends Command {
 
   HoodSubsystem hoodSubsystem;
@@ -25,7 +26,7 @@ public class ManualHood extends Command {
 
   @Override
   public void execute() {
-    hoodSubsystem.SetHoodPosition(MathUtil.clamp(TargetPos.getAsDouble(), Constants.Hood.kMinHoodPos, Constants.Hood.kMaxHoodPos));
+    hoodSubsystem.SetHoodPosition(MathUtil.clamp(TargetPos.getAsDouble(), Constants.Hood.lowDegree, Constants.Hood.maxDegree));
   }
 
   @Override
