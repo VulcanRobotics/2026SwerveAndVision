@@ -20,7 +20,7 @@ public class RunHoodMotorDown extends Command {
 
   @Override
   public void execute() {
-    hoodSubsystem.SetHoodSpeed(HoodIO.targetSpeed.getAsDouble());
+    hoodSubsystem.SetHoodSpeed(-HoodIO.targetSpeed.getAsDouble());
   }
 
   @Override

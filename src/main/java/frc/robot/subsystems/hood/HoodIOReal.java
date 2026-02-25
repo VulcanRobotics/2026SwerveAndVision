@@ -1,11 +1,11 @@
 package frc.robot.subsystems.hood;
 
-import edu.wpi.first.math.MathUtil;
 import com.ctre.phoenix6.configs.TalonFXSConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFXS;
 import com.ctre.phoenix6.signals.MotorArrangementValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
@@ -45,8 +45,12 @@ public class HoodIOReal implements HoodIO {
 
   @Override
   public void SetHoodPosition(double hoodPosition) { // in degrees of big gear
-    hoodMotor.setControl(new MotionMagicVoltage(
-      MathUtil.clamp(((hoodPosition/360.0)*Constants.Hood.gearRatio), Constants.Hood.lowDegree, Constants.Hood.maxDegree)));
+    hoodMotor.setControl(
+        new MotionMagicVoltage(
+            MathUtil.clamp(
+                ((hoodPosition / 360.0) * Constants.Hood.gearRatio),
+                Constants.Hood.lowDegree,
+                Constants.Hood.maxDegree)));
   }
 
   @Override

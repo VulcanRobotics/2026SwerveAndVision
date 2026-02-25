@@ -50,7 +50,7 @@ public final class Constants {
     public static double hoodKS = 0;
     public static double hoodKV = 0;
     public static double hoodKA = 0;
-    public static final double gearRatio = 36.0/16.0;
+    public static final double gearRatio = 36.0 / 16.0;
     public static final double lowDegree = 0;
     public static final double maxDegree = 20;
     public static final double lowRotations = 0.28564453125;
