@@ -1,16 +1,19 @@
 package frc.robot.subsystems.turret;
 
 import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.DegreesPerSecond;
 
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class TurretIOReal implements TurretIO {
@@ -24,7 +27,8 @@ public class TurretIOReal implements TurretIO {
 
   private Angle targetTurretAngle;
 
-  private Constraints trapezoidConstraints = new Constraints(3, 3);
+  private Constraints trapezoidConstraints =
+      new Constraints(360, 720); // degrees/s and degrees/s^2 of turret gear
   private ProfiledPIDController turretController =
       new ProfiledPIDController(
           turretKP.get(), turretKI.get(), turretKD.get(), trapezoidConstraints);
@@ -48,6 +52,8 @@ public class TurretIOReal implements TurretIO {
 
     turretMotor.getConfigurator().apply(turretOutputConfig);
 
+    turretMotor.setNeutralMode(NeutralModeValue.Brake);
+
     turretController.enableContinuousInput(0, 360);
   }
 
@@ -67,14 +73,21 @@ public class TurretIOReal implements TurretIO {
 
     var setPointVel = turretController.getSetpoint().velocity;
 
-    turretMotor.setVoltage(
-        pidVoltage + turretFeedForward.calculateWithVelocities(lastTurretVelocity, setPointVel));
+    double ffVoltage = turretFeedForward.calculateWithVelocities(lastTurretVelocity, setPointVel);
+
+    turretMotor.setVoltage(pidVoltage + ffVoltage);
 
     lastTurretVelocity = setPointVel;
 
     targetTurretAngle = angle;
 
     return false;
+  }
+
+  @Override
+  public void ResetTurretController() {
+    turretController.reset(
+        GetTurretAngle().in(Degrees), turretMotor.getVelocity().getValueAsDouble());
   }
 
   @Override
@@ -146,6 +159,9 @@ public class TurretIOReal implements TurretIO {
     inputs.targetTurretAngle = targetTurretAngle;
 
     Angle currentTurretAngle = GetTurretAngle();
+
+    SmartDashboard.putNumber(
+        "Turret Velocity", turretMotor.getVelocity().getValue().in(DegreesPerSecond) / 37.5);
 
     if (currentTurretAngle.in(Degrees)
         != -1) { // if we didn't find a valid match then don't update the angle - indicates

@@ -34,6 +34,8 @@ public interface TurretIO {
     return false;
   }
 
+  public default void ResetTurretController() {}
+
   public default Angle GetTurretAngle() {
     return null;
   }

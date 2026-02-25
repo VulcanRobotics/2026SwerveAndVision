@@ -23,6 +23,7 @@ public class SetTurretAngle extends Command {
   @Override
   public void initialize() {
     reachedTarget = false;
+    turretSubsystem.ResetTurretController();
   }
 
   @Override
