@@ -13,6 +13,7 @@ import static frc.robot.subsystems.vision.VisionConstants.*;
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -28,6 +29,7 @@ import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
 import frc.robot.commands.TurretCommands.SetTurretAngle;
+import frc.robot.commands.TurretCommands.TurretTrackPosition;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.intake.*;
@@ -260,6 +262,19 @@ public class RobotContainer {
                 }));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
+
+    operatorController
+        .b()
+        .whileTrue(
+            new TurretTrackPosition(
+                turretSubsystem,
+                drive,
+                new Pose2d(
+                    new Translation2d(
+                        Inches.of(182.11), // x - center of hub
+                        Inches.of(158.84) // y - center of hub
+                        ),
+                    new Rotation2d(Math.PI))));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

@@ -11,6 +11,7 @@ import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
@@ -55,6 +56,8 @@ public final class Constants {
 
     public static final double turretEncoder1ZeroPosition = 0.784;
     public static final double turretEncoder2ZeroPosition = 0.041;
+
+    public static final Translation2d turretOffset = new Translation2d(-5.75, 6.25);
   }
 
   public final class Shooter {

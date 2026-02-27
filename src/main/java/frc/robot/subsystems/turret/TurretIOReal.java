@@ -9,6 +9,7 @@ import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
@@ -59,6 +60,7 @@ public class TurretIOReal implements TurretIO {
 
   @Override
   public boolean SetTurretAngle(Angle angle) {
+    angle = Degrees.of(MathUtil.clamp(angle.in(Degrees), 0, 360));
 
     Angle currentAngle = GetTurretAngle();
 
