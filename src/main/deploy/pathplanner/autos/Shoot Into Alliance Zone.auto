@@ -13,7 +13,7 @@
         {
           "type": "path",
           "data": {
-            "pathName": "To Neutral"
+            "pathName": "Starting Line Left to Neutral"
           }
         },
         {
@@ -23,7 +23,26 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Through Neutral Zone"
+                  "pathName": "First Half Neutral"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Autoshoot"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Second Half Neutral"
                 }
               },
               {

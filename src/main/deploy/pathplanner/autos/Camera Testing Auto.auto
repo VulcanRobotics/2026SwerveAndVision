@@ -7,31 +7,43 @@
         {
           "type": "path",
           "data": {
-            "pathName": "To Depot"
+            "pathName": "Start to Depot"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Depot to Middle"
+            "pathName": "Depot to Starting Line Left"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Through Neutral Zone"
+            "pathName": "Starting Line Left to Neutral"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Middle to Shooting"
+            "pathName": "First Half Neutral"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "Shooting to Climb"
+            "pathName": "Second Half Neutral"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Neutral to Starting Line Right"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Starting Line Right To Start"
           }
         }
       ]

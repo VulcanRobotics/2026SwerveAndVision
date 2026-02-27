@@ -13,7 +13,19 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Half Neutral Pickup"
+            "pathName": "Starting Line Left to Neutral"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "First Half Neutral"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Neutral to Starting Line Left"
           }
         },
         {
