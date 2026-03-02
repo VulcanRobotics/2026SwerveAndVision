@@ -249,7 +249,13 @@ public class RobotContainer {
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 
-    driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
+    driverController
+        .y()
+        .onTrue(
+            new SimShootFuel(
+                shooterSubsystem,
+                driveSimulation)); // remove this at some point - it crashes the code when running
+    // on the real robot
 
     driverController
         .start()
@@ -271,10 +277,23 @@ public class RobotContainer {
                 drive,
                 new Pose2d(
                     new Translation2d(
-                        Inches.of(182.11), // x - center of hub
-                        Inches.of(158.84) // y - center of hub
+                        Inches.of(181.56),
+                        Inches.of(158.32)
                         ),
-                    new Rotation2d(Math.PI))));
+                    new Rotation2d(Math.PI)))); // tracks to center of hub position
+
+    operatorController
+        .y()
+        .onTrue(
+            new InstantCommand(
+                () ->
+                    drive.setPose(
+                        new Pose2d(
+                            new Translation2d(
+                                Inches.of(182.11 - 23.5 - 4 - 13.5),
+                                Inches.of(158.32)
+                                ),
+                            drive.getRotation())))); // Used to tell robot where it is - robot must be physically at this position
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

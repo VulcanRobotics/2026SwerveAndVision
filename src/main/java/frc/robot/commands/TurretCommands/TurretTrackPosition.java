@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.Degrees;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
@@ -26,21 +25,20 @@ public class TurretTrackPosition extends Command {
   }
 
   @Override
-  public void execute() {
-    // get vector between robot and pos
-    // apply turret offset
-    // find target angle based on position
-    // subtract robot heading
-    // setAngle function
+  public void initialize() {
+    turretSubsystem.ResetTurretController();
+  }
 
+  @Override
+  public void execute() {
     Pose2d robotPose = drive.getPose();
 
     Translation2d turretPosition =
         robotPose
             .getTranslation()
             .plus(
-                Constants.Turret.turretOffset.rotateAround(
-                    robotPose.getTranslation(), robotPose.getRotation()));
+                Constants.Turret.turretOffset.rotateBy(
+                    robotPose.getRotation()));
 
     Rotation2d rotationToTarget = RotationToTarget(turretPosition, targetPose.getTranslation());
 
@@ -49,9 +47,7 @@ public class TurretTrackPosition extends Command {
                 + 360)
             % 360;
 
-    SmartDashboard.putNumber("Turret Tracking Angle", turretAngle);
-
-    // turretSubsystem.SetTurretAngle(Degrees.of(turretAngle));
+    turretSubsystem.SetTurretAngle(Degrees.of(turretAngle));
   }
 
   @Override
