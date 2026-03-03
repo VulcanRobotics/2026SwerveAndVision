@@ -6,6 +6,7 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import edu.wpi.first.units.measure.AngularVelocity;
 
@@ -27,6 +28,8 @@ public class ShooterIOReal implements ShooterIO {
     slot0Configs.kP = shooterKP.get();
     slot0Configs.kI = shooterKI.get();
     slot0Configs.kD = shooterKD.get();
+
+    motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
 
     shooterMotor.getConfigurator().apply(motorConfig);
     followerMotor.getConfigurator().apply(motorConfig);
