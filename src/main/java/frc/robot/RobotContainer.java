@@ -13,6 +13,7 @@ import static frc.robot.subsystems.vision.VisionConstants.*;
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -26,12 +27,17 @@ import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
+import frc.robot.commands.TurretCommands.ManualTurretJoystick;
+import frc.robot.commands.TurretCommands.SetTurretAngle;
+import frc.robot.commands.TurretCommands.TurretTrackPosition;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
 import frc.robot.subsystems.intake.*;
 import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.*;
 import frc.robot.subsystems.spindexer.*;
+import frc.robot.subsystems.turret.TurretIOReal;
+import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -60,6 +66,7 @@ public class RobotContainer {
 
   private final KickerSubsystem kickerSubsystem;
   private final SpindexerSubsystem spindexerSubsystem;
+  private final TurretSubsystem turretSubsystem;
 
   // Controller
   private final CommandXboxController driverController = new CommandXboxController(0);
@@ -100,6 +107,7 @@ public class RobotContainer {
 
         shooterSubsystem = new ShooterSubsystem(new ShooterIOReal());
         intakeSubsystem = new IntakeSubsystem(new IntakeIOReal());
+        turretSubsystem = new TurretSubsystem(new TurretIOReal());
         break;
 
       case SIM:
@@ -142,6 +150,8 @@ public class RobotContainer {
         shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
 
         intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
+
+        turretSubsystem = new TurretSubsystem(null);
         break;
 
       default:
@@ -163,6 +173,8 @@ public class RobotContainer {
         shooterSubsystem = new ShooterSubsystem(null);
 
         intakeSubsystem = new IntakeSubsystem(null);
+
+        turretSubsystem = new TurretSubsystem(null);
         break;
     }
 
@@ -204,6 +216,8 @@ public class RobotContainer {
             () -> -driverController.getLeftX(),
             () -> -driverController.getRightX()));
 
+    turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
+
     // Lock to 0° when A button is held
     driverController
         .a()
@@ -229,13 +243,21 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     driverController.rightTrigger().whileTrue(new FeedTurret(kickerSubsystem, spindexerSubsystem));
-    operatorController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+    operatorController
+        .rightTrigger()
+        .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
     driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
 
-    driverController.y().onTrue(new SimShootFuel(shooterSubsystem, driveSimulation));
+    driverController
+        .y()
+        .onTrue(
+            new SimShootFuel(
+                shooterSubsystem,
+                driveSimulation)); // remove this at some point - it crashes the code when running
+    // on the real robot
 
     driverController
         .start()
@@ -244,7 +266,32 @@ public class RobotContainer {
                 () -> {
                   spindexerSubsystem.ApplyPID();
                   kickerSubsystem.ApplyPID();
+                  turretSubsystem.ApplyPID();
                 }));
+
+    operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
+
+    operatorController
+        .b()
+        .whileTrue(
+            new TurretTrackPosition(
+                turretSubsystem,
+                drive,
+                new Pose2d(
+                    new Translation2d(Inches.of(181.56), Inches.of(158.32)),
+                    new Rotation2d(Math.PI)))); // tracks to center of hub position
+
+    operatorController
+        .y()
+        .onTrue(
+            new InstantCommand(
+                () ->
+                    drive.setPose(
+                        new Pose2d(
+                            new Translation2d(
+                                Inches.of(182.11 - 23.5 - 4 - 13.5), Inches.of(158.32)),
+                            drive.getRotation())))); // Used to tell robot where it is - robot must
+    // be physically at this position
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
@@ -274,6 +321,10 @@ public class RobotContainer {
     Logger.recordOutput(
         "FieldSimulation/FuelOnField",
         SimulatedArena.getInstance().getGamePiecesArrayByType("Fuel"));
+  }
+
+  private Command GetTurretDefaultCommand() {
+    return new ManualTurretJoystick(turretSubsystem, () -> -operatorController.getRightX());
   }
 
   /* public void UseVision(boolean use_vision) {

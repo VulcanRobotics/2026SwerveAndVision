@@ -7,9 +7,15 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.DegreesPerSecond;
+import static edu.wpi.first.units.Units.DegreesPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.RobotBase;
@@ -32,6 +38,34 @@ public final class Constants {
 
     /** Replaying from a log file. */
     REPLAY
+  }
+
+  public static class Turret {
+    public static final Angle motorAngleThreshold = Degrees.of(0.5);
+
+    public static final double kTurretKP = 0.1;
+    public static final double kTurretKI = 0;
+    public static final double kTurretKD = 0;
+    public static final double kTurretKS = 0.33;
+    public static final double kTurretKV = 0;
+    public static final double kTurretKA = 0;
+
+    public static final int turretEncoder1Teeth = 10;
+    public static final int turretEncoder2Teeth = 9;
+
+    public static final int turretGearTeeth = 90;
+
+    public static final double turretEncoderDeadband = 0.005;
+
+    public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
+    public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
+
+    public static final Translation2d turretOffset =
+        new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
+
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(100);
+    public static final AngularAcceleration turretMaxAcceleration =
+        DegreesPerSecondPerSecond.of(300);
   }
 
   public final class Shooter {
