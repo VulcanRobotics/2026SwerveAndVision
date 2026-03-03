@@ -25,12 +25,14 @@ public class ShootCommands {
     public LinearVelocity shootVelocity;
   }
 
-  private static Translation2d turretTranslation2d = new Translation2d(Meters.of(-0.2), Meters.of(-0.2));
+  private static Translation2d turretTranslation2d =
+      new Translation2d(Meters.of(-0.2), Meters.of(-0.2));
   private static Angle hoodAngle = Degrees.of(65);
-  private static Translation2d hubTarget = new Translation2d(
-                  Inches.of(182.11), // x - center of hub
-                  Inches.of(158.84) // y - center of hub
-                  );
+  private static Translation2d hubTarget =
+      new Translation2d(
+          Inches.of(182.11), // x - center of hub
+          Inches.of(158.84) // y - center of hub
+          );
 
   public static Command ShootFuel(SwerveDriveSimulation driveSimulation, IntakeSubsystem intake) {
 
@@ -38,47 +40,26 @@ public class ShootCommands {
         () -> {
           Pose2d robotPose = driveSimulation.getSimulatedDriveTrainPose();
 
-          // Angle launchAngle = Degrees.of(65.0);
-          Angle launchAngle = hoodAngle;
-
-          // Rotation2d targetRotation =
-          //    compensatedRotationToTarget(turretPose, hubTarget, launchAngle, driveSimulation);
-
-          // LinearVelocity launchVelocity =
-          //     requiredLaunchSpeed(
-          //         targetRotation, turretPose, hubTarget, launchAngle, driveSimulation);
-
           ShootParams shootParams =
-              // compensatedShootParams(turretPose, hubTarget, launchAngle, driveSimulation);
-              // compensatedRotationShootParams(turretPose, hubTarget, launchAngle,
-              // driveSimulation);
-              computeShootParams(robotPose, hubTarget, launchAngle, driveSimulation);
-          // simpleShootParams(turretPose, hubTarget, launchAngle);
+              computeShootParams(robotPose, hubTarget, hoodAngle, driveSimulation);
 
           Rotation2d targetRotation = shootParams.shootRotation;
           LinearVelocity launchVelocity = shootParams.shootVelocity;
 
-          System.out.println("targetRotation: " + targetRotation.getDegrees());
-          System.out.println("targetVelocity: " + launchVelocity);
+          // System.out.println("targetRotation: " + targetRotation.getDegrees());
+          // System.out.println("targetVelocity: " + launchVelocity);
 
           if (intake.fuelInIntake() > 0) {
             SimulatedArena.getInstance()
                 .addGamePieceProjectile(
                     new RebuiltFuelOnFly(
-                        // Obtain robot position from drive simulation
-                        // driveSimulation.getSimulatedDriveTrainPose().getTranslation(),
                         robotPose.getTranslation(),
-                        // new Translation2d(Meters.of(-0.2), Meters.of(0)),
                         turretTranslation2d,
                         driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative(),
-                        // new Rotation2d(0),
                         targetRotation,
-                        // driveSimulation.getSimulatedDriveTrainPose().getRotation(),
-                        Meters.of(0.5),
+                        Meters.of(0.5), // initial launch height
                         launchVelocity,
-                        // MetersPerSecond.of(10.0),
-                        launchAngle));
-            // Degrees.of(45)));
+                        hoodAngle));
 
             intake.removeFuelFromIntake(); // Remove one fuel from intake
           }
@@ -91,7 +72,8 @@ public class ShootCommands {
       Angle launchAngle,
       SwerveDriveSimulation driveSimulation) {
 
-    double latency = 0.5;
+    double latency = 0.2; // In seconds... this needs to be tuned
+
     Pose2d futureRobotPose2d = projectedTurretPose2d(robotPose2d, driveSimulation, latency);
     System.out.println("robotPose:" + robotPose2d);
     System.out.println("futureRobotPose:" + futureRobotPose2d);
@@ -100,18 +82,9 @@ public class ShootCommands {
     Rotation2d simple_yaw = shootParams_simple.shootRotation;
     LinearVelocity simple_velocity = shootParams_simple.shootVelocity;
 
-    // Rotation2d compensatedYaw =
     ShootParams shootParams_compensated =
-        compensatedRotation(
-            // robotPose2d, target, launchAngle, driveSimulation, simple_yaw, simple_velocity);
+        motionCompensatedShootParams(
             futureRobotPose2d, target, launchAngle, driveSimulation, simple_yaw, simple_velocity);
-    /* LinearVelocity compensatedVelocity =
-        compensatedVelocity(
-            turretPose, target, launchAngle, driveSimulation, compensatedYaw, simple_velocity);
-
-    ShootParams shootParams_compensated = new ShootParams();
-    shootParams_compensated.shootRotation = compensatedYaw;
-    shootParams_compensated.shootVelocity = compensatedVelocity; */
 
     return shootParams_compensated;
   }
@@ -141,7 +114,7 @@ public class ShootCommands {
 
     Translation2d turretTranslation =
         robotPose.getTranslation().plus(turretTranslation2dFieldRelative);
-    // Translation2d delta = target.minus(turretPose.getTranslation()); // vector robot -> target
+
     Translation2d delta = target.minus(turretTranslation); // vector robot -> target
 
     Rotation2d yawField = delta.getAngle(); // Rotation2d of that vector
@@ -165,8 +138,7 @@ public class ShootCommands {
     return shootParams;
   }
 
-  // private static Rotation2d compensatedRotation(
-  private static ShootParams compensatedRotation(
+  private static ShootParams motionCompensatedShootParams(
       Pose2d futureRobotPose,
       Translation2d target,
       Angle launchAngle,
@@ -180,11 +152,6 @@ public class ShootCommands {
     double vy = chassisField.vyMetersPerSecond;
     double omega = chassisField.omegaRadiansPerSecond;
 
-    // Translation2d shooterOffsetRobot = new Translation2d(Meters.of(-0.2), Meters.of(0));
-    // Translation2d shooterOffsetRobot = new Translation2d(Meters.of(0), Meters.of(0));
-    // shooter offset in field frame (meters)
-    // Pose2d robotPose = driveSimulation.getSimulatedDriveTrainPose();
-    // Translation2d rField = shooterOffsetRobot.rotateBy(robotPose.getRotation());
     Translation2d turretTranslation2dFieldRelative =
         turretTranslation2d.rotateBy(futureRobotPose.getRotation());
 
@@ -197,167 +164,41 @@ public class ShootCommands {
             futureRobotPose
                 .getTranslation()
                 .plus(turretTranslation2dFieldRelative)); // vector robot -> target
-    // Translation2d delta = target.minus(turretPose.getTranslation()); // vector robot -> target
+
     Rotation2d yawToTarget = delta.getAngle(); // Rotation2d of that vector
 
-    double ux = yawToTarget.getCos();
-    double uy = yawToTarget.getSin();
+    double ux = yawToTarget.getCos(); // x-component unit vector (field relative)
+    double uy = yawToTarget.getSin(); // y-component unit vecotr (field relative)
 
     double theta = launchAngle.in(Radians);
 
     double vFieldHoriz =
-        vField.baseUnitMagnitude() * Math.cos(theta); // horizontal component magnitude
+        vField.baseUnitMagnitude()
+            * Math.cos(theta); // horizontal shot velocity magnitude (in direction of shot)
 
     // desired FIELD horizontal velocity vector
-    double vDesiredFieldX = vFieldHoriz * ux;
-    double vDesiredFieldY = vFieldHoriz * uy;
+    double vDesiredFieldX = vFieldHoriz * ux; // x-component of shot velocity
+    double vDesiredFieldY = vFieldHoriz * uy; // y-component of shot velocity
 
     // required MUZZLE horizontal velocity vector (relative to robot)
-    double vMuzzleX = vDesiredFieldX - vShooterX;
-    double vMuzzleY = vDesiredFieldY - vShooterY;
+    double vMuzzleX = vDesiredFieldX - vShooterX; // subtract x-component of robot shooter velocity
+    double vMuzzleY = vDesiredFieldY - vShooterY; // subtract y-component of robot shooter velocity
 
-    double vMuzzleHX = vDesiredFieldX - vx;
-    double vMuzzleHY = vDesiredFieldY - vy;
+    double vMuzzleZ =
+        vField.in(MetersPerSecond) * Math.sin(theta); // z-component (vertical) of shot velocity
 
-    double vMuzzleZ = vField.in(MetersPerSecond) * Math.sin(theta);
+    // Overall compensated shot velocity (magnitude over x, y, and z)
     double compensatedMuzzle =
         Math.sqrt(vMuzzleX * vMuzzleX + vMuzzleY * vMuzzleY + vMuzzleZ * vMuzzleZ);
-    /* Math.sqrt(
-    vDesiredFieldX * vDesiredFieldX
-        + vDesiredFieldY * vDesiredFieldY
-        + vMuzzleZ * vMuzzleZ);*/
 
     System.out.println("v_0:" + vField + ", v_c:" + compensatedMuzzle);
+
+    // Compensated shot direction (yaw) for robot movement
     Rotation2d compensatedYaw = new Rotation2d(vMuzzleX, vMuzzleY);
-    // return compensatedYaw;
 
     ShootParams shootParams = new ShootParams();
     shootParams.shootRotation = compensatedYaw;
     shootParams.shootVelocity = Units.MetersPerSecond.of(compensatedMuzzle);
-
-    return shootParams;
-  }
-
-  private static LinearVelocity compensatedVelocity(
-      Pose2d turretPose,
-      Translation2d target,
-      Angle launchAngle,
-      SwerveDriveSimulation driveSimulation,
-      Rotation2d compensatedYawField,
-      LinearVelocity vField) {
-
-    // Field-relative x,y components of compensated yaw (firing angle)
-    double ux = compensatedYawField.getCos();
-    double uy = compensatedYawField.getSin();
-
-    System.out.println("Target yaw:" + compensatedYawField.getDegrees());
-    System.out.println("Target yaw u_x:" + ux + ", u_y:" + uy);
-
-    ChassisSpeeds chassisSpeedsField =
-        driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
-
-    // Robot's velocity component along the shot direction (dot product)
-    double vRobotHorizontal =
-        chassisSpeedsField.vxMetersPerSecond * ux + chassisSpeedsField.vyMetersPerSecond * uy;
-
-    System.out.println(
-        "Robot v_x:"
-            + chassisSpeedsField.vxMetersPerSecond
-            + ", v_y:"
-            + chassisSpeedsField.vyMetersPerSecond
-            + ", v_rh:"
-            + vRobotHorizontal);
-
-    double theta = launchAngle.in(Radians);
-    double compensatedHorizontalVelocity =
-        vField.in(MetersPerSecond) * Math.cos(theta) - vRobotHorizontal;
-
-    System.out.println(
-        "Shooter horizontal v_h:"
-            + vField.in(MetersPerSecond) * Math.cos(theta)
-            + ", v_hc:"
-            + compensatedHorizontalVelocity);
-    // Muzzle-relative speed needed so that (muzzle + robot) = field-relative desired
-    // double vRobotAlongLaunchAngle = vRobotHorizontal / Math.cos(theta.in(Radians));
-    // double muzzleSpeed = Math.max(vField.in(MetersPerSecond) - vRobotAlongLaunchAngle, 0.1);
-
-    // double muzzleSpeed = Math.max(compensatedHorizontalVelocity / Math.cos(theta), 0.1);
-    double verticalShootVelocity = vField.in(MetersPerSecond) * Math.sin(theta);
-
-    double muzzleSpeed =
-        Math.sqrt(
-            verticalShootVelocity * verticalShootVelocity
-                + compensatedHorizontalVelocity * compensatedHorizontalVelocity);
-    System.out.println("Shooter v_0:" + vField + ", v_c:" + muzzleSpeed);
-    // return vField;
-    return Units.MetersPerSecond.of(muzzleSpeed);
-  }
-
-  private static ShootParams compensatedShootParams(
-      Pose2d turretPose,
-      Translation2d target,
-      Angle launchAngle,
-      SwerveDriveSimulation driveSimulation) {
-    Translation2d delta = target.minus(turretPose.getTranslation()); // vector robot -> target
-    ChassisSpeeds chassisField = driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
-
-    double vx = chassisField.vxMetersPerSecond;
-    double vy = chassisField.vyMetersPerSecond;
-    double omega = chassisField.omegaRadiansPerSecond;
-
-    Translation2d shooterOffsetRobot = new Translation2d(Meters.of(0.2), Meters.of(0));
-    // shooter offset in field frame (meters)
-    Pose2d robotPose = driveSimulation.getSimulatedDriveTrainPose();
-    Translation2d rField = shooterOffsetRobot.rotateBy(robotPose.getRotation());
-
-    double vShooterX = vx + (-omega * rField.getY());
-    double vShooterY = vy + (omega * rField.getX());
-
-    Rotation2d yawToTarget = delta.getAngle(); // Rotation2d of that vector
-
-    double ux = yawToTarget.getCos();
-    double uy = yawToTarget.getSin();
-
-    double theta = launchAngle.in(Radians);
-    double g = GamePieceProjectile.GRAVITY;
-
-    double x = delta.getNorm(); // horizontal distance (m)
-    Distance heightDiff = Inches.of(72).minus(Meters.of(0.5));
-    double y = heightDiff.in(Units.Meters);
-
-    double denom = x * Math.tan(theta) - y;
-    if (denom <= 0.0) throw new IllegalArgumentException("No solution at this pitch.");
-
-    double vField = Math.sqrt((g * x * x) / (2.0 * Math.cos(theta) * Math.cos(theta) * denom));
-    double vFieldHoriz = vField * Math.cos(theta); // horizontal component magnitude
-
-    // desired FIELD horizontal velocity vector
-    double vDesiredFieldX = vFieldHoriz * ux;
-    double vDesiredFieldY = vFieldHoriz * uy;
-
-    // required MUZZLE horizontal velocity vector (relative to robot)
-    double vMuzzleX = vDesiredFieldX - vShooterX;
-    double vMuzzleY = vDesiredFieldY - vShooterY;
-
-    Rotation2d compensatedYaw = new Rotation2d(vMuzzleX, vMuzzleY);
-    // double vMuzzleHoriz = Math.hypot(vMuzzleX, vMuzzleY);
-
-    Rotation2d shotYawField =
-        driveSimulation.getSimulatedDriveTrainPose().getRotation().minus(compensatedYaw);
-    // targetRotation.minus(driveSimulation.getSimulatedDriveTrainPose().getRotation());
-    double ux2 = shotYawField.getCos();
-    double uy2 = shotYawField.getSin();
-
-    // Robot's velocity component along the shot direction (dot product)
-    double vAlong = chassisField.vxMetersPerSecond * ux2 + chassisField.vyMetersPerSecond * uy2;
-
-    // Muzzle-relative speed needed so that (muzzle + robot) = field-relative desired
-    double muzzleSpeed = Math.max(vField - vAlong, 0.01);
-
-    ShootParams shootParams = new ShootParams();
-    shootParams.shootRotation = compensatedYaw;
-    // shootParams.shootVelocity = Units.MetersPerSecond.of(muzzleSpeed);
-    shootParams.shootVelocity = Units.MetersPerSecond.of(vField);
 
     return shootParams;
   }
