@@ -36,9 +36,7 @@ public class TurretTrackPosition extends Command {
     Translation2d turretPosition =
         robotPose
             .getTranslation()
-            .plus(
-                Constants.Turret.turretOffset.rotateBy(
-                    robotPose.getRotation()));
+            .plus(Constants.Turret.turretOffset.rotateBy(robotPose.getRotation()));
 
     Rotation2d rotationToTarget = RotationToTarget(turretPosition, targetPose.getTranslation());
 

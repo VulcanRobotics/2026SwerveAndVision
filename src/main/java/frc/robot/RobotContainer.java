@@ -243,7 +243,9 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     driverController.rightTrigger().whileTrue(new FeedTurret(kickerSubsystem, spindexerSubsystem));
-    operatorController.rightTrigger().toggleOnTrue(new ShooterUpToSpeed(shooterSubsystem));
+    operatorController
+        .rightTrigger()
+        .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
     driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
@@ -276,10 +278,7 @@ public class RobotContainer {
                 turretSubsystem,
                 drive,
                 new Pose2d(
-                    new Translation2d(
-                        Inches.of(181.56),
-                        Inches.of(158.32)
-                        ),
+                    new Translation2d(Inches.of(181.56), Inches.of(158.32)),
                     new Rotation2d(Math.PI)))); // tracks to center of hub position
 
     operatorController
@@ -290,10 +289,9 @@ public class RobotContainer {
                     drive.setPose(
                         new Pose2d(
                             new Translation2d(
-                                Inches.of(182.11 - 23.5 - 4 - 13.5),
-                                Inches.of(158.32)
-                                ),
-                            drive.getRotation())))); // Used to tell robot where it is - robot must be physically at this position
+                                Inches.of(182.11 - 23.5 - 4 - 13.5), Inches.of(158.32)),
+                            drive.getRotation())))); // Used to tell robot where it is - robot must
+    // be physically at this position
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
