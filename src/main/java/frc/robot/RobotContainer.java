@@ -242,7 +242,7 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    driverController.rightTrigger().whileTrue(new FeedTurret(kickerSubsystem, spindexerSubsystem));
+    driverController.rightTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
     operatorController
         .rightTrigger()
         .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
