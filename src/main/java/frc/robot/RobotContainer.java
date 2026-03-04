@@ -290,7 +290,7 @@ public class RobotContainer {
                         new Pose2d(
                             new Translation2d(
                                 Inches.of(182.11 - 23.5 - 4 - 13.5), Inches.of(158.32)),
-                            drive.getRotation())))); // Used to tell robot where it is - robot must
+                            new Rotation2d())))); // Used to tell robot where it is - robot must
     // be physically at this position
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
