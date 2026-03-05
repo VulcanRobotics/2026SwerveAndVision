@@ -13,12 +13,16 @@ import static edu.wpi.first.units.Units.DegreesPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.RobotBase;
+import frc.robot.util.interpolatingMap.Interpolable;
+import frc.robot.util.interpolatingMap.InterpolatingDouble;
+import frc.robot.util.interpolatingMap.InterpolatingTreeMap;
 
 /**
  * This class defines the runtime mode used by AdvantageKit. The mode is always "real" when running
@@ -38,6 +42,29 @@ public final class Constants {
 
     /** Replaying from a log file. */
     REPLAY
+  }
+
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMap =
+      new InterpolatingTreeMap<>();
+
+  static {
+    shooterMap.put(new InterpolatingDouble(1.555 + 0.5842), new ShotParams(2525, 0.9758));
+    shooterMap.put(new InterpolatingDouble(2.033 + 0.5842), new ShotParams(2800, 1.1442));
+    shooterMap.put(new InterpolatingDouble(2.519 + 0.5842), new ShotParams(3000, 1.2915));
+    shooterMap.put(new InterpolatingDouble(2.997 + 0.5842), new ShotParams(3100, 1.3296));
+    shooterMap.put(
+        new InterpolatingDouble(3.959 + 0.5842),
+        new ShotParams(3300, 1.4333)); // needs more time data points
+    shooterMap.put(new InterpolatingDouble(4.53 + 0.5842), new ShotParams(3500, 1.4810));
+  }
+
+  public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
+    @Override
+    public ShotParams interpolate(ShotParams endValue, double t) {
+      return new ShotParams(
+          MathUtil.interpolate(this.rpm, endValue.rpm, t),
+          MathUtil.interpolate(this.time, endValue.time, t));
+    }
   }
 
   public static class Turret {
@@ -66,6 +93,8 @@ public final class Constants {
     public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(100);
     public static final AngularAcceleration turretMaxAcceleration =
         DegreesPerSecondPerSecond.of(300);
+
+    public static final double targetingLatencyCompensation = 0.3;
   }
 
   public final class Shooter {

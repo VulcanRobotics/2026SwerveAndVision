@@ -1,0 +1,133 @@
+package frc.robot.commands;
+
+import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.RPM;
+
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants;
+import frc.robot.Constants.ShotParams;
+import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.kicker.KickerSubsystem;
+import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.turret.TurretSubsystem;
+import frc.robot.util.interpolatingMap.InterpolatingDouble;
+import java.util.Map;
+
+public class TargetPosition extends Command {
+
+  private final TurretSubsystem turretSubsystem;
+  private final ShooterSubsystem shooterSubsystem;
+  private final KickerSubsystem kickerSubsystem;
+  private final Drive driveSubsystem;
+  private final Translation2d targetPos;
+
+  public TargetPosition(
+      TurretSubsystem turret,
+      ShooterSubsystem shooter,
+      KickerSubsystem kicker,
+      Drive drive,
+      Translation2d target) {
+    turretSubsystem = turret;
+    driveSubsystem = drive;
+    shooterSubsystem = shooter;
+    kickerSubsystem = kicker;
+
+    targetPos = target;
+
+    addRequirements(turret, shooter, kicker);
+  }
+
+  @Override
+  public void execute() {
+    ChassisSpeeds chassisSpeeds = driveSubsystem.getChassisSpeeds();
+    chassisSpeeds =
+        ChassisSpeeds.fromRobotRelativeSpeeds(chassisSpeeds, driveSubsystem.getRotation());
+
+    Translation2d robotVelocity =
+        new Translation2d(
+            chassisSpeeds.vxMetersPerSecond, chassisSpeeds.vyMetersPerSecond); // robot relative
+
+    Translation2d futurePos =
+        driveSubsystem
+            .getPose()
+            .getTranslation()
+            .plus(robotVelocity.times(Constants.Turret.targetingLatencyCompensation));
+    Rotation2d robotRotation =
+        driveSubsystem.getPose().getRotation(); // maybe add rotational prediction too
+
+    // add compenstation for turret velocity when rotating
+
+    Translation2d turretPosition =
+        futurePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
+
+    Translation2d toTarget = targetPos.minus(turretPosition);
+    double distance = toTarget.getNorm();
+    Translation2d targetDirection = toTarget.div(distance);
+
+    ShotParams params = Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance));
+    double horizontalSpeed = distance / params.time();
+
+    Translation2d targetVelocity = targetDirection.times(horizontalSpeed);
+
+    Translation2d shotVelocity = targetVelocity.minus(robotVelocity);
+
+    double requiredSpeed = shotVelocity.getNorm();
+
+    double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);
+
+    double shooterVelocity =
+        Constants.shooterMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();
+
+    double turretAngle =
+        (targetDirection.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
+                + 360)
+            % 360;
+
+    shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity));
+    kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+
+    turretSubsystem.SetTurretAngle(Degrees.of(turretAngle));
+
+    /*SmartDashboard.putNumber("distance", distance);
+    SmartDashboard.putNumber("Effective distance", effectiveDistance);
+    SmartDashboard.putNumber("Required Vel", requiredSpeed);
+
+    SmartDashboard.putNumber("Robot vel X", robotVelocity.getX());
+    SmartDashboard.putNumber("Robot vel Y", robotVelocity.getY());*/
+  }
+
+  @Override
+  public void end(boolean interrupted) {
+    shooterSubsystem.SetShooterVelocity(RPM.of(0));
+    kickerSubsystem.SetKickerVelocity(RPM.of(0));
+  }
+
+  public double VelocityToEffectiveDistance(double velocity) {
+    double lowerVel = -1;
+    double lowerDist = -1;
+
+    for (Map.Entry<InterpolatingDouble, ShotParams> entry : Constants.shooterMap.entrySet()) {
+      double distance = entry.getKey().value;
+      double vel = distance / entry.getValue().time();
+
+      if (vel >= velocity) {
+        if (lowerVel == -1) {
+          return distance;
+        }
+
+        double t = (velocity - lowerVel) / (vel - lowerVel);
+
+        return (distance - lowerDist) * t + lowerDist;
+      }
+
+      lowerDist = distance;
+      lowerVel = vel;
+    }
+
+    return Constants.shooterMap.lastKey().value; // returns max value if out of range
+  }
+}
