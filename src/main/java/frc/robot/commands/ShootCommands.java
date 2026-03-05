@@ -23,6 +23,7 @@ public class ShootCommands {
   public static class ShootParams {
     public Rotation2d shootRotation;
     public LinearVelocity shootVelocity;
+    public Angle launchAngle;
   }
 
   private static Translation2d turretTranslation2d =
@@ -45,7 +46,7 @@ public class ShootCommands {
 
           Rotation2d targetRotation = shootParams.shootRotation;
           LinearVelocity launchVelocity = shootParams.shootVelocity;
-
+          Angle compensatedAngle = shootParams.launchAngle;
           // System.out.println("targetRotation: " + targetRotation.getDegrees());
           // System.out.println("targetVelocity: " + launchVelocity);
 
@@ -59,7 +60,8 @@ public class ShootCommands {
                         targetRotation,
                         Meters.of(0.5), // initial launch height
                         launchVelocity,
-                        hoodAngle));
+                        compensatedAngle));
+            // hoodAngle));
 
             intake.removeFuelFromIntake(); // Remove one fuel from intake
           }
@@ -72,7 +74,7 @@ public class ShootCommands {
       Angle launchAngle,
       SwerveDriveSimulation driveSimulation) {
 
-    double latency = 0.2; // In seconds... this needs to be tuned
+    double latency = 0.02; // In seconds... this needs to be tuned
 
     Pose2d futureRobotPose2d = projectedTurretPose2d(robotPose2d, driveSimulation, latency);
     System.out.println("robotPose:" + robotPose2d);
@@ -134,6 +136,7 @@ public class ShootCommands {
     ShootParams shootParams = new ShootParams();
     shootParams.shootRotation = yawField;
     shootParams.shootVelocity = Units.MetersPerSecond.of(vField);
+    shootParams.launchAngle = launchAngle;
 
     return shootParams;
   }
@@ -184,8 +187,10 @@ public class ShootCommands {
     double vMuzzleX = vDesiredFieldX - vShooterX; // subtract x-component of robot shooter velocity
     double vMuzzleY = vDesiredFieldY - vShooterY; // subtract y-component of robot shooter velocity
 
+    double vMuzzleH = Math.sqrt(vMuzzleX * vMuzzleX + vMuzzleY * vMuzzleY);
     double vMuzzleZ =
         vField.in(MetersPerSecond) * Math.sin(theta); // z-component (vertical) of shot velocity
+    // vMuzzleH * Math.tan(theta);
 
     // Overall compensated shot velocity (magnitude over x, y, and z)
     double compensatedMuzzle =
@@ -195,10 +200,12 @@ public class ShootCommands {
 
     // Compensated shot direction (yaw) for robot movement
     Rotation2d compensatedYaw = new Rotation2d(vMuzzleX, vMuzzleY);
+    double compensatedLaunchAngle = Math.atan2(vMuzzleZ, vMuzzleH);
 
     ShootParams shootParams = new ShootParams();
     shootParams.shootRotation = compensatedYaw;
     shootParams.shootVelocity = Units.MetersPerSecond.of(compensatedMuzzle);
+    shootParams.launchAngle = Units.Radians.of(compensatedLaunchAngle);
 
     return shootParams;
   }
