@@ -21,6 +21,7 @@ import org.ironmaple.simulation.seasonspecific.rebuilt2026.RebuiltFuelOnFly;
 public class ShootCommands {
 
   public static class ShootParams {
+    public Boolean shotFeasible = true;
     public Rotation2d shootRotation;
     public LinearVelocity shootVelocity;
     public Angle launchAngle;
@@ -84,8 +85,10 @@ public class ShootCommands {
     Rotation2d simple_yaw = shootParams_simple.shootRotation;
     LinearVelocity simple_velocity = shootParams_simple.shootVelocity;
 
+    // Two options: Variable launch angle or fixed angle
     ShootParams shootParams_compensated =
-        motionCompensatedShootParams(
+        // motionCompensatedVariableAngleShootParams(
+        motionCompensatedFixedAngleShootParams(
             futureRobotPose2d, target, launchAngle, driveSimulation, simple_yaw, simple_velocity);
 
     return shootParams_compensated;
@@ -141,7 +144,7 @@ public class ShootCommands {
     return shootParams;
   }
 
-  private static ShootParams motionCompensatedShootParams(
+  private static ShootParams motionCompensatedVariableAngleShootParams(
       Pose2d futureRobotPose,
       Translation2d target,
       Angle launchAngle,
@@ -208,5 +211,201 @@ public class ShootCommands {
     shootParams.launchAngle = Units.Radians.of(compensatedLaunchAngle);
 
     return shootParams;
+  }
+
+  private static ShootParams motionCompensatedFixedAngleShootParams(
+      Pose2d futureRobotPose,
+      Translation2d target,
+      Angle launchAngle,
+      SwerveDriveSimulation driveSimulation,
+      Rotation2d yawField,
+      LinearVelocity vField) {
+
+    ChassisSpeeds chassisField = driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
+
+    double vx = chassisField.vxMetersPerSecond;
+    double vy = chassisField.vyMetersPerSecond;
+    double omega = chassisField.omegaRadiansPerSecond;
+
+    Translation2d turretTranslation2dFieldRelative =
+        turretTranslation2d.rotateBy(futureRobotPose.getRotation());
+
+    // Cross-product to account for robot rotation and turret offset from center
+    vx += (-omega * turretTranslation2dFieldRelative.getY());
+    vy += (omega * turretTranslation2dFieldRelative.getX());
+
+    Translation2d delta =
+        target.minus(
+            futureRobotPose
+                .getTranslation()
+                .plus(turretTranslation2dFieldRelative)); // vector robot -> target
+
+    // final double r2 = delta.getSquaredNorm();
+    final double rx = delta.getX();
+    final double ry = delta.getY();
+    final double r2 = rx * rx + ry * ry;
+    // System.out.println("r2:" + r2 + ", norm:" + delta.getSquaredNorm());
+
+    final double v2 = vx * vx + vy * vy;
+    final double rv = rx * vx + ry * vy;
+
+    final double theta = launchAngle.in(Radians);
+    final double sin = Math.sin(theta);
+    final double cos = Math.cos(theta);
+    final double cot = cos / sin;
+    final double g = GamePieceProjectile.GRAVITY;
+
+    // Vertical delta: Shooter
+    Distance deltaZ = Inches.of(72).minus(Meters.of(0.5));
+    double y = deltaZ.in(Units.Meters);
+
+    // The time-of-flight quartic (only t^4, t^2, t^1, t^0 terms):
+    // 0.25*c^2*g^2*t^4 + (c^2*y*g - v^2)*t^2 + 2*(r·v)*t + (c^2*y^2 - |r|^2) = 0
+    // Let: A4 t^4 + A2 t^2 + A1 t + A0 = 0
+    final double A4 = 0.25 * cot * cot * g * g;
+    final double A2 = (cot * cot * y * g) - v2;
+    final double A1 = 2.0 * rv;
+    final double A0 = (cot * cot * y * y) - r2;
+
+    System.out.println("A4:" + A4 + ", A2:" + A2 + ", A1:" + A1 + ", A0:" + A0);
+    double t_flight = computeTimeOfFlight(A4, A2, A1, A0);
+    // System.out.println("t_flight: " + t_flight);
+
+    // Compute the required field XY velocity and then muzzle XY by subtracting robot velocity.
+    final double vNeededX = rx / t_flight;
+    final double vNeededY = ry / t_flight;
+    final double vMuzzleX = vNeededX - vx;
+    final double vMuzzleY = vNeededY - vy;
+
+    // Launch speed from vertical motion:
+    // y = v0*sin*t - 0.5*g*t^2  =>  v0 = (y + 0.5*g*t^2) / (sin*t)
+    final double v0 = (y + 0.5 * g * t_flight * t_flight) / (sin * t_flight);
+
+    // Compensated shot direction (yaw) for robot movement
+    Rotation2d compensatedYaw = new Rotation2d(vMuzzleX, vMuzzleY);
+
+    ShootParams shootParams = new ShootParams();
+
+    if (!(v0 > 0.0) || !Double.isFinite(v0)) {
+      // return new ShotSolution(false, new Rotation2d(), Units.MetersPerSecond.of(0), 0.0);
+      shootParams.shotFeasible = false;
+      shootParams.shootRotation = new Rotation2d();
+      shootParams.shootVelocity = Units.MetersPerSecond.of(0);
+      shootParams.launchAngle = Units.Degrees.of(0);
+    } else {
+      shootParams.shootRotation = compensatedYaw;
+      shootParams.shootVelocity = Units.MetersPerSecond.of(v0);
+      shootParams.launchAngle = launchAngle;
+    }
+
+    // Sanity: horizontal consistency (optional but helpful)
+    final double horiz = Math.hypot(vMuzzleX, vMuzzleY);
+    final double expectedHoriz = v0 * cos;
+    if (!Double.isFinite(horiz) || Math.abs(horiz - expectedHoriz) > 2.0) {
+      // If you want to be strict, return infeasible here. I keep it permissive.
+      // return new ShotSolution(false, new Rotation2d(), Units.MetersPerSecond.of(0), 0.0);
+    }
+
+    // System.out.println("v_0:" + vField + ", v_c:" + compensatedMuzzle);
+
+    return shootParams;
+  }
+
+  private static double computeTimeOfFlight(double A4, double A2, double A1, double A0) {
+    // Normalize: t^4 + a t^2 + b t + c = 0
+    double a = A2 / A4;
+    double b = A1 / A4;
+    double c = A0 / A4;
+
+    // Special case: nearly biquadratic
+    if (Math.abs(b) < 1e-10) {
+      // Solve u^2 + a u + c = 0 with u = t^2
+      double disc = a * a - 4.0 * c;
+      if (disc < 0.0) return Double.NaN;
+
+      double sqrtDisc = Math.sqrt(disc);
+      double u1 = (-a + sqrtDisc) / 2.0;
+      double u2 = (-a - sqrtDisc) / 2.0;
+
+      double best = Double.POSITIVE_INFINITY;
+      if (u1 > 1e-12) {
+        double t = Math.sqrt(u1);
+        if (t > 1e-6 && t < best) best = t;
+      }
+      if (u2 > 1e-12) {
+        double t = Math.sqrt(u2);
+        if (t > 1e-6 && t < best) best = t;
+      }
+      return Double.isFinite(best) ? best : Double.NaN;
+    }
+
+    // Solve resolvent cubic:
+    // z^3 + 2a z^2 + (a^2 - 4c) z - b^2 = 0
+    double ca = 2.0 * a;
+    double cb = a * a - 4.0 * c;
+    double cc = -b * b;
+
+    // Depress cubic: z = u - ca/3  => u^3 + P u + Q = 0
+    double P = cb - (ca * ca) / 3.0;
+    double Q = (2.0 * ca * ca * ca) / 27.0 - (ca * cb) / 3.0 + cc;
+    double D = (Q * Q) / 4.0 + (P * P * P) / 27.0;
+
+    double[] zRoots = new double[3];
+    int zCount = 0;
+
+    if (D >= 0.0) {
+      double sqrtD = Math.sqrt(D);
+      double u1 = Math.cbrt(-Q / 2.0 + sqrtD);
+      double u2 = Math.cbrt(-Q / 2.0 - sqrtD);
+      double u = u1 + u2;
+      zRoots[zCount++] = u - ca / 3.0;
+    } else {
+      double phi = Math.acos((-Q / 2.0) / Math.sqrt(-(P * P * P) / 27.0));
+      double m = 2.0 * Math.sqrt(-P / 3.0);
+
+      zRoots[zCount++] = m * Math.cos(phi / 3.0) - ca / 3.0;
+      zRoots[zCount++] = m * Math.cos((phi + 2.0 * Math.PI) / 3.0) - ca / 3.0;
+      zRoots[zCount++] = m * Math.cos((phi + 4.0 * Math.PI) / 3.0) - ca / 3.0;
+    }
+
+    double bestT = Double.POSITIVE_INFINITY;
+
+    for (int i = 0; i < zCount; i++) {
+      double z = zRoots[i];
+      if (z <= 1e-12) continue; // need positive s^2
+
+      double s = Math.sqrt(z);
+
+      double p = 0.5 * (a + z) - b / (2.0 * s);
+      double q = 0.5 * (a + z) + b / (2.0 * s);
+
+      // (t^2 + s t + p)(t^2 - s t + q)=0
+
+      // t^2 + s t + p = 0
+      {
+        double disc = s * s - 4.0 * p;
+        if (disc >= 0.0) {
+          double sqrtDisc = Math.sqrt(disc);
+          double t1 = (-s + sqrtDisc) / 2.0;
+          double t2 = (-s - sqrtDisc) / 2.0;
+          if (t1 > 1e-6 && t1 < bestT) bestT = t1;
+          if (t2 > 1e-6 && t2 < bestT) bestT = t2;
+        }
+      }
+
+      // t^2 - s t + q = 0
+      {
+        double disc = s * s - 4.0 * q;
+        if (disc >= 0.0) {
+          double sqrtDisc = Math.sqrt(disc);
+          double t1 = (s + sqrtDisc) / 2.0;
+          double t2 = (s - sqrtDisc) / 2.0;
+          if (t1 > 1e-6 && t1 < bestT) bestT = t1;
+          if (t2 > 1e-6 && t2 < bestT) bestT = t2;
+        }
+      }
+    }
+
+    return Double.isFinite(bestT) ? bestT : Double.NaN;
   }
 }
