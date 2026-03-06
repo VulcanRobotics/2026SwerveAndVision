@@ -16,6 +16,7 @@ import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class TurretIOReal implements TurretIO {
@@ -45,7 +46,7 @@ public class TurretIOReal implements TurretIO {
   private double lastTurretVelocity = 0;
 
   public TurretIOReal() {
-    turretOutputConfig.Inverted = InvertedValue.CounterClockwise_Positive;
+    turretOutputConfig.Inverted = InvertedValue.Clockwise_Positive;
 
     turretMotor.getConfigurator().apply(turretOutputConfig);
 
@@ -53,7 +54,7 @@ public class TurretIOReal implements TurretIO {
 
     turretController.enableContinuousInput(0, 360);
 
-    encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive;
+    encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
 
     turretEncoder1.getConfigurator().apply(encoderConfig);
     turretEncoder2.getConfigurator().apply(encoderConfig);
@@ -162,7 +163,10 @@ public class TurretIOReal implements TurretIO {
     inputs.targetTurretAngle = targetTurretAngle;
 
     Angle currentTurretAngle = GetTurretAngle();
-
+    SmartDashboard.putNumber(
+        "EncoderOnePosition", (turretEncoder1.getAbsolutePosition().getValueAsDouble() + 0.5));
+    SmartDashboard.putNumber(
+        "EncoderTwoPosition", (turretEncoder2.getAbsolutePosition().getValueAsDouble() + 0.5));
     if (currentTurretAngle.in(Degrees)
         != -1) { // if we didn't find a valid match then don't update the angle - indicates
       // mechanical error

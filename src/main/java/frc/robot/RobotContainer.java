@@ -247,7 +247,6 @@ public class RobotContainer {
     operatorController
         .rightTrigger()
         .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
-    driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
@@ -268,6 +267,8 @@ public class RobotContainer {
                   spindexerSubsystem.ApplyPID();
                   kickerSubsystem.ApplyPID();
                   turretSubsystem.ApplyPID();
+                  shooterSubsystem.ApplyPID();
+                  intakeSubsystem.ApplyPID();
                 }));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));

@@ -84,8 +84,10 @@ public final class Constants {
 
     public static final double turretEncoderDeadband = 0.005;
 
-    public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
-    public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
+    // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
+    // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
+    public static final double turretEncoder1ZeroPosition = 0.633;
+    public static final double turretEncoder2ZeroPosition = 0.088;
 
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
