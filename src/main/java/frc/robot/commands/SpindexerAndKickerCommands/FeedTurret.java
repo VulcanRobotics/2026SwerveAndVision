@@ -16,7 +16,6 @@ public class FeedTurret extends Command {
           Constants.Spindexer.kSpindexerVelocity.in(RPM));
 
   public FeedTurret(SpindexerSubsystem spindexer) {
-
     this.spindexer = spindexer;
 
     addRequirements(spindexer);

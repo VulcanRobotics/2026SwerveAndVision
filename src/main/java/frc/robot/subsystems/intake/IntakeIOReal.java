@@ -11,7 +11,7 @@ import frc.robot.Constants;
 public class IntakeIOReal implements IntakeIO {
   TalonFX deployMotor = new TalonFX(10);
   TalonFX intakeMotor = new TalonFX(11);
-  CANcoder deployEncoder = new CANcoder(5);
+  CANcoder deployEncoder = new CANcoder(9);
   TalonFXConfiguration deploymotorConfig = new TalonFXConfiguration();
   double intakeMotorSpeed = 0.0;
   double deployMotorPostion = 0.0;
@@ -70,8 +70,6 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kD = deployKD.get();
 
     deployMotor.getConfigurator().apply(deploymotorConfig);
-
-    System.out.println("THE COMMAND IS RUNNING ");
   }
 
   @Override

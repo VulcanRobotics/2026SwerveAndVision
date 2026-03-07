@@ -1,10 +1,8 @@
 package frc.robot.subsystems.shooter;
 
-import static edu.wpi.first.units.Units.RPM;
-
 import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.littletonrobotics.junction.Logger;
 
 public class ShooterSubsystem extends SubsystemBase {
 
@@ -31,9 +29,6 @@ public class ShooterSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     io.updateInputs(shooterInputs);
-
-    SmartDashboard.putNumber("Shooter motor velocity", shooterInputs.shooterMotorVelocity.in(RPM));
-    SmartDashboard.putNumber(
-        "Target shooter motor velocity", shooterInputs.targetShooterMotorVelocity.in(RPM));
+    Logger.processInputs("Shooter", shooterInputs);
   }
 }
