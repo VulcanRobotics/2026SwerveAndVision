@@ -27,6 +27,7 @@ import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
+import frc.robot.commands.TargetPosition;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
 import frc.robot.commands.TurretCommands.SetTurretAngle;
 import frc.robot.commands.TurretCommands.TurretTrackPosition;
@@ -246,7 +247,6 @@ public class RobotContainer {
     operatorController
         .rightTrigger()
         .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
-    driverController.start().onTrue(new InstantCommand(() -> intakeSubsystem.ApplyPID()));
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
@@ -267,6 +267,8 @@ public class RobotContainer {
                   spindexerSubsystem.ApplyPID();
                   kickerSubsystem.ApplyPID();
                   turretSubsystem.ApplyPID();
+                  shooterSubsystem.ApplyPID();
+                  intakeSubsystem.ApplyPID();
                 }));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
@@ -289,8 +291,19 @@ public class RobotContainer {
                     drive.setPose(
                         new Pose2d(
                             new Translation2d(
-                                Inches.of(182.11 - 23.5 - 4 - 13.5), Inches.of(158.32)),
-                            new Rotation2d())))); // Used to tell robot where it is - robot must
+                                Inches.of(182.11 - 23.5 - 13.5 - 4), Inches.of(158.32)),
+                            new Rotation2d(
+                                Math.PI))))); // Used to tell robot where it is - robot must
+
+    operatorController
+        .x()
+        .whileTrue(
+            new TargetPosition(
+                turretSubsystem,
+                shooterSubsystem,
+                kickerSubsystem,
+                drive,
+                new Translation2d(Inches.of(181.56), Inches.of(158.32))));
     // be physically at this position
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
