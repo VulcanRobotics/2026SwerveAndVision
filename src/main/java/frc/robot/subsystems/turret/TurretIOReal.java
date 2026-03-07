@@ -31,6 +31,9 @@ public class TurretIOReal implements TurretIO {
 
   private Angle targetTurretAngle;
 
+  boolean pastZero = false;
+  boolean pastMax = false;
+
   private Constraints trapezoidConstraints =
       new Constraints(
           Constants.Turret.turretMaxVelocity.in(DegreesPerSecond),
@@ -46,7 +49,7 @@ public class TurretIOReal implements TurretIO {
   private double lastTurretVelocity = 0;
 
   public TurretIOReal() {
-    turretOutputConfig.Inverted = InvertedValue.Clockwise_Positive;
+    turretOutputConfig.Inverted = InvertedValue.CounterClockwise_Positive;
 
     turretMotor.getConfigurator().apply(turretOutputConfig);
 
@@ -62,12 +65,19 @@ public class TurretIOReal implements TurretIO {
 
   @Override
   public boolean SetTurretAngle(Angle angle) {
-    angle = Degrees.of(MathUtil.clamp(angle.in(Degrees), 0, 360));
+    angle =
+        Degrees.of(
+            MathUtil.clamp(
+                angle.in(Degrees),
+                Constants.Turret.minTurretAngle.in(Degrees),
+                Constants.Turret.maxTurretAngle.in(Degrees)));
 
     Angle currentAngle = GetTurretAngle();
 
     boolean reachedTarget =
         angle.minus(currentAngle).abs(Degrees) <= Constants.Turret.motorAngleThreshold.in(Degrees);
+
+    // System.out.println(angle.in(Degrees) + ", " + currentAngle.in(Degrees));
 
     if (reachedTarget) {
       return true;
@@ -79,13 +89,45 @@ public class TurretIOReal implements TurretIO {
 
     double ffVoltage = turretFeedForward.calculateWithVelocities(lastTurretVelocity, setPointVel);
 
-    turretMotor.setVoltage(pidVoltage + ffVoltage);
+    double totalVoltage = pidVoltage + ffVoltage;
 
-    lastTurretVelocity = setPointVel;
+    if (CanTurretMove(totalVoltage)) {
+      turretMotor.setVoltage(totalVoltage);
 
-    targetTurretAngle = angle;
+      lastTurretVelocity = setPointVel;
+
+      targetTurretAngle = angle;
+    } else {
+      turretMotor.setVoltage(0);
+    }
 
     return false;
+  }
+
+  private void UpdateTurretInBounds(Angle lastAngle, Angle currentAngle) {
+    boolean overAndUnderMax =
+        ((currentAngle.gt(Constants.Turret.maxTurretAngle)
+                && lastAngle.lt(Constants.Turret.maxTurretAngle))
+            || currentAngle.lt(Constants.Turret.maxTurretAngle)
+                && lastAngle.gt(Constants.Turret.maxTurretAngle));
+
+    boolean angleJumped = lastAngle.minus(currentAngle).abs(Degrees) > 180;
+
+    if (overAndUnderMax) {
+      if (angleJumped) {
+        pastZero = !pastZero;
+      } else {
+        pastMax = !pastMax;
+      }
+    }
+
+    SmartDashboard.putBoolean("Turret Past Max", pastMax);
+
+    SmartDashboard.putBoolean("Turret Past Zero", pastZero);
+  }
+
+  private boolean CanTurretMove(double v) { // postive v = CCW rotation
+    return !((v > 0 && pastMax) || (v < 0 && pastZero));
   }
 
   @Override
@@ -146,7 +188,11 @@ public class TurretIOReal implements TurretIO {
 
   @Override
   public void SetTurretMotorSpeed(double speed) {
-    turretMotor.set(speed);
+    if (CanTurretMove(speed)) {
+      turretMotor.set(speed);
+    } else {
+      turretMotor.set(0);
+    }
   }
 
   @Override
@@ -163,10 +209,13 @@ public class TurretIOReal implements TurretIO {
     inputs.targetTurretAngle = targetTurretAngle;
 
     Angle currentTurretAngle = GetTurretAngle();
-    SmartDashboard.putNumber(
-        "EncoderOnePosition", (turretEncoder1.getAbsolutePosition().getValueAsDouble() + 0.5));
-    SmartDashboard.putNumber(
-        "EncoderTwoPosition", (turretEncoder2.getAbsolutePosition().getValueAsDouble() + 0.5));
+
+    /*UpdateTurretInBounds(inputs.currentTurretAngle, currentTurretAngle);
+
+    if (!CanTurretMove(turretMotor.getVelocity().getValueAsDouble())) {
+      turretMotor.set(0);
+    }*/
+
     if (currentTurretAngle.in(Degrees)
         != -1) { // if we didn't find a valid match then don't update the angle - indicates
       // mechanical error

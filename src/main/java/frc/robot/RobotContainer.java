@@ -290,7 +290,8 @@ public class RobotContainer {
                 () ->
                     drive.setPose(
                         new Pose2d(
-                            new Translation2d(Inches.of(182.11 - 23.5 - 13.5), Inches.of(158.32)),
+                            new Translation2d(
+                                Inches.of(182.11 - 23.5 - 13.5 - 4), Inches.of(158.32)),
                             new Rotation2d(
                                 Math.PI))))); // Used to tell robot where it is - robot must
 

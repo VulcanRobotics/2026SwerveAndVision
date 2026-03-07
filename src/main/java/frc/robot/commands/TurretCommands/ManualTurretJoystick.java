@@ -19,6 +19,6 @@ public class ManualTurretJoystick extends Command {
 
   @Override
   public void execute() {
-    turretSubsystem.SetTurretMotorSpeed(MathUtil.applyDeadband(inputAxis.getAsDouble(), 0.1));
+    turretSubsystem.SetTurretMotorSpeed(MathUtil.applyDeadband(-inputAxis.getAsDouble(), 0.1));
   }
 }

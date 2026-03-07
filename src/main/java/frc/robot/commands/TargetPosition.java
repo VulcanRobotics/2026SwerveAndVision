@@ -41,6 +41,11 @@ public class TargetPosition extends Command {
   }
 
   @Override
+  public void initialize() {
+    turretSubsystem.ResetTurretController();
+  }
+
+  @Override
   public void execute() {
     ChassisSpeeds chassisSpeeds = driveSubsystem.getChassisSpeeds();
     chassisSpeeds =
@@ -83,6 +88,7 @@ public class TargetPosition extends Command {
 
     double turretAngle =
         (targetDirection.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
+                + Constants.Turret.turretRotationOffset
                 + 360)
             % 360;
 

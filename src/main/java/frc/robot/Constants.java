@@ -82,19 +82,24 @@ public final class Constants {
 
     public static final int turretGearTeeth = 90;
 
+    public static final double turretRotationOffset = 180.0;
+
     public static final double turretEncoderDeadband = 0.005;
 
     // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
     // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
-    public static final double turretEncoder1ZeroPosition = 0.633;
-    public static final double turretEncoder2ZeroPosition = 0.088;
+    public static final double turretEncoder1ZeroPosition = -0.345 + 0.5;
+    public static final double turretEncoder2ZeroPosition = -0.391 + 0.5;
+
+    public static final Angle minTurretAngle = Degrees.of(0);
+    public static final Angle maxTurretAngle = Degrees.of(270);
 
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(100);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(300);
+        DegreesPerSecondPerSecond.of(360);
 
     public static final double targetingLatencyCompensation = 0.3;
   }
@@ -136,11 +141,12 @@ public final class Constants {
     public static final double kDeployKS = 0;
     public static final double kDeployKV = 0;
     public static final double kDeployKA = 0;
-    public static double kDeployEncoderZeroPosition = -0.0075;
-    public static double kDeployEncoderToMotorEncoder = (60.0 / 12.0) * (36.0 / 22.0);
+    public static double kDeployEncoderZeroPosition = -0.341; // -0.0075; - dev
+    public static double kDeployEncoderToMotorEncoder =
+        (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
-    public static double kDeployMotorDownPos = 2.30;
+    public static double kDeployMotorDownPos = -6.788;
     public static double kIntakeMotorSpeed = 1;
 
     // Sim

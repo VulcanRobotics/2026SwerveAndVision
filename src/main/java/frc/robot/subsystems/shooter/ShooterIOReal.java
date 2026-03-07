@@ -29,7 +29,7 @@ public class ShooterIOReal implements ShooterIO {
     slot0Configs.kI = shooterKI.get();
     slot0Configs.kD = shooterKD.get();
 
-    motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+    motorConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
     shooterMotor.getConfigurator().apply(motorConfig);
     followerMotor.getConfigurator().apply(motorConfig);
