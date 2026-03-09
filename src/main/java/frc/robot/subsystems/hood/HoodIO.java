@@ -1,5 +1,6 @@
 package frc.robot.subsystems.hood;
 
+import edu.wpi.first.units.measure.Angle;
 import frc.robot.Constants;
 import frc.robot.subsystems.hood.HoodIO.HoodIOInputs;
 import org.littletonrobotics.junction.AutoLog;
@@ -19,8 +20,8 @@ public interface HoodIO {
       new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KV", Constants.Hood.hoodKV);
   public LoggedNetworkNumber hoodKA =
       new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KA", Constants.Hood.hoodKA);
-  public LoggedNetworkNumber targetSpeed =
-      new LoggedNetworkNumber("/Tuning/Hood/TargetHoodSpeed", Constants.Hood.hoodSpeed);
+  /*public LoggedNetworkNumber targetSpeed =
+  new LoggedNetworkNumber("/Tuning/Hood/TargetHoodSpeed", Constants.Hood.hoodSpeed);*/
 
   @AutoLog
   public static class HoodIOInputs {
@@ -34,6 +35,14 @@ public interface HoodIO {
   public default void updateInputs(HoodIOInputs inputs) {}
 
   public default void SetHoodPosition(double position) {}
+
+  public default boolean SetHoodAngle(Angle angle) {
+    return false;
+  }
+
+  public default Angle GetHoodAngle() {
+    return null;
+  }
 
   public default void ApplyPID() {}
 }

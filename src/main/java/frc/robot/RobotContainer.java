@@ -22,11 +22,10 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.HoodCommands.RunHoodMotorDown;
-import frc.robot.commands.HoodCommands.RunHoodMotorUp;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.IntakeDeploy;
 import frc.robot.commands.IntakeCommands.RunIntake;
+import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.commands.TargetPosition;
@@ -254,23 +253,41 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    driverController.rightTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
+    operatorController.leftTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
     operatorController
         .rightTrigger()
         .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
     driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
-    driverController.start().onTrue(new InstantCommand(() -> hoodSubsystem.ApplyPID()));
-    driverController
-        .y()
-        .onTrue(
-            new SimShootFuel(
-                shooterSubsystem,
-                driveSimulation)); // remove this at some point - it crashes the code when running
+
+    /*driverController
+    .y()
+    .onTrue(
+        new SimShootFuel(
+            shooterSubsystem,
+            driveSimulation));*/
+    // remove this at some point - it crashes the code when running
     // on the real robot
-    driverController.povUp().whileTrue(new RunHoodMotorUp(hoodSubsystem));
-    driverController.povDown().whileTrue(new RunHoodMotorDown(hoodSubsystem));
+    /*operatorController.povUp().whileTrue(new RunHoodMotorUp(hoodSubsystem));
+    operatorController.povDown().whileTrue(new RunHoodMotorDown(hoodSubsystem));*/
+
+    operatorController
+        .povDown()
+        .whileTrue(
+            new PresetShoot(
+                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(2700), Degrees.of(180)));
+    operatorController
+        .povLeft()
+        .whileTrue(
+            new PresetShoot(
+                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(198)));
+
+    operatorController
+        .povRight()
+        .whileTrue(
+            new PresetShoot(
+                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
 
     driverController
         .start()
@@ -282,6 +299,7 @@ public class RobotContainer {
                   turretSubsystem.ApplyPID();
                   shooterSubsystem.ApplyPID();
                   intakeSubsystem.ApplyPID();
+                  hoodSubsystem.ApplyPID();
                 }));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));

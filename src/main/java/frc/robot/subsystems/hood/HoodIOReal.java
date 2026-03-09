@@ -1,11 +1,13 @@
 package frc.robot.subsystems.hood;
 
+import static edu.wpi.first.units.Units.Degrees;
+
 import com.ctre.phoenix6.configs.TalonFXSConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFXS;
 import com.ctre.phoenix6.signals.MotorArrangementValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
@@ -44,13 +46,34 @@ public class HoodIOReal implements HoodIO {
   }
 
   @Override
-  public void SetHoodPosition(double hoodPosition) { // in degrees of big gear
+  public void SetHoodPosition(double targetPosition) { // in degrees of big gear
+    /*targetPosition = MathUtil.clamp(
+                ((targetPosition / 360.0) * Constants.Hood.gearRatio),
+                Constants.Hood.lowDegree,
+                Constants.Hood.maxDegree);
+
     hoodMotor.setControl(
         new MotionMagicVoltage(
-            MathUtil.clamp(
-                ((hoodPosition / 360.0) * Constants.Hood.gearRatio),
-                Constants.Hood.lowDegree,
-                Constants.Hood.maxDegree)));
+            targetPosition));*/
+  }
+
+  @Override
+  public boolean SetHoodAngle(Angle angle) {
+    Angle currentAngle = GetHoodAngle();
+
+    if (currentAngle.minus(angle).abs(Degrees) < Constants.Hood.hoodAngleThreshold.in(Degrees)) {
+      return true;
+    }
+
+    hoodMotor.setControl(new MotionMagicVoltage(angle.div(Constants.Hood.gearRatio)));
+
+    return false;
+  }
+
+  @Override
+  public Angle GetHoodAngle() {
+    return Constants.Hood.minAngle.plus(
+        hoodMotor.getPosition().getValue().times(Constants.Hood.gearRatio));
   }
 
   @Override
