@@ -1,0 +1,45 @@
+package frc.robot.subsystems.hood;
+
+import edu.wpi.first.units.measure.Angle;
+import frc.robot.Constants;
+import frc.robot.subsystems.hood.HoodIO.HoodIOInputs;
+import org.littletonrobotics.junction.AutoLog;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
+
+public interface HoodIO {
+
+  public LoggedNetworkNumber hoodKP =
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KP", Constants.Hood.hoodKP);
+  public LoggedNetworkNumber hoodKI =
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KI", Constants.Hood.hoodKI);
+  public LoggedNetworkNumber hoodKD =
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KD", Constants.Hood.hoodKD);
+  public LoggedNetworkNumber hoodKS =
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KS", Constants.Hood.hoodKS);
+  public LoggedNetworkNumber hoodKV =
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KV", Constants.Hood.hoodKV);
+  public LoggedNetworkNumber hoodKA =
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KA", Constants.Hood.hoodKA);
+  /*public LoggedNetworkNumber targetSpeed =
+  new LoggedNetworkNumber("/Tuning/Hood/TargetHoodSpeed", Constants.Hood.hoodSpeed);*/
+
+  @AutoLog
+  public static class HoodIOInputs {
+    public double targetHoodAngle = 0.0;
+    public double currentHoodAngle = 0.0;
+  }
+
+  public default void SetHoodSpeed(double speed) {}
+
+  public default void updateInputs(HoodIOInputs inputs) {}
+
+  public default boolean SetHoodAngle(Angle angle) {
+    return false;
+  }
+
+  public default Angle GetHoodAngle() {
+    return null;
+  }
+
+  public default void ApplyPID() {}
+}

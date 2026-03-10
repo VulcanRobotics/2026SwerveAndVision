@@ -7,6 +7,7 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Degree;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.DegreesPerSecond;
 import static edu.wpi.first.units.Units.DegreesPerSecondPerSecond;
@@ -48,14 +49,15 @@ public final class Constants {
       new InterpolatingTreeMap<>();
 
   static {
-    shooterMap.put(new InterpolatingDouble(1.555 + 0.5842), new ShotParams(2525, 0.9758));
-    shooterMap.put(new InterpolatingDouble(2.033 + 0.5842), new ShotParams(2800, 1.1442));
-    shooterMap.put(new InterpolatingDouble(2.519 + 0.5842), new ShotParams(3000, 1.2915));
-    shooterMap.put(new InterpolatingDouble(2.997 + 0.5842), new ShotParams(3100, 1.3296));
-    shooterMap.put(
-        new InterpolatingDouble(3.959 + 0.5842),
-        new ShotParams(3300, 1.4333)); // needs more time data points
-    shooterMap.put(new InterpolatingDouble(4.53 + 0.5842), new ShotParams(3500, 1.4810));
+    /*shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2525, 0.9758));
+    shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2800, 1.1442));
+    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(3000, 1.2915));*/
+    shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
+    shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2270, 1.1222));
+    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(2350, 1.2389));
+    shooterMap.put(new InterpolatingDouble(3.4542), new ShotParams(2600, 1.1666));
+    shooterMap.put(new InterpolatingDouble(3.9542), new ShotParams(2850, 1.3228));
+    shooterMap.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3111));
   }
 
   public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
@@ -88,11 +90,11 @@ public final class Constants {
 
     // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
     // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
-    public static final double turretEncoder1ZeroPosition = -0.345 + 0.5;
-    public static final double turretEncoder2ZeroPosition = -0.391 + 0.5;
+    public static final double turretEncoder1ZeroPosition = -0.390 + 0.5;
+    public static final double turretEncoder2ZeroPosition = -0.334 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
-    public static final Angle maxTurretAngle = Degrees.of(270);
+    public static final Angle maxTurretAngle = Degrees.of(360);
 
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
@@ -108,9 +110,37 @@ public final class Constants {
     public static double shooterKP = 0;
     public static double shooterKI = 0;
     public static double shooterKD = 0;
-    public static double shooterKS = 0.21;
+    public static double shooterKS = 0.215; // 0.21; - dev bot
     public static double shooterKV = 0.113;
     public static double shooterKA = 0;
+  }
+
+  public final class Hood {
+    public static double hoodKP = 3.5;
+    public static double hoodKI = 0;
+    public static double hoodKD = 0;
+    public static double hoodKS = 0.24;
+    public static double hoodKV = 0;
+    public static double hoodKA = 0;
+
+    public static double hoodKG = 0.12;
+
+    public static final double outputToMotorGearRatio = (36.0 / 16.0) * (120.0 / 15.0);
+
+    public static final Angle minAngle = Degree.of(17.9);
+    public static final Angle maxAngle = Degree.of(51.8);
+
+    public static final Angle hoodAngleThreshold = Degrees.of(0.5);
+
+    /*public static final double lowDegree = 0;
+    public static final double maxDegree = 20;
+
+    public static final double lowRotations = 0.28564453125;
+    public static final double maxRotations = 1.142578125;
+    public static final double hoodSpeed = 1;
+
+    public static final double kMinHoodPos = 0.28564453125;
+    public static final double kMaxHoodPos = 1.142578125;*/
   }
 
   public static class Kicker {
@@ -120,7 +150,7 @@ public final class Constants {
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
     public static final double kKickerKS = 0;
-    public static final double kKickerKV = 1.1;
+    public static final double kKickerKV = 1.15;
     public static final double kKickerKA = 0;
   }
 

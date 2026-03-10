@@ -55,7 +55,7 @@ public class TurretIOReal implements TurretIO {
 
     turretMotor.setNeutralMode(NeutralModeValue.Brake);
 
-    turretController.enableContinuousInput(0, 360);
+    // turretController.enableContinuousInput(0, 360);
 
     encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
 
@@ -215,6 +215,11 @@ public class TurretIOReal implements TurretIO {
     if (!CanTurretMove(turretMotor.getVelocity().getValueAsDouble())) {
       turretMotor.set(0);
     }*/
+
+    SmartDashboard.putNumber(
+        "Turret Encoder 1 Pos", turretEncoder1.getAbsolutePosition().getValueAsDouble());
+    SmartDashboard.putNumber(
+        "Turret Encoder 2 Pos", turretEncoder2.getAbsolutePosition().getValueAsDouble());
 
     if (currentTurretAngle.in(Degrees)
         != -1) { // if we didn't find a valid match then don't update the angle - indicates
