@@ -94,7 +94,7 @@ public final class Constants {
     public static final double turretEncoder2ZeroPosition = -0.334 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
-    public static final Angle maxTurretAngle = Degrees.of(270);
+    public static final Angle maxTurretAngle = Degrees.of(360);
 
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
@@ -110,7 +110,7 @@ public final class Constants {
     public static double shooterKP = 0;
     public static double shooterKI = 0;
     public static double shooterKD = 0;
-    public static double shooterKS = 0.215; //0.21; - dev bot
+    public static double shooterKS = 0.215; // 0.21; - dev bot
     public static double shooterKV = 0.113;
     public static double shooterKA = 0;
   }
