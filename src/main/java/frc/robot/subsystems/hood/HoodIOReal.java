@@ -53,7 +53,7 @@ public class HoodIOReal implements HoodIO {
       return true;
     }
 
-    hoodMotor.setControl(new MotionMagicVoltage(angle.div(Constants.Hood.gearRatio)));
+    hoodMotor.setControl(new MotionMagicVoltage(angle.times(Constants.Hood.gearRatio)));
 
     return false;
   }
@@ -61,7 +61,7 @@ public class HoodIOReal implements HoodIO {
   @Override
   public Angle GetHoodAngle() {
     return Constants.Hood.minAngle.plus(
-        hoodMotor.getPosition().getValue().times(Constants.Hood.gearRatio));
+        hoodMotor.getPosition().getValue().div(Constants.Hood.gearRatio));
   }
 
   @Override
