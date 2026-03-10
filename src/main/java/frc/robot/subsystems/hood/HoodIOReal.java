@@ -8,7 +8,6 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.ctre.phoenix6.signals.MotorArrangementValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class HoodIOReal implements HoodIO {
@@ -16,6 +15,8 @@ public class HoodIOReal implements HoodIO {
   TalonFXS hoodMotor = new TalonFXS(19);
 
   TalonFXSConfiguration motorConfig = new TalonFXSConfiguration();
+
+  Angle targetHoodAngle;
 
   public HoodIOReal() {
     var slot0Configs = motorConfig.Slot0;
@@ -34,27 +35,14 @@ public class HoodIOReal implements HoodIO {
 
   @Override
   public void updateInputs(HoodIOInputs inputs) {
-    inputs.hoodMotorActualPosition = hoodMotor.getPosition().getValueAsDouble();
-    SmartDashboard.putNumber("/hood motor pos", hoodMotor.getPosition().getValueAsDouble());
-    // SmartDashboard.putNumber("/Target hood pos", ManualHood.degreeToRotations);
+    inputs.currentHoodAngle = GetHoodAngle().in(Degrees);
+    inputs.targetHoodAngle = targetHoodAngle.in(Degrees);
   }
 
   @Override
   public void SetHoodSpeed(double speed) {
     System.out.println(speed);
     hoodMotor.set(speed);
-  }
-
-  @Override
-  public void SetHoodPosition(double targetPosition) { // in degrees of big gear
-    /*targetPosition = MathUtil.clamp(
-                ((targetPosition / 360.0) * Constants.Hood.gearRatio),
-                Constants.Hood.lowDegree,
-                Constants.Hood.maxDegree);
-
-    hoodMotor.setControl(
-        new MotionMagicVoltage(
-            targetPosition));*/
   }
 
   @Override

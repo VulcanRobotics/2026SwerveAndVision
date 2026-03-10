@@ -25,16 +25,13 @@ public interface HoodIO {
 
   @AutoLog
   public static class HoodIOInputs {
-    public double hoodMotorSpeed = 0.0;
-    public double hoodMotorTargetPostion = 0.0;
-    public double hoodMotorActualPosition = 0.0;
+    public double targetHoodAngle = 0.0;
+    public double currentHoodAngle = 0.0;
   }
 
   public default void SetHoodSpeed(double speed) {}
 
   public default void updateInputs(HoodIOInputs inputs) {}
-
-  public default void SetHoodPosition(double position) {}
 
   public default boolean SetHoodAngle(Angle angle) {
     return false;

@@ -1,5 +1,6 @@
 package frc.robot.subsystems.hood;
 
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class HoodSubsystem extends SubsystemBase {
@@ -21,8 +22,8 @@ public class HoodSubsystem extends SubsystemBase {
     io.SetHoodSpeed(speed);
   }
 
-  public void SetHoodPosition(double position) {
-    io.SetHoodPosition(position);
+  public boolean SetHoodAngle(Angle angle) {
+    return io.SetHoodAngle(angle);
   }
 
   public void ApplyPID() {
