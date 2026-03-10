@@ -37,7 +37,7 @@ public class HoodIOReal implements HoodIO {
     motorConfig.Commutation.MotorArrangement = MotorArrangementValue.Minion_JST;
 
     hoodMotor.getConfigurator().apply(motorConfig);
-    hoodMotor.setNeutralMode(NeutralModeValue.Coast);
+    hoodMotor.setNeutralMode(NeutralModeValue.Brake);
 
     hoodMotor.setPosition(Degrees.of(0));
   }
