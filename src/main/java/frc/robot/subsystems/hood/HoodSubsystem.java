@@ -2,6 +2,7 @@ package frc.robot.subsystems.hood;
 
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.littletonrobotics.junction.Logger;
 
 public class HoodSubsystem extends SubsystemBase {
 
@@ -16,6 +17,8 @@ public class HoodSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     io.updateInputs(hoodInputs);
+
+    Logger.processInputs("Hood", hoodInputs);
   }
 
   public void SetHoodSpeed(double speed) {

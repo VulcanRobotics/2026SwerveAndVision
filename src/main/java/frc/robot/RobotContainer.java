@@ -337,7 +337,7 @@ public class RobotContainer {
                 new Translation2d(Inches.of(181.56), Inches.of(158.32))));
     // be physically at this position
 
-    operatorController.back().whileTrue(new SetHoodAngle(hoodSubsystem));
+    operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

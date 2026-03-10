@@ -116,17 +116,19 @@ public final class Constants {
   }
 
   public final class Hood {
-    public static double hoodKP = 0.8;
+    public static double hoodKP = 3.5;
     public static double hoodKI = 0;
     public static double hoodKD = 0;
-    public static double hoodKS = 0;
+    public static double hoodKS = 0.24;
     public static double hoodKV = 0;
     public static double hoodKA = 0;
 
-    public static final double gearRatio = 36.0 / 16.0;
+    public static double hoodKG = 0.12;
 
-    public static final Angle minAngle = Degree.of(20);
-    public static final Angle maxAngle = Degree.of(50);
+    public static final double outputToMotorGearRatio = (36.0 / 16.0) * (120.0 / 15.0);
+
+    public static final Angle minAngle = Degree.of(17.9);
+    public static final Angle maxAngle = Degree.of(51.8);
 
     public static final Angle hoodAngleThreshold = Degrees.of(0.5);
 

@@ -9,17 +9,17 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 public interface HoodIO {
 
   public LoggedNetworkNumber hoodKP =
-      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KP", Constants.Hood.hoodKP);
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KP", Constants.Hood.hoodKP);
   public LoggedNetworkNumber hoodKI =
-      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KI", Constants.Hood.hoodKI);
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KI", Constants.Hood.hoodKI);
   public LoggedNetworkNumber hoodKD =
-      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KD", Constants.Hood.hoodKD);
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KD", Constants.Hood.hoodKD);
   public LoggedNetworkNumber hoodKS =
-      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KS", Constants.Hood.hoodKS);
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KS", Constants.Hood.hoodKS);
   public LoggedNetworkNumber hoodKV =
-      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KV", Constants.Hood.hoodKV);
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KV", Constants.Hood.hoodKV);
   public LoggedNetworkNumber hoodKA =
-      new LoggedNetworkNumber("/Tuning/hood/hoodMotor/KA", Constants.Hood.hoodKA);
+      new LoggedNetworkNumber("/Tuning/Hood/hoodMotor/KA", Constants.Hood.hoodKA);
   /*public LoggedNetworkNumber targetSpeed =
   new LoggedNetworkNumber("/Tuning/Hood/TargetHoodSpeed", Constants.Hood.hoodSpeed);*/
 
