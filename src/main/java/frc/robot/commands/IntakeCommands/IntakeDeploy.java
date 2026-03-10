@@ -31,4 +31,9 @@ public class IntakeDeploy extends Command {
     System.out.println("GOING UP");
     intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
   }
+
+  @Override
+  public boolean isFinished() {
+    return true;
+  }
 }

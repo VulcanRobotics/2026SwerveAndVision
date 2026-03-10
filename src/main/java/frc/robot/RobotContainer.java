@@ -11,6 +11,7 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -177,6 +178,16 @@ public class RobotContainer {
         turretSubsystem = new TurretSubsystem(null);
         break;
     }
+    NamedCommands.registerCommand(
+        "IntakeCycle",
+        Commands.sequence(
+            new IntakeDeploy(intakeSubsystem), new RunIntake(intakeSubsystem).withTimeout(2)));
+
+    NamedCommands.registerCommand(
+        "Shoot",
+        Commands.sequence(
+            new FeedTurret(spindexerSubsystem),
+            new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());

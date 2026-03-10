@@ -14,7 +14,7 @@ public class RunIntake extends Command {
           "/Tuning/Intake/DeployMotor/TargetPosDownRun", Constants.Intake.kDeployMotorDownPos);
   public LoggedNetworkNumber IntakeSpeed =
       new LoggedNetworkNumber(
-          "/Tuning/Intake/DeployMotor/TargetPosDownRun", Constants.Intake.kIntakeMotorSpeed);
+          "/Tuning/Intake/DeployMotor/TargetIntakeSpeed", Constants.Intake.kIntakeMotorSpeed);
 
   public RunIntake(IntakeSubsystem intake) {
 
@@ -36,5 +36,10 @@ public class RunIntake extends Command {
   @Override
   public void end(boolean interrupted) {
     intakeSubsystem.SetIntakeMotorSpeed(0);
+  }
+
+  @Override
+  public boolean isFinished() {
+    return true;
   }
 }
