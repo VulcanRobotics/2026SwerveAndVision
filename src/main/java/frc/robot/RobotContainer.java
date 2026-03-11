@@ -348,7 +348,8 @@ public class RobotContainer {
                 shooterSubsystem,
                 kickerSubsystem,
                 drive,
-                new Translation2d(Inches.of(181.56), Inches.of(158.32))));
+                new Translation2d(
+                    Inches.of(445.6), Inches.of(158.32)))); // Inches.of(181.56), Inches.of(158.32
     // be physically at this position
 
     operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));

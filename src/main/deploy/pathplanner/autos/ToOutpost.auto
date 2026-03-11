@@ -9,6 +9,12 @@
           "data": {
             "pathName": "Right side to outpost"
           }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": null
+          }
         }
       ]
     }

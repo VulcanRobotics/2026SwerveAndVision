@@ -182,7 +182,7 @@ public final class Constants {
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = -6.788;
-    public static double kIntakeMotorSpeed = 0.75;
+    public static double kIntakeMotorSpeed = 0.90;
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
