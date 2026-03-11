@@ -51,13 +51,18 @@ public final class Constants {
   static {
     /*shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2525, 0.9758));
     shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2800, 1.1442));
-    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(3000, 1.2915));*/
+    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(3000, 1.2915)); dev bot*/
     shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
-    shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2270, 1.1222));
-    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(2350, 1.2389));
-    shooterMap.put(new InterpolatingDouble(3.4542), new ShotParams(2600, 1.1666));
-    shooterMap.put(new InterpolatingDouble(3.9542), new ShotParams(2850, 1.3228));
-    shooterMap.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3111));
+    shooterMap.put(new InterpolatingDouble(2.2072), new ShotParams(2160, 0.9986));
+    shooterMap.put(new InterpolatingDouble(2.4452), new ShotParams(2280, 1.1991));
+    shooterMap.put(new InterpolatingDouble(2.7702), new ShotParams(2310, 1.0892));
+    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(2350, 1.1512));
+    shooterMap.put(new InterpolatingDouble(3.2322), new ShotParams(2500, 1.3263));
+    shooterMap.put(new InterpolatingDouble(3.4542), new ShotParams(2600, 1.2179));
+    shooterMap.put(new InterpolatingDouble(3.6722), new ShotParams(2650, 1.3493));
+    shooterMap.put(new InterpolatingDouble(3.9542), new ShotParams(2850, 1.3347));
+    // shooterMap.put(new InterpolatingDouble(), new ShotParams(, ));
+    shooterMap.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
   }
 
   public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
@@ -171,13 +176,13 @@ public final class Constants {
     public static final double kDeployKS = 0;
     public static final double kDeployKV = 0;
     public static final double kDeployKA = 0;
-    public static double kDeployEncoderZeroPosition = -0.341; // -0.0075; - dev
+    public static double kDeployEncoderZeroPosition = 0.381; // -0.0075; - dev
     public static double kDeployEncoderToMotorEncoder =
         (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = -6.788;
-    public static double kIntakeMotorSpeed = 1;
+    public static double kIntakeMotorSpeed = 0.75;
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
