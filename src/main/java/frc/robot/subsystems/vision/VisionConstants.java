@@ -51,31 +51,31 @@ public class VisionConstants {
   // Robot to camera transforms
   // (Not used by Limelight, configure in web UI instead)
   // X Y Measures of the corners on 25 inch square bot with our caps
-  public static double CAMERA_CORNER_XY_MEASURE = 11.073;
-  public static double CAMERA_CORNER_Z_MEASURE = 7.903;
+  /*public static double CAMERA_CORNER_XY_MEASURE = 11.073;
+  public static double CAMERA_CORNER_Z_MEASURE = 7.903;*/
   public static Transform3d robotToCameraFL =
       new Transform3d(
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_Z_MEASURE),
+          Inches.of(-12.043),
+          Inches.of(-0.057),
+          Inches.of(20.361),
           new Rotation3d(Degrees.of(0.0), Degrees.of(-20), Degrees.of(45)));
   public static Transform3d robotToCameraFR =
       new Transform3d(
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(-CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_Z_MEASURE),
+          Inches.of(12.043),
+          Inches.of(-0.057),
+          Inches.of(20.361),
           new Rotation3d(Degrees.of(0.0), Degrees.of(-20), Degrees.of(-45)));
   public static Transform3d robotToCameraBL =
       new Transform3d(
-          Inches.of(-CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_Z_MEASURE),
+          Inches.of(-10.707),
+          Inches.of(-10.957),
+          Inches.of(8.159),
           new Rotation3d(Degrees.of(0.0), Degrees.of(-20), Degrees.of(135)));
   public static Transform3d robotToCameraBR =
       new Transform3d(
-          Inches.of(-CAMERA_CORNER_XY_MEASURE),
-          Inches.of(-CAMERA_CORNER_XY_MEASURE),
-          Inches.of(CAMERA_CORNER_Z_MEASURE),
+          Inches.of(10.707),
+          Inches.of(-10.957),
+          Inches.of(8.159),
           new Rotation3d(Degrees.of(0.0), Degrees.of(-20), Degrees.of(-135)));
 
   // Basic filtering thresholds

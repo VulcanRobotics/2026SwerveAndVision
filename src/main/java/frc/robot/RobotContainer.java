@@ -302,6 +302,9 @@ public class RobotContainer {
                   hoodSubsystem.ApplyPID();
                 }));
 
+    final Runnable toggleVision = () -> vision.ToggleVision();
+    driverController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
+
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
 
     operatorController
