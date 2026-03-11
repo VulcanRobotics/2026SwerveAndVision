@@ -42,6 +42,7 @@ public class TurretTrackPosition extends Command {
 
     double turretAngle =
         (rotationToTarget.getMeasure().minus(robotPose.getRotation().getMeasure()).in(Degrees)
+                + Constants.Turret.turretRotationOffset
                 + 360)
             % 360;
 

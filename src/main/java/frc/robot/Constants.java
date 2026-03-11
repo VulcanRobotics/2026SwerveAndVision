@@ -7,18 +7,23 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Degree;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.DegreesPerSecond;
 import static edu.wpi.first.units.Units.DegreesPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.RobotBase;
+import frc.robot.util.interpolatingMap.Interpolable;
+import frc.robot.util.interpolatingMap.InterpolatingDouble;
+import frc.robot.util.interpolatingMap.InterpolatingTreeMap;
 
 /**
  * This class defines the runtime mode used by AdvantageKit. The mode is always "real" when running
@@ -40,6 +45,35 @@ public final class Constants {
     REPLAY
   }
 
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMap =
+      new InterpolatingTreeMap<>();
+
+  static {
+    /*shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2525, 0.9758));
+    shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2800, 1.1442));
+    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(3000, 1.2915)); dev bot*/
+    shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
+    shooterMap.put(new InterpolatingDouble(2.2072), new ShotParams(2160, 0.9986));
+    shooterMap.put(new InterpolatingDouble(2.4452), new ShotParams(2280, 1.1991));
+    shooterMap.put(new InterpolatingDouble(2.7702), new ShotParams(2310, 1.0892));
+    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(2350, 1.1512));
+    shooterMap.put(new InterpolatingDouble(3.2322), new ShotParams(2500, 1.3263));
+    shooterMap.put(new InterpolatingDouble(3.4542), new ShotParams(2600, 1.2179));
+    shooterMap.put(new InterpolatingDouble(3.6722), new ShotParams(2650, 1.3493));
+    shooterMap.put(new InterpolatingDouble(3.9542), new ShotParams(2850, 1.3347));
+    // shooterMap.put(new InterpolatingDouble(), new ShotParams(, ));
+    shooterMap.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
+  }
+
+  public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
+    @Override
+    public ShotParams interpolate(ShotParams endValue, double t) {
+      return new ShotParams(
+          MathUtil.interpolate(this.rpm, endValue.rpm, t),
+          MathUtil.interpolate(this.time, endValue.time, t));
+    }
+  }
+
   public static class Turret {
     public static final Angle motorAngleThreshold = Degrees.of(0.5);
 
@@ -55,26 +89,63 @@ public final class Constants {
 
     public static final int turretGearTeeth = 90;
 
+    public static final double turretRotationOffset = 180.0;
+
     public static final double turretEncoderDeadband = 0.005;
 
-    public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
-    public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
+    // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
+    // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
+    public static final double turretEncoder1ZeroPosition = -0.390 + 0.5;
+    public static final double turretEncoder2ZeroPosition = -0.334 + 0.5;
+
+    public static final Angle minTurretAngle = Degrees.of(0);
+    public static final Angle maxTurretAngle = Degrees.of(360);
 
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(100);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(300);
+        DegreesPerSecondPerSecond.of(360);
+
+    public static final double targetingLatencyCompensation = 0.3;
   }
 
   public final class Shooter {
     public static double shooterKP = 0;
     public static double shooterKI = 0;
     public static double shooterKD = 0;
-    public static double shooterKS = 0.21;
+    public static double shooterKS = 0.215; // 0.21; - dev bot
     public static double shooterKV = 0.113;
     public static double shooterKA = 0;
+  }
+
+  public final class Hood {
+    public static double hoodKP = 3.5;
+    public static double hoodKI = 0;
+    public static double hoodKD = 0;
+    public static double hoodKS = 0.24;
+    public static double hoodKV = 0;
+    public static double hoodKA = 0;
+
+    public static double hoodKG = 0.12;
+
+    public static final double outputToMotorGearRatio = (36.0 / 16.0) * (120.0 / 15.0);
+
+    public static final Angle minAngle = Degree.of(17.9);
+    public static final Angle maxAngle = Degree.of(51.8);
+
+    public static final Angle hoodAngleThreshold = Degrees.of(0.5);
+
+    /*public static final double lowDegree = 0;
+    public static final double maxDegree = 20;
+
+    public static final double lowRotations = 0.28564453125;
+    public static final double maxRotations = 1.142578125;
+    public static final double hoodSpeed = 1;
+
+    public static final double kMinHoodPos = 0.28564453125;
+    public static final double kMaxHoodPos = 1.142578125;*/
   }
 
   public static class Kicker {
@@ -84,7 +155,7 @@ public final class Constants {
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
     public static final double kKickerKS = 0;
-    public static final double kKickerKV = 1.1;
+    public static final double kKickerKV = 1.15;
     public static final double kKickerKA = 0;
   }
 
@@ -105,12 +176,13 @@ public final class Constants {
     public static final double kDeployKS = 0;
     public static final double kDeployKV = 0;
     public static final double kDeployKA = 0;
-    public static double kDeployEncoderZeroPosition = -0.0075;
-    public static double kDeployEncoderToMotorEncoder = (60.0 / 12.0) * (36.0 / 22.0);
+    public static double kDeployEncoderZeroPosition = 0.381; // -0.0075; - dev
+    public static double kDeployEncoderToMotorEncoder =
+        (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
-    public static double kDeployMotorDownPos = 2.30;
-    public static double kIntakeMotorSpeed = 1;
+    public static double kDeployMotorDownPos = -6.788;
+    public static double kIntakeMotorSpeed = 0.75;
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
