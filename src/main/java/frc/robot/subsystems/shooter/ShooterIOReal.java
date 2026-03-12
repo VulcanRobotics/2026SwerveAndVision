@@ -9,6 +9,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import edu.wpi.first.units.measure.AngularVelocity;
+import frc.robot.Constants;
 
 public class ShooterIOReal implements ShooterIO {
   TalonFX shooterMotor = new TalonFX(15);
@@ -36,10 +37,13 @@ public class ShooterIOReal implements ShooterIO {
   }
 
   @Override
-  public void SetShooterVelocity(AngularVelocity velocity) {
+  public boolean SetShooterVelocity(AngularVelocity velocity) {
     shooterMotor.setControl(new VelocityVoltage(velocity));
     followerMotor.setControl(followerControl);
     targetShooterMotorVelocity = velocity;
+
+    return shooterMotor.getVelocity().getValue().minus(velocity).abs(RPM)
+        <= Constants.Shooter.ShooterRPMThreshold.in(RPM);
   }
 
   @Override

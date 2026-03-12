@@ -4,11 +4,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 
-public class IntakeDeploy extends Command {
+public class RetractIntake extends Command {
 
   IntakeSubsystem intakeSubsystem;
 
-  public IntakeDeploy(IntakeSubsystem intake) {
+  public RetractIntake(IntakeSubsystem intake) {
 
     intakeSubsystem = intake;
 
@@ -17,11 +17,16 @@ public class IntakeDeploy extends Command {
 
   @Override
   public void initialize() {
-    intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
+    intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
+  }
+
+  @Override
+  public void execute() {
+    intakeSubsystem.SetIntakeMotorSpeed(Constants.Intake.kIntakeMotorSpeed);
   }
 
   @Override
   public void end(boolean interrupted) {
-    intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorUpPos);
+    intakeSubsystem.SetIntakeMotorSpeed(0);
   }
 }
