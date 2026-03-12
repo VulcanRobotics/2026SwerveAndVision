@@ -192,13 +192,29 @@ public class RobotContainer {
     NamedCommands.registerCommand(
         "IntakeCycle",
         Commands.sequence(
-            new IntakeDeploy(intakeSubsystem), new RunIntake(intakeSubsystem).withTimeout(2)));
+            new RunIntake(intakeSubsystem), new EjectIntake(intakeSubsystem).withTimeout(2.5)));
+
+    NamedCommands.registerCommand(
+        "IntakeUp",
+        Commands.sequence(new IntakeDeploy(intakeSubsystem), new EjectIntake(intakeSubsystem)));
 
     NamedCommands.registerCommand(
         "Shoot",
         Commands.sequence(
             new FeedTurret(spindexerSubsystem),
             new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
+
+    NamedCommands.registerCommand("Index", Commands.sequence(new FeedTurret(spindexerSubsystem)));
+
+    NamedCommands.registerCommand(
+        "ShootFromLeftTrench",
+        Commands.sequence(
+            new PresetShoot(
+                shooterSubsystem,
+                kickerSubsystem,
+                turretSubsystem,
+                RPM.of(3000),
+                Degrees.of(198))));
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());

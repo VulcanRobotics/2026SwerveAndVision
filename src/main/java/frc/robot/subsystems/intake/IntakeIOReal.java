@@ -31,7 +31,7 @@ public class IntakeIOReal implements IntakeIO {
     deploymotorConfig.MotionMagic.MotionMagicAcceleration = 500;
     deploymotorConfig.MotionMagic.MotionMagicJerk = 1600;
     // deploymotorConfig.MotorOutput.NeutralMode.Brake;
-    deployMotor.setNeutralMode(NeutralModeValue.Brake);
+    deployMotor.setNeutralMode(NeutralModeValue.Coast);
 
     deployMotor.getConfigurator().apply(deploymotorConfig);
 
