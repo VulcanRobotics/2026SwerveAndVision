@@ -1,9 +1,11 @@
 package frc.robot.subsystems.intake;
 
+import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
@@ -12,14 +14,16 @@ public class IntakeIOReal implements IntakeIO {
   TalonFX deployMotor = new TalonFX(10);
   TalonFX intakeMotor = new TalonFX(11);
   CANcoder deployEncoder = new CANcoder(9);
-  TalonFXConfiguration deploymotorConfig = new TalonFXConfiguration();
+  TalonFXConfiguration deployMotorConfig = new TalonFXConfiguration();
+  private MotorOutputConfigs intakeMotorOutputConfig = new MotorOutputConfigs();
+
   double intakeMotorSpeed = 0.0;
   double deployMotorPostion = 0.0;
   double deployMotorTargetPostion = 0.0;
 
   public IntakeIOReal() {
 
-    var slot0Configs = deploymotorConfig.Slot0;
+    var slot0Configs = deployMotorConfig.Slot0;
     slot0Configs.kS = deployKS.get();
     slot0Configs.kV = deployKV.get();
     slot0Configs.kA = deployKA.get();
@@ -27,13 +31,16 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kI = deployKI.get();
     slot0Configs.kD = deployKD.get();
 
-    deploymotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
-    deploymotorConfig.MotionMagic.MotionMagicAcceleration = 500;
-    deploymotorConfig.MotionMagic.MotionMagicJerk = 1600;
+    deployMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
+    deployMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
+    deployMotorConfig.MotionMagic.MotionMagicJerk = 1600;
     // deploymotorConfig.MotorOutput.NeutralMode.Brake;
     deployMotor.setNeutralMode(NeutralModeValue.Coast);
 
-    deployMotor.getConfigurator().apply(deploymotorConfig);
+    deployMotor.getConfigurator().apply(deployMotorConfig);
+
+    intakeMotorOutputConfig.Inverted = InvertedValue.Clockwise_Positive;
+    intakeMotor.getConfigurator().apply(intakeMotorOutputConfig);
 
     ZeroEncoder();
   }
@@ -61,7 +68,7 @@ public class IntakeIOReal implements IntakeIO {
 
   @Override
   public void ApplyPID() {
-    var slot0Configs = deploymotorConfig.Slot0;
+    var slot0Configs = deployMotorConfig.Slot0;
     slot0Configs.kS = deployKS.get();
     slot0Configs.kV = deployKV.get();
     slot0Configs.kA = deployKA.get();
@@ -69,7 +76,7 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kI = deployKI.get();
     slot0Configs.kD = deployKD.get();
 
-    deployMotor.getConfigurator().apply(deploymotorConfig);
+    deployMotor.getConfigurator().apply(deployMotorConfig);
   }
 
   @Override

@@ -19,6 +19,9 @@ public class PresetShoot extends Command {
   AngularVelocity shooterVelocity;
   Angle turretAngle;
 
+  boolean turretAtAngle = false;
+  boolean shooterUpToSpeed = false;
+
   public PresetShoot(
       ShooterSubsystem shooter,
       KickerSubsystem kicker,
@@ -38,13 +41,24 @@ public class PresetShoot extends Command {
   @Override
   public void initialize() {
     turretSubsystem.ResetTurretController();
+
+    turretAtAngle = false;
+    shooterUpToSpeed = false;
   }
 
   @Override
   public void execute() {
-    shooterSubsystem.SetShooterVelocity(shooterVelocity);
-    kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
-    turretSubsystem.SetTurretAngle(turretAngle);
+    if (shooterSubsystem.SetShooterVelocity(shooterVelocity)) {
+      shooterUpToSpeed = true;
+    }
+
+    if (turretSubsystem.SetTurretAngle(turretAngle)) {
+      turretAtAngle = true;
+    }
+
+    if (turretAtAngle && shooterUpToSpeed) {
+      kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+    }
   }
 
   @Override

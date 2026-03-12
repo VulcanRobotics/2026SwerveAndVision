@@ -14,8 +14,8 @@ public class ShooterSubsystem extends SubsystemBase {
     io = newIo;
   }
 
-  public void SetShooterVelocity(AngularVelocity velocity) {
-    io.SetShooterVelocity(velocity);
+  public boolean SetShooterVelocity(AngularVelocity velocity) {
+    return io.SetShooterVelocity(velocity);
   }
 
   public AngularVelocity GetTargetShooterVelocity() {
