@@ -3,9 +3,12 @@
   "robotLength": 0.9,
   "holonomicMode": true,
   "pathFolders": [
-    "From Start"
+    "From Start",
+    "Stay"
   ],
   "autoFolders": [
+    "AllianceSideOnly",
+    "ShortMid",
     "SitAndShoot"
   ],
   "defaultMaxVel": 3.0,
