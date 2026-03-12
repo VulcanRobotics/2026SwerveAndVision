@@ -190,13 +190,9 @@ public class RobotContainer {
         break;
     }
     NamedCommands.registerCommand(
-        "IntakeCycle",
-        Commands.sequence(
-            new RunIntake(intakeSubsystem), new EjectIntake(intakeSubsystem).withTimeout(2.5)));
+        "IntakeCycle", Commands.sequence(new RunIntake(intakeSubsystem).withTimeout(2.5)));
 
-    NamedCommands.registerCommand(
-        "IntakeUp",
-        Commands.sequence(new IntakeDeploy(intakeSubsystem), new EjectIntake(intakeSubsystem)));
+    NamedCommands.registerCommand("IntakeUp", Commands.sequence(new RunIntake(intakeSubsystem)));
 
     NamedCommands.registerCommand(
         "Shoot",
