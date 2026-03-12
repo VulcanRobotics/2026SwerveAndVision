@@ -28,7 +28,9 @@ public interface ShooterIO {
     public AngularVelocity shooterMotorVelocity = RPM.of(0);
   }
 
-  public default void SetShooterVelocity(AngularVelocity velocity) {}
+  public default boolean SetShooterVelocity(AngularVelocity velocity) {
+    return false;
+  }
 
   public default void ApplyPID() {}
 

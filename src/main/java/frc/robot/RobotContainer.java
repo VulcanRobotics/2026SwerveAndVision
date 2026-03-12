@@ -24,7 +24,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.HoodCommands.SetHoodAngle;
 import frc.robot.commands.IntakeCommands.EjectIntake;
-import frc.robot.commands.IntakeCommands.IntakeDeploy;
+import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.*;
@@ -240,7 +240,7 @@ public class RobotContainer {
                 () -> Rotation2d.kZero));
 
     // Switch to X pattern when X button is pressed
-    driverController.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
+    // driverController.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     // Reset gyro to 0° when B button is pressed
     driverController
@@ -253,13 +253,11 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    operatorController.leftTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
-    operatorController
-        .rightTrigger()
-        .toggleOnTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
-    driverController.leftBumper().toggleOnTrue(new IntakeDeploy(intakeSubsystem));
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
+    driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
+
+    operatorController.leftTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
 
     /*driverController
     .y()
@@ -327,18 +325,18 @@ public class RobotContainer {
                             new Translation2d(
                                 Inches.of(182.11 - 23.5 - 13.5 - 4), Inches.of(158.32)),
                             new Rotation2d(
-                                Math.PI))))); // Used to tell robot where it is - robot must
+                                Math.PI))))); // Used to tell robot where it is - robot must be
+    // physically at this position
 
     operatorController
-        .x()
+        .rightTrigger()
         .whileTrue(
             new TargetPosition(
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
                 drive,
-                new Translation2d(Inches.of(181.56), Inches.of(158.32))));
-    // be physically at this position
+                Constants.GetHubPosition()));
 
     operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));
 

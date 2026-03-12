@@ -6,6 +6,7 @@ import static edu.wpi.first.units.Units.RPM;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.Constants.ShotParams;
@@ -23,6 +24,9 @@ public class TargetPosition extends Command {
   private final KickerSubsystem kickerSubsystem;
   private final Drive driveSubsystem;
   private final Translation2d targetPos;
+
+  boolean turretAtAngle = false;
+  boolean shooterUpToSpeed = false;
 
   public TargetPosition(
       TurretSubsystem turret,
@@ -43,6 +47,9 @@ public class TargetPosition extends Command {
   @Override
   public void initialize() {
     turretSubsystem.ResetTurretController();
+
+    shooterUpToSpeed = false;
+    turretAtAngle = false;
   }
 
   @Override
@@ -72,7 +79,7 @@ public class TargetPosition extends Command {
     double distance = toTarget.getNorm();
     Translation2d targetDirection = toTarget.div(distance);
 
-    ShotParams params = Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance));
+    /* ShotParams params = Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance));
     double horizontalSpeed = distance / params.time();
 
     Translation2d targetVelocity = targetDirection.times(horizontalSpeed);
@@ -81,10 +88,11 @@ public class TargetPosition extends Command {
 
     double requiredSpeed = shotVelocity.getNorm();
 
-    double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);
+    double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);*/
 
     double shooterVelocity =
-        Constants.shooterMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();
+        Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance)).rpm();
+    /*Constants.shooterMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();*/
 
     double turretAngle =
         (targetDirection.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
@@ -92,23 +100,31 @@ public class TargetPosition extends Command {
                 + 360)
             % 360;
 
-    shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity));
-    kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+    if (shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity))) {
+      shooterUpToSpeed = true;
+    }
 
-    turretSubsystem.SetTurretAngle(Degrees.of(turretAngle));
+    if (turretSubsystem.SetTurretAngle(Degrees.of(turretAngle))) {
+      turretAtAngle = true;
+    }
 
-    /*SmartDashboard.putNumber("distance", distance);
-    SmartDashboard.putNumber("Effective distance", effectiveDistance);
-    SmartDashboard.putNumber("Required Vel", requiredSpeed);
+    if (turretAtAngle && shooterUpToSpeed) {
+      kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+    }
+
+    SmartDashboard.putNumber("distance", distance);
+    /*SmartDashboard.putNumber("Effective distance", effectiveDistance);
+    SmartDashboard.putNumber("Required Vel", requiredSpeed);*/
 
     SmartDashboard.putNumber("Robot vel X", robotVelocity.getX());
-    SmartDashboard.putNumber("Robot vel Y", robotVelocity.getY());*/
+    SmartDashboard.putNumber("Robot vel Y", robotVelocity.getY());
   }
 
   @Override
   public void end(boolean interrupted) {
     shooterSubsystem.SetShooterVelocity(RPM.of(0));
     kickerSubsystem.SetKickerVelocity(RPM.of(0));
+    turretSubsystem.SetTurretMotorSpeed(0);
   }
 
   public double VelocityToEffectiveDistance(double velocity) {

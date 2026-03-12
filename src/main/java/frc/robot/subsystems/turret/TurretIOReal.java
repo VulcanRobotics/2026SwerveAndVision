@@ -79,10 +79,6 @@ public class TurretIOReal implements TurretIO {
 
     // System.out.println(angle.in(Degrees) + ", " + currentAngle.in(Degrees));
 
-    if (reachedTarget) {
-      return true;
-    }
-
     double pidVoltage = turretController.calculate(currentAngle.in(Degrees), angle.in(Degrees));
 
     var setPointVel = turretController.getSetpoint().velocity;
@@ -101,7 +97,7 @@ public class TurretIOReal implements TurretIO {
       turretMotor.setVoltage(0);
     }
 
-    return false;
+    return reachedTarget;
   }
 
   private void UpdateTurretInBounds(Angle lastAngle, Angle currentAngle) {

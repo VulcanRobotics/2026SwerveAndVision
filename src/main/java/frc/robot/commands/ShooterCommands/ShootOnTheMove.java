@@ -32,7 +32,7 @@ public class ShootOnTheMove extends Command {
   private static Translation2d turretTranslation2d =
       new Translation2d(Meters.of(-0.2), Meters.of(-0.2)); // Needs to be updated from CAD
 
-  private static Angle hoodAngle = Degrees.of(60.0);  // Measured from videos
+  private static Angle hoodAngle = Degrees.of(60.0); // Measured from videos
   private static Translation2d hubTargetBlue =
       new Translation2d(
           Inches.of(182.11), // x - center of hub
@@ -70,13 +70,11 @@ public class ShootOnTheMove extends Command {
     Translation2d hubTarget;
     if (DriverStation.getAlliance().get() == Alliance.Blue) {
       hubTarget = hubTargetBlue;
-    }
-    else {
+    } else {
       hubTarget = hubTargetRed;
     }
-    
-    ShootParams shootParams =
-        computeShootParams(robotPose, hubTarget, hoodAngle, robotDrive);
+
+    ShootParams shootParams = computeShootParams(robotPose, hubTarget, hoodAngle, robotDrive);
 
     // The ShootParams include both the turret yaw (field relative) and
     // the "effective" distance to the hub, after robot motion compenstation.
@@ -102,10 +100,7 @@ public class ShootOnTheMove extends Command {
   // including compensating for a robot in motion.
 
   private ShootParams computeShootParams(
-      Pose2d robotPose2d,
-      Translation2d target,
-      Angle launchAngle,
-      Drive robotDrive) {
+      Pose2d robotPose2d, Translation2d target, Angle launchAngle, Drive robotDrive) {
 
     double latency = 0.02; // In seconds... this needs to be tuned
 
@@ -126,10 +121,9 @@ public class ShootOnTheMove extends Command {
     return shootParams_compensated;
   }
 
-  private Pose2d projectedTurretPose2d(
-      Pose2d robotPose2d, Drive robotDrive, double latency) {
+  private Pose2d projectedTurretPose2d(Pose2d robotPose2d, Drive robotDrive, double latency) {
     ChassisSpeeds chassisField = robotDrive.getChassisSpeeds();
-    //driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
+    // driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
 
     double vx = chassisField.vxMetersPerSecond;
     double vy = chassisField.vyMetersPerSecond;
@@ -144,8 +138,7 @@ public class ShootOnTheMove extends Command {
     return new Pose2d(futureRobotPosition, futureRobotRotation);
   }
 
-  private ShootParams simpleShootParams(
-      Pose2d robotPose, Translation2d target, Angle launchAngle) {
+  private ShootParams simpleShootParams(Pose2d robotPose, Translation2d target, Angle launchAngle) {
 
     Translation2d turretTranslation2dFieldRelative =
         turretTranslation2d.rotateBy(robotPose.getRotation());
@@ -158,7 +151,7 @@ public class ShootOnTheMove extends Command {
     Rotation2d yawField = delta.getAngle(); // Rotation2d of that vector
 
     double theta = launchAngle.in(Radians);
-    double g = 9.80665;  // meters per second
+    double g = 9.80665; // meters per second
 
     double x = delta.getNorm(); // horizontal distance (m)
     Distance heightDiff = Inches.of(72).minus(Meters.of(0.5));
@@ -256,7 +249,7 @@ public class ShootOnTheMove extends Command {
       LinearVelocity vField) {
 
     ChassisSpeeds chassisField = robotDrive.getChassisSpeeds();
-      //driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
+    // driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative();
 
     double vx = chassisField.vxMetersPerSecond;
     double vy = chassisField.vyMetersPerSecond;
@@ -288,7 +281,7 @@ public class ShootOnTheMove extends Command {
     final double sin = Math.sin(theta);
     final double cos = Math.cos(theta);
     final double cot = cos / sin;
-    final double g = 9.80665; 
+    final double g = 9.80665;
 
     // Vertical delta: Shooter
     Distance deltaZ = Inches.of(72).minus(Meters.of(0.5));
@@ -317,7 +310,7 @@ public class ShootOnTheMove extends Command {
     // y = v0*sin*t - 0.5*g*t^2  =>  v0 = (y + 0.5*g*t^2) / (sin*t)
     final double v0 = (y + 0.5 * g * t_flight * t_flight) / (sin * t_flight);
 
-    final double vHorizontal = Math.sqrt(vMuzzleX*vMuzzleX + vMuzzleY*vMuzzleY);
+    final double vHorizontal = Math.sqrt(vMuzzleX * vMuzzleX + vMuzzleY * vMuzzleY);
     final double effectiveShotDistance = vHorizontal * t_flight;
 
     // Compensated shot direction (yaw) for robot movement

@@ -8,8 +8,10 @@ public class ShooterIOSim implements ShooterIO {
   AngularVelocity shooterMotorVelocity = RPM.of(0);
 
   @Override
-  public void SetShooterVelocity(AngularVelocity velocity) {
+  public boolean SetShooterVelocity(AngularVelocity velocity) {
     shooterMotorVelocity = velocity;
+
+    return true;
   }
 
   @Override
