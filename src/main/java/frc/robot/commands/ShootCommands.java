@@ -29,7 +29,7 @@ public class ShootCommands {
 
   private static Translation2d turretTranslation2d =
       new Translation2d(Meters.of(-0.2), Meters.of(-0.2));
-  private static Angle hoodAngle = Degrees.of(65);
+  private static Angle hoodAngle = Degrees.of(60.0);  // Measured from videos
   private static Translation2d hubTarget =
       new Translation2d(
           Inches.of(182.11), // x - center of hub
