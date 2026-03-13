@@ -3,18 +3,10 @@ package frc.robot.commands.IntakeCommands;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.intake.IntakeSubsystem;
-import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class RunIntake extends Command {
 
   IntakeSubsystem intakeSubsystem;
-
-  public LoggedNetworkNumber TargetDeployMotorDownrunPos =
-      new LoggedNetworkNumber(
-          "/Tuning/Intake/DeployMotor/TargetPosDownRun", Constants.Intake.kDeployMotorDownPos);
-  public LoggedNetworkNumber IntakeSpeed =
-      new LoggedNetworkNumber(
-          "/Tuning/Intake/DeployMotor/TargetPosDownRun", Constants.Intake.kIntakeMotorSpeed);
 
   public RunIntake(IntakeSubsystem intake) {
 
@@ -25,12 +17,12 @@ public class RunIntake extends Command {
 
   @Override
   public void initialize() {
-    intakeSubsystem.SetDeployMotorPosition(TargetDeployMotorDownrunPos.getAsDouble());
+    intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
   }
 
   @Override
   public void execute() {
-    intakeSubsystem.SetIntakeMotorSpeed(IntakeSpeed.getAsDouble());
+    intakeSubsystem.SetIntakeMotorSpeed(Constants.Intake.kIntakeMotorSpeed);
   }
 
   @Override

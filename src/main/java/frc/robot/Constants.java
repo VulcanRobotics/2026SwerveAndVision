@@ -20,6 +20,8 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.RobotBase;
 import frc.robot.util.interpolatingMap.Interpolable;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
@@ -43,6 +45,21 @@ public final class Constants {
 
     /** Replaying from a log file. */
     REPLAY
+  }
+
+  public static final Translation2d redHubPosition =
+      new Translation2d(Inches.of(469.11), Inches.of(158.845));
+  public static final Translation2d blueHubPosition =
+      new Translation2d(Inches.of(182.11), Inches.of(158.845));
+
+  public static Translation2d GetHubPosition() {
+    Alliance alliance = DriverStation.getAlliance().get();
+
+    if (alliance == Alliance.Red) {
+      return redHubPosition;
+    } else {
+      return blueHubPosition;
+    }
   }
 
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMap =
@@ -75,7 +92,7 @@ public final class Constants {
   }
 
   public static class Turret {
-    public static final Angle motorAngleThreshold = Degrees.of(0.5);
+    public static final Angle motorAngleThreshold = Degrees.of(4);
 
     public static final double kTurretKP = 0.1;
     public static final double kTurretKI = 0;
@@ -118,6 +135,8 @@ public final class Constants {
     public static double shooterKS = 0.215; // 0.21; - dev bot
     public static double shooterKV = 0.113;
     public static double shooterKA = 0;
+
+    public static AngularVelocity ShooterRPMThreshold = RPM.of(20);
   }
 
   public final class Hood {
@@ -182,7 +201,7 @@ public final class Constants {
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = -6.788;
-    public static double kIntakeMotorSpeed = 0.75;
+    public static double kIntakeMotorSpeed = 0.9;
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
