@@ -11,6 +11,7 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -188,6 +189,27 @@ public class RobotContainer {
         turretSubsystem = new TurretSubsystem(null);
         break;
     }
+    NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(5));
+
+    NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem));
+
+    NamedCommands.registerCommand(
+        "Shoot",
+        Commands.sequence(
+            new FeedTurret(spindexerSubsystem),
+            new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
+
+    NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
+
+    NamedCommands.registerCommand(
+        "ShootFromLeftTrench",
+        new PresetShoot(
+            shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(198)));
+
+    NamedCommands.registerCommand(
+        "ShootFromRightTrench",
+        new PresetShoot(
+            shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
@@ -301,7 +323,7 @@ public class RobotContainer {
                 }));
 
     final Runnable toggleVision = () -> vision.ToggleVision();
-    driverController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
+    operatorController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
 
