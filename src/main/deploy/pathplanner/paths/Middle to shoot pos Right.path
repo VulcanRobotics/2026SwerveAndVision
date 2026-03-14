@@ -16,32 +16,32 @@
     },
     {
       "anchor": {
-        "x": 6.104261935763889,
-        "y": 4.118456597222223
+        "x": 6.305555049189816,
+        "y": 3.553746744791667
       },
       "prevControl": {
-        "x": 6.415307469153419,
-        "y": 5.277089700260041
+        "x": 6.616600582579346,
+        "y": 4.712379847829485
       },
       "nextControl": {
-        "x": 5.83827683738426,
-        "y": 3.1276719473379626
+        "x": 6.039569950810187,
+        "y": 2.5629620949074066
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 5.876199725115741,
-        "y": 0.8905496238425927
+        "x": 6.305555049189816,
+        "y": 0.8720474537037035
       },
       "prevControl": {
-        "x": 6.161456737547818,
-        "y": 1.1674210510716632
+        "x": 6.722313151041667,
+        "y": 1.5141121238425934
       },
       "nextControl": {
-        "x": 5.36732443576389,
-        "y": 0.3966335358796301
+        "x": 5.919451779090367,
+        "y": 0.2772101424327309
       },
       "isLocked": false,
       "linkedName": null
@@ -90,7 +90,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 2.5,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -104,8 +104,8 @@
   "reversed": false,
   "folder": null,
   "idealStartingState": {
-    "velocity": 0,
+    "velocity": 0.5,
     "rotation": 90.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

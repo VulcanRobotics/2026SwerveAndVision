@@ -189,10 +189,9 @@ public class RobotContainer {
         turretSubsystem = new TurretSubsystem(null);
         break;
     }
-    NamedCommands.registerCommand(
-        "IntakeCycle", Commands.sequence(new RunIntake(intakeSubsystem).withTimeout(2.5)));
+    NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(5));
 
-    NamedCommands.registerCommand("IntakeUp", Commands.sequence(new RunIntake(intakeSubsystem)));
+    NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem));
 
     NamedCommands.registerCommand(
         "Shoot",
@@ -200,17 +199,17 @@ public class RobotContainer {
             new FeedTurret(spindexerSubsystem),
             new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
 
-    NamedCommands.registerCommand("Index", Commands.sequence(new FeedTurret(spindexerSubsystem)));
+    NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",
-        Commands.sequence(
-            new PresetShoot(
-                shooterSubsystem,
-                kickerSubsystem,
-                turretSubsystem,
-                RPM.of(3000),
-                Degrees.of(198))));
+        new PresetShoot(
+            shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(198)));
+
+    NamedCommands.registerCommand(
+        "ShootFromRightTrench",
+        new PresetShoot(
+            shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
@@ -324,7 +323,7 @@ public class RobotContainer {
                 }));
 
     final Runnable toggleVision = () -> vision.ToggleVision();
-    driverController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
+    operatorController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
 
     operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
 

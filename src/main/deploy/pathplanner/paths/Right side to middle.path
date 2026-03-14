@@ -16,12 +16,12 @@
     },
     {
       "anchor": {
-        "x": 8.047711516203703,
-        "y": 3.813564453125
+        "x": 7.71500050636574,
+        "y": 3.812186631944445
       },
       "prevControl": {
-        "x": 8.063129991319444,
-        "y": 0.17473871527777796
+        "x": 7.730418981481481,
+        "y": 0.17336089409722266
       },
       "nextControl": null,
       "isLocked": false,
@@ -35,14 +35,14 @@
     },
     {
       "waypointRelativePos": 0.7071487312030071,
-      "rotationDegrees": 110.0
+      "rotationDegrees": 90.0
     }
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 2.5,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -50,8 +50,8 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
-    "rotation": 110.0
+    "velocity": 0.5,
+    "rotation": 90.0
   },
   "reversed": false,
   "folder": "From Start",
@@ -59,5 +59,5 @@
     "velocity": 0,
     "rotation": 0.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

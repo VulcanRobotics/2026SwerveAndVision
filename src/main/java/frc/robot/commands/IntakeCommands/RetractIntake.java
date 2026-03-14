@@ -29,9 +29,4 @@ public class RetractIntake extends Command {
   public void end(boolean interrupted) {
     intakeSubsystem.SetIntakeMotorSpeed(0);
   }
-
-  @Override
-  public boolean isFinished() {
-    return true;
-  }
 }
