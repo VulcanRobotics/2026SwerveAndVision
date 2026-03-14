@@ -396,7 +396,7 @@ public class RobotContainer {
     return new ManualTurretJoystick(turretSubsystem, () -> -operatorController.getRightX());
   }
 
-  /* public void UseVision(boolean use_vision) {
-      vision.UseVision(use_vision);
-  } */
+  public void UseVision(boolean use_vision) {
+    vision.UseVision(use_vision);
+  }
 }

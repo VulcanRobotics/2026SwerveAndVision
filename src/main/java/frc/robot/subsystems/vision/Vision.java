@@ -178,6 +178,10 @@ public class Vision extends SubsystemBase {
     useVision = !useVision;
   }
 
+  public void UseVision(boolean enabled) {
+    useVision = enabled;
+  }
+
   @FunctionalInterface
   public static interface VisionConsumer {
     public void accept(
