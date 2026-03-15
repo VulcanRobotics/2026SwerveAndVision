@@ -7,8 +7,10 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.filter.LinearFilter;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import java.util.Optional;
@@ -30,6 +32,8 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 public class Robot extends LoggedRobot {
   private Command autonomousCommand;
   private RobotContainer robotContainer;
+
+  private LinearFilter currentFilter = LinearFilter.movingAverage(50 * 5);
 
   public Robot() {
     // Record metadata
@@ -171,6 +175,16 @@ public class Robot extends LoggedRobot {
     SimulatedArena.getInstance().simulationPeriodic();
     // SimulatedArena.overrideInstance(new Arena2026Rebuilt());
     robotContainer.displaySimFieldToAdvantageScope();
+  }
+
+  private void UpdateCurrentAverage() {
+    double averageCurrent =
+        currentFilter.calculate(
+            RobotController.getCurrent6V()
+                + RobotController.getCurrent5V()
+                + RobotController.getCurrent3V3());
+
+    Logger.recordOutput("Average Current (last 5s)", averageCurrent);
   }
 
   private boolean IsHubActive() {

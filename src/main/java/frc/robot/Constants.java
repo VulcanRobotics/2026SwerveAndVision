@@ -47,6 +47,8 @@ public final class Constants {
     REPLAY
   }
 
+  public static final double globalStatorCurrentLimit = 45;
+
   public static final Translation2d redHubPosition =
       new Translation2d(Inches.of(469.11), Inches.of(158.845));
   public static final Translation2d blueHubPosition =
@@ -59,6 +61,45 @@ public final class Constants {
       return redHubPosition;
     } else {
       return blueHubPosition;
+    }
+  }
+
+  public enum PassingTarget {
+    Left,
+    Right
+  }
+
+  public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 3.5);
+  public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
+
+  public static Translation2d GetPassingTarget(PassingTarget passingLocation) {
+    Alliance alliance = DriverStation.getAlliance().get();
+
+    Distance backWallX = alliance == Alliance.Red ? backWallX = Inches.of(651.22) : Inches.of(0);
+
+    switch (passingLocation) {
+      case Left:
+        Distance leftY = alliance == Alliance.Red ? rightPassingY : leftPassingY;
+
+        return new Translation2d(backWallX, leftY);
+
+      case Right:
+        Distance rightY = alliance == Alliance.Red ? leftPassingY : rightPassingY;
+
+        return new Translation2d(backWallX, rightY);
+
+      default:
+        return null;
+    }
+  }
+
+  public static Distance GetBackwallX() {
+    Alliance alliance = DriverStation.getAlliance().get();
+
+    if (alliance == Alliance.Red) {
+      return Inches.of(651.22);
+    } else {
+      return Inches.of(0);
     }
   }
 
@@ -137,6 +178,8 @@ public final class Constants {
     public static double shooterKA = 0;
 
     public static AngularVelocity ShooterRPMThreshold = RPM.of(20);
+
+    public static final AngularVelocity shooterPassingVelocity = RPM.of(2150);
   }
 
   public final class Hood {

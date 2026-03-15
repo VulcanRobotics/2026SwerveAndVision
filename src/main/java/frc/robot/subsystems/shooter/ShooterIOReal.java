@@ -32,6 +32,9 @@ public class ShooterIOReal implements ShooterIO {
 
     motorConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
+    motorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+    motorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
+
     shooterMotor.getConfigurator().apply(motorConfig);
     followerMotor.getConfigurator().apply(motorConfig);
   }

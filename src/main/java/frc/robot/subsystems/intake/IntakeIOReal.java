@@ -1,6 +1,5 @@
 package frc.robot.subsystems.intake;
 
-import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
@@ -14,8 +13,9 @@ public class IntakeIOReal implements IntakeIO {
   TalonFX deployMotor = new TalonFX(10);
   TalonFX intakeMotor = new TalonFX(11);
   CANcoder deployEncoder = new CANcoder(9);
+
   TalonFXConfiguration deployMotorConfig = new TalonFXConfiguration();
-  private MotorOutputConfigs intakeMotorOutputConfig = new MotorOutputConfigs();
+  TalonFXConfiguration intakeMotorConfig = new TalonFXConfiguration();
 
   double intakeMotorSpeed = 0.0;
   double deployMotorPostion = 0.0;
@@ -35,12 +35,19 @@ public class IntakeIOReal implements IntakeIO {
     deployMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
     deployMotorConfig.MotionMagic.MotionMagicJerk = 1600;
     // deploymotorConfig.MotorOutput.NeutralMode.Brake;
+    deployMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+    deployMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
+
     deployMotor.setNeutralMode(NeutralModeValue.Coast);
 
     deployMotor.getConfigurator().apply(deployMotorConfig);
 
-    intakeMotorOutputConfig.Inverted = InvertedValue.Clockwise_Positive;
-    intakeMotor.getConfigurator().apply(intakeMotorOutputConfig);
+    intakeMotorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+
+    intakeMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+    intakeMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
+
+    intakeMotor.getConfigurator().apply(intakeMotorConfig);
 
     ZeroEncoder();
   }
