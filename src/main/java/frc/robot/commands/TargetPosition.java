@@ -6,7 +6,6 @@ import static edu.wpi.first.units.Units.RPM;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.Constants.ShotParams;
@@ -17,6 +16,7 @@ import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.util.TargetingParameters;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
 import java.util.Map;
+import org.littletonrobotics.junction.Logger;
 
 public class TargetPosition extends Command {
 
@@ -116,7 +116,8 @@ public class TargetPosition extends Command {
       kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
     }
 
-    SmartDashboard.putNumber("distance", distance);
+    // SmartDashboard.putNumber("distance", distance);
+    Logger.recordOutput("distance", distance);
     /*SmartDashboard.putNumber("Effective distance", effectiveDistance);
     SmartDashboard.putNumber("Required Vel", requiredSpeed);*/
 

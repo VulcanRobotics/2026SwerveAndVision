@@ -45,6 +45,7 @@ import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.*;
 import frc.robot.subsystems.spindexer.*;
 import frc.robot.subsystems.turret.TurretIOReal;
+import frc.robot.subsystems.turret.TurretIOSim;
 import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
@@ -167,6 +168,10 @@ public class RobotContainer {
         break;
 
       default:
+        driveSimulation =
+            new SwerveDriveSimulation(Drive.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
+        SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
+
         // Replayed robot, disable IO implementations
         drive =
             new Drive(
@@ -182,12 +187,12 @@ public class RobotContainer {
         kickerSubsystem = new KickerSubsystem(new KickerIO() {});
         spindexerSubsystem = new SpindexerSubsystem(new SpindexerIO() {});
 
-        shooterSubsystem = new ShooterSubsystem(null);
+        shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
 
-        intakeSubsystem = new IntakeSubsystem(null);
-        hoodSubsystem = new HoodSubsystem(null);
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
+        hoodSubsystem = new HoodSubsystem(new HoodIOSim());
 
-        turretSubsystem = new TurretSubsystem(null);
+        turretSubsystem = new TurretSubsystem(new TurretIOSim());
         break;
     }
     NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(5));
