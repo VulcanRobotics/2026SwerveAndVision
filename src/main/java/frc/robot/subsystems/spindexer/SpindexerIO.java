@@ -31,6 +31,7 @@ public interface SpindexerIO {
   @AutoLog
   class SpindexerIOInputs {
     public AngularVelocity spindexerMotorVelocity = RPM.of(0);
+    public AngularVelocity targetSpindexerMotorVelocity = RPM.of(0);
   }
 
   public default void ApplyPID() {}

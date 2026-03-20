@@ -47,6 +47,8 @@ public final class Constants {
     REPLAY
   }
 
+  public static final double globalStatorCurrentLimit = 45;
+
   public static final Translation2d redHubPosition =
       new Translation2d(Inches.of(469.11), Inches.of(158.845));
   public static final Translation2d blueHubPosition =
@@ -59,6 +61,45 @@ public final class Constants {
       return redHubPosition;
     } else {
       return blueHubPosition;
+    }
+  }
+
+  public enum PassingTarget {
+    Left,
+    Right
+  }
+
+  public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 3.5);
+  public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
+
+  public static Translation2d GetPassingTarget(PassingTarget passingLocation) {
+    Alliance alliance = DriverStation.getAlliance().get();
+
+    Distance backWallX = alliance == Alliance.Red ? backWallX = Inches.of(651.22) : Inches.of(0);
+
+    switch (passingLocation) {
+      case Left:
+        Distance leftY = alliance == Alliance.Red ? rightPassingY : leftPassingY;
+
+        return new Translation2d(backWallX, leftY);
+
+      case Right:
+        Distance rightY = alliance == Alliance.Red ? leftPassingY : rightPassingY;
+
+        return new Translation2d(backWallX, rightY);
+
+      default:
+        return null;
+    }
+  }
+
+  public static Distance GetBackwallX() {
+    Alliance alliance = DriverStation.getAlliance().get();
+
+    if (alliance == Alliance.Red) {
+      return Inches.of(651.22);
+    } else {
+      return Inches.of(0);
     }
   }
 
@@ -121,9 +162,9 @@ public final class Constants {
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 1.5);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(360);
+        DegreesPerSecondPerSecond.of(360.0 * 1.5);
 
     public static final double targetingLatencyCompensation = 0.3;
   }
@@ -137,19 +178,21 @@ public final class Constants {
     public static double shooterKA = 0;
 
     public static AngularVelocity ShooterRPMThreshold = RPM.of(20);
+
+    public static final AngularVelocity shooterPassingVelocity = RPM.of(2150);
   }
 
   public final class Hood {
-    public static double hoodKP = 3.5;
+    public static double hoodKP = 0.15;
     public static double hoodKI = 0;
     public static double hoodKD = 0;
-    public static double hoodKS = 0.24;
+    public static double hoodKS = 0;
     public static double hoodKV = 0;
     public static double hoodKA = 0;
 
     public static double hoodKG = 0.12;
 
-    public static final double outputToMotorGearRatio = (36.0 / 16.0) * (120.0 / 15.0);
+    public static final double outputToMotorGearRatio = 10.0 * (36.0 / 24.0) * (120.0 / 15.0);
 
     public static final Angle minAngle = Degree.of(17.9);
     public static final Angle maxAngle = Degree.of(51.8);
@@ -168,23 +211,23 @@ public final class Constants {
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity = RPM.of(-300);
+    public static AngularVelocity kKickerVelocity = RPM.of(-1500);
     public static double kKickerVelocityThreshold = 0;
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
     public static final double kKickerKS = 0;
-    public static final double kKickerKV = 1.15;
+    public static final double kKickerKV = 0.123;
     public static final double kKickerKA = 0;
   }
 
   public static class Spindexer {
-    public static AngularVelocity kSpindexerVelocity = RPM.of(300);
+    public static AngularVelocity kSpindexerVelocity = RPM.of(4300);
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;
     public static final double kSpindexerKS = 0;
-    public static final double kSpindexerKV = 1.14;
+    public static final double kSpindexerKV = 0.117;
     public static final double kSpindexerKA = 0;
   }
 

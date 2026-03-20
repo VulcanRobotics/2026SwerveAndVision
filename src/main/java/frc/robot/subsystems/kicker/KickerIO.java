@@ -24,7 +24,7 @@ public interface KickerIO {
   @AutoLog
   class KickerIOInputs {
     public AngularVelocity kickerMotorVelocity = RPM.of(0);
-    public AngularVelocity kickerMotorTargetVelocity = RPM.of(0);
+    public AngularVelocity targetKickerMotorVelocity = RPM.of(0);
   }
 
   default void ApplyPID() {}

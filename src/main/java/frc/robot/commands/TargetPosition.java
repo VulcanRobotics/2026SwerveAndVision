@@ -6,7 +6,6 @@ import static edu.wpi.first.units.Units.RPM;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.Constants.ShotParams;
@@ -14,8 +13,10 @@ import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.kicker.KickerSubsystem;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.turret.TurretSubsystem;
+import frc.robot.util.TargetingParameters;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
 import java.util.Map;
+import org.littletonrobotics.junction.Logger;
 
 public class TargetPosition extends Command {
 
@@ -23,23 +24,24 @@ public class TargetPosition extends Command {
   private final ShooterSubsystem shooterSubsystem;
   private final KickerSubsystem kickerSubsystem;
   private final Drive driveSubsystem;
-  private final Translation2d targetPos;
 
   boolean turretAtAngle = false;
   boolean shooterUpToSpeed = false;
+
+  private final TargetingParameters targetingParams;
 
   public TargetPosition(
       TurretSubsystem turret,
       ShooterSubsystem shooter,
       KickerSubsystem kicker,
       Drive drive,
-      Translation2d target) {
+      TargetingParameters params) {
     turretSubsystem = turret;
     driveSubsystem = drive;
     shooterSubsystem = shooter;
     kickerSubsystem = kicker;
 
-    targetPos = target;
+    targetingParams = params;
 
     addRequirements(turret, shooter, kicker);
   }
@@ -75,7 +77,7 @@ public class TargetPosition extends Command {
     Translation2d turretPosition =
         futurePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
 
-    Translation2d toTarget = targetPos.minus(turretPosition);
+    Translation2d toTarget = targetingParams.targetPosition.minus(turretPosition);
     double distance = toTarget.getNorm();
     Translation2d targetDirection = toTarget.div(distance);
 
@@ -91,7 +93,9 @@ public class TargetPosition extends Command {
     double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);*/
 
     double shooterVelocity =
-        Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance)).rpm();
+        targetingParams.isPassing
+            ? Constants.Shooter.shooterPassingVelocity.in(RPM)
+            : Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance)).rpm();
     /*Constants.shooterMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();*/
 
     double turretAngle =
@@ -108,16 +112,17 @@ public class TargetPosition extends Command {
       turretAtAngle = true;
     }
 
-    if (turretAtAngle && shooterUpToSpeed) {
+    if (turretAtAngle && (shooterUpToSpeed || targetingParams.bypassKickerDelay)) {
       kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
     }
 
-    SmartDashboard.putNumber("distance", distance);
+    // SmartDashboard.putNumber("distance", distance);
+    Logger.recordOutput("distance", distance);
     /*SmartDashboard.putNumber("Effective distance", effectiveDistance);
     SmartDashboard.putNumber("Required Vel", requiredSpeed);*/
 
-    SmartDashboard.putNumber("Robot vel X", robotVelocity.getX());
-    SmartDashboard.putNumber("Robot vel Y", robotVelocity.getY());
+    /* SmartDashboard.putNumber("Robot vel X", robotVelocity.getX());
+    SmartDashboard.putNumber("Robot vel Y", robotVelocity.getY());*/
   }
 
   @Override

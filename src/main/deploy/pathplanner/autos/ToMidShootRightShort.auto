@@ -21,7 +21,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.4
+                        "waitTime": 0.55
                       }
                     },
                     {
@@ -62,7 +62,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "ShootFromRightTrench"
+                  "name": "StaticShoot"
                 }
               },
               {
@@ -72,7 +72,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.1
+                        "waitTime": 2.0
                       }
                     },
                     {
@@ -91,7 +91,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 1.5
+                        "waitTime": 4.25
                       }
                     },
                     {

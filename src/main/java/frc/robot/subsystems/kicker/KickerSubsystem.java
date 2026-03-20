@@ -19,7 +19,7 @@ public class KickerSubsystem extends SubsystemBase {
 
   public boolean AtSpeed() {
     return Math.abs(
-            inputs.kickerMotorVelocity.magnitude() - inputs.kickerMotorTargetVelocity.magnitude())
+            inputs.kickerMotorVelocity.magnitude() - inputs.targetKickerMotorVelocity.magnitude())
         <= Constants.Kicker.kKickerVelocityThreshold;
     // Velocity is in RadPS
   }

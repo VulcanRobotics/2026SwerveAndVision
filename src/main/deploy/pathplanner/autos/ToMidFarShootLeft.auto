@@ -21,7 +21,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.4
+                        "waitTime": 0.55
                       }
                     },
                     {
@@ -51,6 +51,25 @@
                 "data": {
                   "name": "IntakeCycle"
                 }
+              },
+              {
+                "type": "sequential",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "wait",
+                      "data": {
+                        "waitTime": 2.0
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "EnableVision"
+                      }
+                    }
+                  ]
+                }
               }
             ]
           }
@@ -62,7 +81,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "ShootFromLeftTrench"
+                  "name": "StaticShoot"
                 }
               },
               {
@@ -91,7 +110,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 1.5
+                        "waitTime": 3.25
                       }
                     },
                     {

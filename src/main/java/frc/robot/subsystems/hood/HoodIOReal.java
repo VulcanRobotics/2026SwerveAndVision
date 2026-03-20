@@ -3,11 +3,15 @@ package frc.robot.subsystems.hood;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Rotations;
 
-import com.ctre.phoenix6.configs.TalonFXSConfiguration;
-import com.ctre.phoenix6.controls.MotionMagicVoltage;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.ctre.phoenix6.signals.MotorArrangementValue;
-import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.ClosedLoopConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -15,31 +19,36 @@ import frc.robot.Constants;
 
 public class HoodIOReal implements HoodIO {
 
-  TalonFXS hoodMotor = new TalonFXS(19);
+  SparkMax hoodMotor = new SparkMax(19, MotorType.kBrushless);
 
-  TalonFXSConfiguration motorConfig = new TalonFXSConfiguration();
+  SparkMaxConfig motorConfig = new SparkMaxConfig();
 
   Angle targetHoodAngle = Degrees.of(0);
 
+  SparkClosedLoopController hoodController;
+
   public HoodIOReal() {
-    var slot0Configs = motorConfig.Slot0;
-    slot0Configs.kS = hoodKS.get();
-    slot0Configs.kV = hoodKV.get();
-    slot0Configs.kA = hoodKA.get();
-    slot0Configs.kP = hoodKP.get();
-    slot0Configs.kI = hoodKI.get();
-    slot0Configs.kD = hoodKD.get();
-    slot0Configs.kG = Constants.Hood.hoodKG;
+    hoodController = hoodMotor.getClosedLoopController();
 
-    motorConfig.MotionMagic.MotionMagicCruiseVelocity = 20;
-    motorConfig.MotionMagic.MotionMagicAcceleration = 40;
+    ClosedLoopConfig closedLoop = motorConfig.closedLoop;
 
-    motorConfig.Commutation.MotorArrangement = MotorArrangementValue.Minion_JST;
+    closedLoop.p(hoodKP.get());
+    closedLoop.i(hoodKI.get());
+    closedLoop.d(hoodKD.get());
 
-    hoodMotor.getConfigurator().apply(motorConfig);
-    hoodMotor.setNeutralMode(NeutralModeValue.Brake);
+    closedLoop.feedForward.kS(hoodKS.get());
+    closedLoop.feedForward.kA(hoodKA.get());
+    closedLoop.feedForward.kV(hoodKV.get());
+    closedLoop.feedForward.kG(Constants.Hood.hoodKG);
 
-    hoodMotor.setPosition(Degrees.of(0));
+    motorConfig.idleMode(IdleMode.kBrake);
+
+    motorConfig.inverted(false);
+
+    hoodMotor.configure(
+        motorConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
+
+    hoodMotor.getEncoder().setPosition(0); // in rotations
   }
 
   @Override
@@ -47,7 +56,7 @@ public class HoodIOReal implements HoodIO {
     inputs.currentHoodAngle = GetHoodAngle().in(Degrees);
     inputs.targetHoodAngle = targetHoodAngle.in(Degrees);
 
-    SmartDashboard.putNumber("hood motor angle", hoodMotor.getPosition().getValue().in(Rotations));
+    SmartDashboard.putNumber("hood motor angle (rotations)", GetMotorEncoderPosition());
   }
 
   @Override
@@ -67,12 +76,17 @@ public class HoodIOReal implements HoodIO {
                 Constants.Hood.maxAngle.in((Degrees))));
 
     if (currentAngle.minus(angle).abs(Degrees) < Constants.Hood.hoodAngleThreshold.in(Degrees)) {
-      return true;
+      // return true;
     }
 
-    hoodMotor.setControl(
-        new MotionMagicVoltage(
-            angle.minus(Constants.Hood.minAngle).times(Constants.Hood.outputToMotorGearRatio)));
+    hoodController.setSetpoint(
+        angle
+            .minus(Constants.Hood.minAngle)
+            .times(Constants.Hood.outputToMotorGearRatio)
+            .in(Rotations),
+        ControlType.kPosition);
+
+    System.out.println(hoodController.getSetpoint());
 
     targetHoodAngle = angle;
     return false;
@@ -81,19 +95,26 @@ public class HoodIOReal implements HoodIO {
   @Override
   public Angle GetHoodAngle() {
     return Constants.Hood.minAngle.plus(
-        hoodMotor.getPosition().getValue().div(Constants.Hood.outputToMotorGearRatio));
+        Rotations.of(GetMotorEncoderPosition() / Constants.Hood.outputToMotorGearRatio));
+  }
+
+  private double GetMotorEncoderPosition() {
+    return hoodMotor.getEncoder().getPosition();
   }
 
   @Override
   public void ApplyPID() {
-    var slot0Configs = motorConfig.Slot0;
-    slot0Configs.kS = hoodKS.get();
-    slot0Configs.kV = hoodKV.get();
-    slot0Configs.kA = hoodKA.get();
-    slot0Configs.kP = hoodKP.get();
-    slot0Configs.kI = hoodKI.get();
-    slot0Configs.kD = hoodKD.get();
+    ClosedLoopConfig closedLoop = motorConfig.closedLoop;
 
-    hoodMotor.getConfigurator().apply(motorConfig);
+    closedLoop.p(hoodKP.get());
+    closedLoop.i(hoodKI.get());
+    closedLoop.d(hoodKD.get());
+
+    closedLoop.feedForward.kS(hoodKS.get());
+    closedLoop.feedForward.kA(hoodKA.get());
+    closedLoop.feedForward.kV(hoodKV.get());
+
+    hoodMotor.configure(
+        motorConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
   }
 }

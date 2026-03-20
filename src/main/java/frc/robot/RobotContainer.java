@@ -22,6 +22,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
 import frc.robot.commands.HoodCommands.SetHoodAngle;
 import frc.robot.commands.IntakeCommands.EjectIntake;
@@ -44,15 +45,16 @@ import frc.robot.subsystems.kicker.*;
 import frc.robot.subsystems.shooter.*;
 import frc.robot.subsystems.spindexer.*;
 import frc.robot.subsystems.turret.TurretIOReal;
+import frc.robot.subsystems.turret.TurretIOSim;
 import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
+import frc.robot.util.TargetingParameters;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
-import org.ironmaple.simulation.seasonspecific.rebuilt2026.*;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -166,6 +168,10 @@ public class RobotContainer {
         break;
 
       default:
+        driveSimulation =
+            new SwerveDriveSimulation(Drive.mapleSimConfig, new Pose2d(3, 3, new Rotation2d()));
+        SimulatedArena.getInstance().addDriveTrainSimulation(driveSimulation);
+
         // Replayed robot, disable IO implementations
         drive =
             new Drive(
@@ -181,12 +187,12 @@ public class RobotContainer {
         kickerSubsystem = new KickerSubsystem(new KickerIO() {});
         spindexerSubsystem = new SpindexerSubsystem(new SpindexerIO() {});
 
-        shooterSubsystem = new ShooterSubsystem(null);
+        shooterSubsystem = new ShooterSubsystem(new ShooterIOSim());
 
-        intakeSubsystem = new IntakeSubsystem(null);
-        hoodSubsystem = new HoodSubsystem(null);
+        intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
+        hoodSubsystem = new HoodSubsystem(new HoodIOSim());
 
-        turretSubsystem = new TurretSubsystem(null);
+        turretSubsystem = new TurretSubsystem(new TurretIOSim());
         break;
     }
     NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(5));
@@ -194,10 +200,19 @@ public class RobotContainer {
     NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem));
 
     NamedCommands.registerCommand(
-        "Shoot",
+        "shoot",
         Commands.sequence(
             new FeedTurret(spindexerSubsystem),
             new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
+
+    NamedCommands.registerCommand(
+        "StaticShoot",
+        new TargetPosition(
+            turretSubsystem,
+            shooterSubsystem,
+            kickerSubsystem,
+            drive,
+            new TargetingParameters(Constants.GetHubPosition()).WithKickerDelayBypassValue(true)));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
 
@@ -210,6 +225,13 @@ public class RobotContainer {
         "ShootFromRightTrench",
         new PresetShoot(
             shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
+
+    NamedCommands.registerCommand(
+        "ShootFromTower",
+        new PresetShoot(
+            shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(2700), Degrees.of(180)));
+
+    NamedCommands.registerCommand("EnableVision", new InstantCommand(() -> UseVision(true)));
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
@@ -249,7 +271,7 @@ public class RobotContainer {
             () -> -driverController.getLeftX(),
             () -> -driverController.getRightX()));
 
-    turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
+    // turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
 
     // Lock to 0° when A button is held
     driverController
@@ -358,7 +380,31 @@ public class RobotContainer {
                 shooterSubsystem,
                 kickerSubsystem,
                 drive,
-                Constants.GetHubPosition()));
+                new TargetingParameters(Constants.GetHubPosition())));
+
+    operatorController.x().whileTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
+
+    operatorController
+        .leftBumper()
+        .whileTrue(
+            new TargetPosition(
+                turretSubsystem,
+                shooterSubsystem,
+                kickerSubsystem,
+                drive,
+                new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Left))
+                    .WithPassingValue(true)));
+
+    operatorController
+        .rightBumper()
+        .whileTrue(
+            new TargetPosition(
+                turretSubsystem,
+                shooterSubsystem,
+                kickerSubsystem,
+                drive,
+                new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Right))
+                    .WithPassingValue(true)));
 
     operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));
 
@@ -396,7 +442,7 @@ public class RobotContainer {
     return new ManualTurretJoystick(turretSubsystem, () -> -operatorController.getRightX());
   }
 
-  /* public void UseVision(boolean use_vision) {
-      vision.UseVision(use_vision);
-  } */
+  public void UseVision(boolean use_vision) {
+    vision.UseVision(use_vision);
+  }
 }

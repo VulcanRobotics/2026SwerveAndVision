@@ -54,7 +54,7 @@ public class TunerConstants {
 
   // The stator current at which the wheels start to slip;
   // This needs to be tuned to your individual robot
-  private static final Current kSlipCurrent = Amps.of(120);
+  private static final Current kSlipCurrent = Amps.of(55);
 
   // Initial configs for the drive and steer motors and the azimuth encoder; these cannot be null.
   // Some configs will be overwritten; check the `with*InitialConfigs()` API documentation.
@@ -147,7 +147,8 @@ public class TunerConstants {
   private static final int kFrontRightDriveMotorId = 24;
   private static final int kFrontRightSteerMotorId = 34;
   private static final int kFrontRightEncoderId = 44;
-  private static final Angle kFrontRightEncoderOffset = Rotations.of(0.09326171875);
+  private static final Angle kFrontRightEncoderOffset =
+      Rotations.of(-0.342 - 0.0778 + 0.5); // 0.09326171875
   private static final boolean kFrontRightSteerMotorInverted = false;
   private static final boolean kFrontRightEncoderInverted = false;
 
