@@ -10,7 +10,7 @@ public class SetHoodAngle extends Command {
 
   HoodSubsystem hoodSubsystem;
 
-  LoggedNetworkNumber targetAngle = new LoggedNetworkNumber("/Tuning/Target Hood Angle", 0);
+  LoggedNetworkNumber targetAngle = new LoggedNetworkNumber("/Tuning/Hood/SetHoodToAngle", 0);
 
   boolean reachedTarget = false;
 
@@ -29,6 +29,8 @@ public class SetHoodAngle extends Command {
   public void execute() {
     // reachedTarget = hoodSubsystem.SetHoodAngle(Degrees.of(targetAngle.getAsDouble()));
     hoodSubsystem.SetHoodAngle(Degrees.of(targetAngle.getAsDouble()));
+
+    System.out.println("running Command");
   }
 
   @Override

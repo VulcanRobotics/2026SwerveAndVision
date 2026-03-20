@@ -162,9 +162,9 @@ public final class Constants {
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 1.5);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(360);
+        DegreesPerSecondPerSecond.of(360.0 * 1.5);
 
     public static final double targetingLatencyCompensation = 0.3;
   }
@@ -183,16 +183,16 @@ public final class Constants {
   }
 
   public final class Hood {
-    public static double hoodKP = 3.5;
+    public static double hoodKP = 0.15;
     public static double hoodKI = 0;
     public static double hoodKD = 0;
-    public static double hoodKS = 0.24;
+    public static double hoodKS = 0;
     public static double hoodKV = 0;
     public static double hoodKA = 0;
 
     public static double hoodKG = 0.12;
 
-    public static final double outputToMotorGearRatio = (36.0 / 16.0) * (120.0 / 15.0);
+    public static final double outputToMotorGearRatio = 10.0 * (36.0 / 24.0) * (120.0 / 15.0);
 
     public static final Angle minAngle = Degree.of(17.9);
     public static final Angle maxAngle = Degree.of(51.8);
