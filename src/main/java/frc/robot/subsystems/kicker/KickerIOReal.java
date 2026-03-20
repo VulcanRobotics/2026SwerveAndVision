@@ -1,5 +1,7 @@
 package frc.robot.subsystems.kicker;
 
+import static edu.wpi.first.units.Units.RPM;
+
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -10,6 +12,8 @@ public class KickerIOReal implements KickerIO {
   private final TalonFX motor = new TalonFX(13);
 
   TalonFXConfiguration kickerMotorConfig = new TalonFXConfiguration();
+
+  AngularVelocity targetKickerMotorVelocity = RPM.of(0);
 
   public KickerIOReal() {
     var slot0Configs = kickerMotorConfig.Slot0;
@@ -32,6 +36,9 @@ public class KickerIOReal implements KickerIO {
 
   @Override
   public void SetKickerVelocity(AngularVelocity velocity) {
+
+    targetKickerMotorVelocity = velocity;
+
     motor.setControl(new MotionMagicVelocityVoltage(velocity));
   }
 
@@ -50,5 +57,6 @@ public class KickerIOReal implements KickerIO {
   @Override
   public void updateInputs(KickerIOInputs inputs) {
     inputs.kickerMotorVelocity = motor.getVelocity().getValue();
+    inputs.targetKickerMotorVelocity = targetKickerMotorVelocity;
   }
 }

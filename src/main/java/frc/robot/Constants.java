@@ -211,23 +211,23 @@ public final class Constants {
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity = RPM.of(-300);
+    public static AngularVelocity kKickerVelocity = RPM.of(-1500);
     public static double kKickerVelocityThreshold = 0;
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
     public static final double kKickerKS = 0;
-    public static final double kKickerKV = 1.15;
+    public static final double kKickerKV = 0.123;
     public static final double kKickerKA = 0;
   }
 
   public static class Spindexer {
-    public static AngularVelocity kSpindexerVelocity = RPM.of(300);
+    public static AngularVelocity kSpindexerVelocity = RPM.of(4300);
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;
     public static final double kSpindexerKS = 0;
-    public static final double kSpindexerKV = 1.14;
+    public static final double kSpindexerKV = 0.117;
     public static final double kSpindexerKA = 0;
   }
 
