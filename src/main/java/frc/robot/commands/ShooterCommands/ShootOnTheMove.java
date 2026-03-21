@@ -88,7 +88,7 @@ public class ShootOnTheMove extends Command {
     Distance effectiveDistance = shootParams.effectiveDistance;
 
     double shooterVelocity =
-        Constants.shooterMap
+        Constants.shooterMapOne
             .getInterpolated(new InterpolatingDouble(effectiveDistance.in(Meters)))
             .rpm();
 

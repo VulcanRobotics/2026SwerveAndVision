@@ -8,7 +8,6 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -211,6 +210,7 @@ public class RobotContainer {
             turretSubsystem,
             shooterSubsystem,
             kickerSubsystem,
+            hoodSubsystem,
             drive,
             new TargetingParameters(Constants.GetHubPosition()).WithKickerDelayBypassValue(true)));
 
@@ -379,6 +379,7 @@ public class RobotContainer {
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
+                hoodSubsystem,
                 drive,
                 new TargetingParameters(Constants.GetHubPosition())));
 
@@ -391,6 +392,7 @@ public class RobotContainer {
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
+                hoodSubsystem,
                 drive,
                 new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Left))
                     .WithPassingValue(true)));
@@ -402,6 +404,7 @@ public class RobotContainer {
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
+                hoodSubsystem,
                 drive,
                 new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Right))
                     .WithPassingValue(true)));

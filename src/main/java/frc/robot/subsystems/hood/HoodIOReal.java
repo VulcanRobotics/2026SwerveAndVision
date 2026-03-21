@@ -75,10 +75,6 @@ public class HoodIOReal implements HoodIO {
                 Constants.Hood.minAngle.in(Degrees),
                 Constants.Hood.maxAngle.in((Degrees))));
 
-    if (currentAngle.minus(angle).abs(Degrees) < Constants.Hood.hoodAngleThreshold.in(Degrees)) {
-      // return true;
-    }
-
     hoodController.setSetpoint(
         angle
             .minus(Constants.Hood.minAngle)
@@ -86,10 +82,9 @@ public class HoodIOReal implements HoodIO {
             .in(Rotations),
         ControlType.kPosition);
 
-    System.out.println(hoodController.getSetpoint());
-
     targetHoodAngle = angle;
-    return false;
+
+    return currentAngle.minus(angle).abs(Degrees) < Constants.Hood.hoodAngleThreshold.in(Degrees);
   }
 
   @Override
