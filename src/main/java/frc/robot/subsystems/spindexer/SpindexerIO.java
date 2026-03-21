@@ -32,6 +32,9 @@ public interface SpindexerIO {
   class SpindexerIOInputs {
     public AngularVelocity spindexerMotorVelocity = RPM.of(0);
     public AngularVelocity targetSpindexerMotorVelocity = RPM.of(0);
+
+    public double spindexerMotorStatorCurrent = 0.0;
+    public double spindexerMotorSupplyCurrent = 0.0;
   }
 
   public default void ApplyPID() {}

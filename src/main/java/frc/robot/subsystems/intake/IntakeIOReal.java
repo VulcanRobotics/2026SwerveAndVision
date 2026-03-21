@@ -1,5 +1,7 @@
 package frc.robot.subsystems.intake;
 
+import static edu.wpi.first.units.Units.Amps;
+
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
@@ -101,5 +103,8 @@ public class IntakeIOReal implements IntakeIO {
     inputs.intakeMotorSpeed = intakeMotorSpeed;
     inputs.deployMotorTargetPostion = deployMotorTargetPostion;
     inputs.deployMotorActualPosition = deployMotor.getPosition().getValueAsDouble();
+
+    inputs.intakeMotorStatorCurrent = intakeMotor.getStatorCurrent().getValue().in(Amps);
+    inputs.intakeMotorSupplyCurrent = intakeMotor.getSupplyCurrent().getValue().in(Amps);
   }
 }

@@ -1,5 +1,6 @@
 package frc.robot.subsystems.kicker;
 
+import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.RPM;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -58,5 +59,8 @@ public class KickerIOReal implements KickerIO {
   public void updateInputs(KickerIOInputs inputs) {
     inputs.kickerMotorVelocity = motor.getVelocity().getValue();
     inputs.targetKickerMotorVelocity = targetKickerMotorVelocity;
+
+    inputs.kickerMotorStatorCurrent = motor.getStatorCurrent().getValue().in(Amps);
+    inputs.kickerMotorSupplyCurrent = motor.getSupplyCurrent().getValue().in(Amps);
   }
 }
