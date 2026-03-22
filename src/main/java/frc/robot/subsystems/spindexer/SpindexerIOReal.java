@@ -1,5 +1,6 @@
 package frc.robot.subsystems.spindexer;
 
+import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.RPM;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -57,5 +58,8 @@ public class SpindexerIOReal implements SpindexerIO {
   public void updateInputs(SpindexerIOInputs inputs) {
     inputs.spindexerMotorVelocity = spindexerMotor.getVelocity().getValue();
     inputs.targetSpindexerMotorVelocity = targetSpindexerMotorVelocity;
+
+    inputs.spindexerMotorStatorCurrent = spindexerMotor.getStatorCurrent().getValue().in(Amps);
+    inputs.spindexerMotorSupplyCurrent = spindexerMotor.getSupplyCurrent().getValue().in(Amps);
   }
 }

@@ -16,6 +16,7 @@ import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
+import frc.robot.BatteryLogger;
 import org.littletonrobotics.junction.Logger;
 
 public class Module {
@@ -30,6 +31,9 @@ public class Module {
   private final Alert turnDisconnectedAlert;
   private final Alert turnEncoderDisconnectedAlert;
   private SwerveModulePosition[] odometryPositions = new SwerveModulePosition[] {};
+
+  private final BatteryLogger driveMotorBatLogger;
+  private final BatteryLogger turnMotorBatLogger;
 
   public Module(
       ModuleIO io,
@@ -50,6 +54,9 @@ public class Module {
         new Alert(
             "Disconnected turn encoder on module " + Integer.toString(index) + ".",
             AlertType.kError);
+
+    driveMotorBatLogger = new BatteryLogger("/Drive/Module" + index + "/DriveMotor");
+    turnMotorBatLogger = new BatteryLogger("/Drive/Module" + index + "/TurnMotor");
   }
 
   public void periodic() {
@@ -69,6 +76,11 @@ public class Module {
     driveDisconnectedAlert.set(!inputs.driveConnected);
     turnDisconnectedAlert.set(!inputs.turnConnected);
     turnEncoderDisconnectedAlert.set(!inputs.turnEncoderConnected);
+
+    driveMotorBatLogger.UpdateCapacityMeasurement(
+        inputs.driveCurrentAmps, inputs.driveSupplyCurrentAmps);
+    driveMotorBatLogger.UpdateCapacityMeasurement(
+        inputs.turnCurrentAmps, inputs.turnSupplyCurrentAmps);
   }
 
   /** Runs the module with the specified setpoint state. Mutates the state to optimize it. */
