@@ -17,7 +17,7 @@ public interface ModuleIO {
     public double drivePositionRad = 0.0;
     public double driveVelocityRadPerSec = 0.0;
     public double driveAppliedVolts = 0.0;
-    public double driveCurrentAmps = 0.0; //stator
+    public double driveCurrentAmps = 0.0; // stator
     public double driveSupplyCurrentAmps = 0.0;
 
     public boolean turnConnected = false;

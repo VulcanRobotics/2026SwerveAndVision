@@ -35,7 +35,9 @@ public class ShooterSubsystem extends SubsystemBase {
     io.updateInputs(shooterInputs);
     Logger.processInputs("Shooter", shooterInputs);
 
-    leaderMotorBatLogger.UpdateCapacityMeasurement(shooterInputs.leaderMotorStatorCurrent, shooterInputs.leaderMotorSupplyCurrent);
-    followerMotorBatLogger.UpdateCapacityMeasurement(shooterInputs.followerMotorStatorCurrent, shooterInputs.followerMotorSupplyCurrent);
+    leaderMotorBatLogger.UpdateCapacityMeasurement(
+        shooterInputs.leaderMotorStatorCurrent, shooterInputs.leaderMotorSupplyCurrent);
+    followerMotorBatLogger.UpdateCapacityMeasurement(
+        shooterInputs.followerMotorStatorCurrent, shooterInputs.followerMotorSupplyCurrent);
   }
 }

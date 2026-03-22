@@ -36,6 +36,7 @@ public class KickerSubsystem extends SubsystemBase {
     io.updateInputs(inputs);
     Logger.processInputs("Kicker", inputs);
 
-    kickerMotorBatLogger.UpdateCapacityMeasurement(inputs.kickerMotorStatorCurrent, inputs.kickerMotorSupplyCurrent);
+    kickerMotorBatLogger.UpdateCapacityMeasurement(
+        inputs.kickerMotorStatorCurrent, inputs.kickerMotorSupplyCurrent);
   }
 }

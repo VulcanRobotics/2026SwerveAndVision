@@ -25,7 +25,7 @@ public class BatteryLogger {
 
     Logger.recordOutput("/BatteryLogging" + loggingKey + "/StatorCapacity", totalStatorCapacity);
     Logger.recordOutput("/BatteryLogging" + loggingKey + "/SupplyCapacity", totalSupplyCapacity);
-    
+
     lastStatorCurrent = newStatorCurrent;
     lastSupplyCurrent = newSupplyCurrent;
   }

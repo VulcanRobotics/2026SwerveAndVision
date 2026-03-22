@@ -17,7 +17,6 @@ import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import frc.robot.BatteryLogger;
-
 import org.littletonrobotics.junction.Logger;
 
 public class Module {
@@ -56,7 +55,6 @@ public class Module {
             "Disconnected turn encoder on module " + Integer.toString(index) + ".",
             AlertType.kError);
 
-
     driveMotorBatLogger = new BatteryLogger("/Drive/Module" + index + "/DriveMotor");
     turnMotorBatLogger = new BatteryLogger("/Drive/Module" + index + "/TurnMotor");
   }
@@ -79,8 +77,10 @@ public class Module {
     turnDisconnectedAlert.set(!inputs.turnConnected);
     turnEncoderDisconnectedAlert.set(!inputs.turnEncoderConnected);
 
-    driveMotorBatLogger.UpdateCapacityMeasurement(inputs.driveCurrentAmps, inputs.driveSupplyCurrentAmps);
-    driveMotorBatLogger.UpdateCapacityMeasurement(inputs.turnCurrentAmps, inputs.turnSupplyCurrentAmps);
+    driveMotorBatLogger.UpdateCapacityMeasurement(
+        inputs.driveCurrentAmps, inputs.driveSupplyCurrentAmps);
+    driveMotorBatLogger.UpdateCapacityMeasurement(
+        inputs.turnCurrentAmps, inputs.turnSupplyCurrentAmps);
   }
 
   /** Runs the module with the specified setpoint state. Mutates the state to optimize it. */
