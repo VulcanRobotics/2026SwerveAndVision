@@ -26,6 +26,12 @@ public interface ShooterIO {
   public static class ShooterIOInputs {
     public AngularVelocity targetShooterMotorVelocity = RPM.of(0);
     public AngularVelocity shooterMotorVelocity = RPM.of(0);
+
+    public double leaderMotorStatorCurrent = 0.0;
+    public double followerMotorStatorCurrent = 0.0;
+
+    public double leaderMotorSupplyCurrent = 0.0;
+    public double followerMotorSupplyCurrent = 0.0;
   }
 
   public default boolean SetShooterVelocity(AngularVelocity velocity) {

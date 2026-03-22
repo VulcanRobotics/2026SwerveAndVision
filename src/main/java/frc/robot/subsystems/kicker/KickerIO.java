@@ -25,6 +25,9 @@ public interface KickerIO {
   class KickerIOInputs {
     public AngularVelocity kickerMotorVelocity = RPM.of(0);
     public AngularVelocity targetKickerMotorVelocity = RPM.of(0);
+
+    public double kickerMotorStatorCurrent = 0.0;
+    public double kickerMotorSupplyCurrent = 0.0;
   }
 
   default void ApplyPID() {}

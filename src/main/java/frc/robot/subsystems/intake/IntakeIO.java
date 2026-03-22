@@ -25,6 +25,9 @@ public interface IntakeIO {
     public double deployMotorTargetPostion = 0.0;
     public double deployMotorActualPosition = 0.0;
     public int numFuel = 0;
+
+    public double intakeMotorStatorCurrent = 0.0;
+    public double intakeMotorSupplyCurrent = 0.0;
   }
 
   public default boolean SetDeployMotorPosition(double position) {

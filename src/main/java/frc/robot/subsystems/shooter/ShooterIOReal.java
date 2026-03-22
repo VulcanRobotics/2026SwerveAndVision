@@ -1,5 +1,6 @@
 package frc.robot.subsystems.shooter;
 
+import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.RPM;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -37,6 +38,8 @@ public class ShooterIOReal implements ShooterIO {
 
     shooterMotor.getConfigurator().apply(motorConfig);
     followerMotor.getConfigurator().apply(motorConfig);
+
+    shooterMotor.getSupplyCurrent();
   }
 
   @Override
@@ -66,5 +69,11 @@ public class ShooterIOReal implements ShooterIO {
   public void updateInputs(ShooterIOInputs inputs) {
     inputs.targetShooterMotorVelocity = targetShooterMotorVelocity;
     inputs.shooterMotorVelocity = shooterMotor.getVelocity().getValue();
+
+    inputs.leaderMotorStatorCurrent = shooterMotor.getStatorCurrent().getValue().in(Amps);
+    inputs.followerMotorStatorCurrent = followerMotor.getStatorCurrent().getValue().in(Amps);
+
+    inputs.leaderMotorSupplyCurrent = shooterMotor.getSupplyCurrent().getValue().in(Amps);
+    inputs.followerMotorSupplyCurrent = followerMotor.getSupplyCurrent().getValue().in(Amps);
   }
 }
