@@ -151,7 +151,7 @@ public final class Constants {
   public static class Turret {
     public static final Angle motorAngleThreshold = Degrees.of(4);
 
-    public static final double kTurretKP = 0.1;
+    public static final double kTurretKP = 0.25;
     public static final double kTurretKI = 0;
     public static final double kTurretKD = 0;
     public static final double kTurretKS = 0.33;
@@ -169,6 +169,8 @@ public final class Constants {
 
     // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
     // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
+    public static final double turretMotorGearRatio = 36.0;
+
     public static final double turretEncoder1ZeroPosition = -0.367 + 0.5;
     public static final double turretEncoder2ZeroPosition = 0.145 + 0.5;
 
@@ -178,9 +180,9 @@ public final class Constants {
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 1.5);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 6);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(360.0 * 1.5);
+        DegreesPerSecondPerSecond.of(360.0 * 6);
 
     public static final double targetingLatencyCompensation = 0.3;
   }
