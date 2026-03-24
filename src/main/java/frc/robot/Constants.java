@@ -34,6 +34,7 @@ import frc.robot.util.interpolatingMap.InterpolatingTreeMap;
  */
 public final class Constants {
   public static final Mode simMode = Mode.SIM;
+  // public static final Mode simMode = Mode.REPLAY;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
   public static enum Mode {
@@ -55,7 +56,13 @@ public final class Constants {
       new Translation2d(Inches.of(182.11), Inches.of(158.845));
 
   public static Translation2d GetHubPosition() {
-    Alliance alliance = DriverStation.getAlliance().get();
+    Alliance alliance = Alliance.Blue;
+
+    if (simMode != Mode.REAL) {
+      alliance = Alliance.Blue; // Have to change for REPLAY (dependent on match)
+    } else {
+      alliance = DriverStation.getAlliance().get();
+    }
 
     if (alliance == Alliance.Red) {
       return redHubPosition;
@@ -73,7 +80,13 @@ public final class Constants {
   public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
 
   public static Translation2d GetPassingTarget(PassingTarget passingLocation) {
-    Alliance alliance = DriverStation.getAlliance().get();
+    Alliance alliance = Alliance.Blue;
+
+    if (simMode != Mode.REAL) {
+      alliance = Alliance.Blue; // Change for match
+    } else {
+      alliance = DriverStation.getAlliance().get();
+    }
 
     Distance backWallX = alliance == Alliance.Red ? backWallX = Inches.of(651.22) : Inches.of(0);
 
@@ -162,9 +175,9 @@ public final class Constants {
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 1.5);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(360.0 * 1.5);
+        DegreesPerSecondPerSecond.of(360);
 
     public static final double targetingLatencyCompensation = 0.3;
   }
@@ -183,16 +196,16 @@ public final class Constants {
   }
 
   public final class Hood {
-    public static double hoodKP = 0.15;
+    public static double hoodKP = 3.5;
     public static double hoodKI = 0;
     public static double hoodKD = 0;
-    public static double hoodKS = 0;
+    public static double hoodKS = 0.24;
     public static double hoodKV = 0;
     public static double hoodKA = 0;
 
     public static double hoodKG = 0.12;
 
-    public static final double outputToMotorGearRatio = 10.0 * (36.0 / 24.0) * (120.0 / 15.0);
+    public static final double outputToMotorGearRatio = (36.0 / 16.0) * (120.0 / 15.0);
 
     public static final Angle minAngle = Degree.of(17.9);
     public static final Angle maxAngle = Degree.of(51.8);
@@ -211,23 +224,23 @@ public final class Constants {
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity = RPM.of(-1500);
+    public static AngularVelocity kKickerVelocity = RPM.of(-300);
     public static double kKickerVelocityThreshold = 0;
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;
     public static final double kKickerKS = 0;
-    public static final double kKickerKV = 0.123;
+    public static final double kKickerKV = 1.15;
     public static final double kKickerKA = 0;
   }
 
   public static class Spindexer {
-    public static AngularVelocity kSpindexerVelocity = RPM.of(4300);
+    public static AngularVelocity kSpindexerVelocity = RPM.of(300);
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;
     public static final double kSpindexerKS = 0;
-    public static final double kSpindexerKV = 0.117;
+    public static final double kSpindexerKV = 1.14;
     public static final double kSpindexerKA = 0;
   }
 

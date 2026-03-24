@@ -164,7 +164,7 @@ public class RobotContainer {
         // hoodSubsystem = new HoodSubsystem(new HoodIOSim());
         intakeSubsystem = new IntakeSubsystem(new IntakeIOSim(driveSimulation));
 
-        turretSubsystem = new TurretSubsystem(null);
+        turretSubsystem = new TurretSubsystem(new TurretIOSim());
         break;
 
       default:
@@ -300,6 +300,12 @@ public class RobotContainer {
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
     driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
+
+    driverController
+        .rightTrigger()
+        .whileTrue(
+            // Drive drive, KickerSubsystem kicker, ShooterSubsystem shooter, TurretSubsystem turret
+            new ShootOnTheMove(drive, kickerSubsystem, shooterSubsystem, turretSubsystem));
 
     operatorController.leftTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
 

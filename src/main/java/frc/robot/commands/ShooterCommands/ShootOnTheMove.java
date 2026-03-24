@@ -19,6 +19,8 @@ import frc.robot.subsystems.kicker.KickerSubsystem;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.simulation.seasonspecific.rebuilt2026.RebuiltFuelOnFly;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class ShootOnTheMove extends Command {
@@ -92,7 +94,7 @@ public class ShootOnTheMove extends Command {
             .getInterpolated(new InterpolatingDouble(effectiveDistance.in(Meters)))
             .rpm();
 
-    //Translation2d turretPosition =
+    // Translation2d turretPosition =
     //     futurePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
 
     // Translation2d toTarget = targetingParams.targetPosition.minus(turretPosition);
@@ -109,11 +111,52 @@ public class ShootOnTheMove extends Command {
     double turretAngle =
         (rotationDifference.getDegrees() + Constants.Turret.turretRotationOffset + 360) % 360;
 
+    if (Constants.currentMode == Constants.Mode.SIM) {
+      // Rotation2d targetRotation = shootParams.shootRotation;
+      // LinearVelocity launchVelocity = shootParams.shootVelocity;
+      // Angle compensatedAngle = shootParams.launchAngle;
+      // System.out.println("targetRotation: " + targetRotation.getDegrees());
+      // System.out.println("targetVelocity: " + launchVelocity);
 
-    shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity));
-    kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+      // public static Command ShootFuel(SwerveDriveSimulation driveSimulation, IntakeSubsystem
+      // intake) {
 
-    turretSubsystem.SetTurretAngle(Degrees.of(turretAngle));
+      // return Commands.runOnce(
+      //     () -> {
+      //       Pose2d robotPose = driveSimulation.getSimulatedDriveTrainPose();
+
+      ChassisSpeeds currentChassisSpeeds = robotDrive.getChassisSpeeds();
+
+      SimulatedArena.getInstance()
+          .addGamePieceProjectile(
+              new RebuiltFuelOnFly(
+                  robotPose.getTranslation(),
+                  Constants.Turret.turretOffset,
+                  currentChassisSpeeds,
+                  turretRotation,
+                  Meters.of(0.5),
+                  shootParams.shootVelocity,
+                  shootParams.launchAngle));
+      /* new RebuiltFuelOnFly(
+      robotPose.getTranslation(),
+      // turretTranslation2d,
+      Constants.Turret.turretOffset,
+      // driveSimulation.getDriveTrainSimulatedChassisSpeedsFieldRelative(),
+      // robotDrive.getChassisSpeeds(),
+      currentChassisSpeeds,
+      // targetRotation,
+      turretAngle,
+      Meters.of(0.5), // initial launch height
+      // launchVelocity,
+      shootParams.shootVelocity,
+      shootParams.launchAngle)); */
+      // compensatedAngle));
+    } else {
+      shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity));
+      kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+
+      turretSubsystem.SetTurretAngle(Degrees.of(turretAngle));
+    }
 
     // These are also available, but not needed
     // LinearVelocity launchVelocity = shootParams.shootVelocity;
@@ -172,16 +215,18 @@ public class ShootOnTheMove extends Command {
   private ShootParams simpleShootParams(Pose2d robotPose, Translation2d target, Angle launchAngle) {
 
     // From TargetPosition.java...
-    //Translation2d turretPosition =
+    // Translation2d turretPosition =
     //     futurePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
 
     // Previous translation computation...
     // Translation2d turretTranslation2dFieldRelative =
-        // turretTranslation2d.rotateBy(robotPose.getRotation());
+    // turretTranslation2d.rotateBy(robotPose.getRotation());
 
     Translation2d turretTranslation =
         // robotPose.getTranslation().plus(turretTranslation2dFieldRelative);
-        robotPose.getTranslation().plus(Constants.Turret.turretOffset.rotateBy(robotPose.getRotation()));
+        robotPose
+            .getTranslation()
+            .plus(Constants.Turret.turretOffset.rotateBy(robotPose.getRotation()));
 
     Translation2d delta = target.minus(turretTranslation); // vector robot -> target
 
