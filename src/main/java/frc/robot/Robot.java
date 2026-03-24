@@ -157,6 +157,8 @@ public class Robot extends LoggedRobot {
 
     Logger.recordOutput("Is Hub Active", IsHubActive());
 
+    Logger.recordOutput("Distance to hub", robotContainer.GetDistanceToHub());
+
     UpdatePhaseTimer();
   }
 

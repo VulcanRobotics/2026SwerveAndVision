@@ -78,11 +78,11 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.21311090225563906,
-      "rotationDegrees": 140.0
+      "waypointRelativePos": 0.5787124060150376,
+      "rotationDegrees": -95.0
     },
     {
-      "waypointRelativePos": 0.5787124060150376,
+      "waypointRelativePos": 1.0932565789473685,
       "rotationDegrees": -90.0
     },
     {
@@ -107,7 +107,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 51.88794982081464
+    "rotation": 51.88794982081465
   },
   "reversed": false,
   "folder": null,

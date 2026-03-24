@@ -103,6 +103,15 @@ public final class Constants {
     }
   }
 
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> passingMap =
+      new InterpolatingTreeMap<>();
+
+  static {
+    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2600, -1)); // 35
+    passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3000, -1)); // 40
+    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3600, -1)); // 45
+  }
+
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapOne =
       new InterpolatingTreeMap<>();
 
@@ -127,6 +136,7 @@ public final class Constants {
   }
 
   static {
+    shooterMapOne.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
   }
 
   public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
@@ -155,12 +165,12 @@ public final class Constants {
 
     public static final double turretRotationOffset = 180.0;
 
-    public static final double turretEncoderDeadband = 0.005;
+    public static final double turretEncoderDeadband = 0.005; // 0.005
 
     // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
     // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
-    public static final double turretEncoder1ZeroPosition = -0.390 + 0.5;
-    public static final double turretEncoder2ZeroPosition = -0.334 + 0.5;
+    public static final double turretEncoder1ZeroPosition = -0.367 + 0.5;
+    public static final double turretEncoder2ZeroPosition = 0.145 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
     public static final Angle maxTurretAngle = Degrees.of(360);
@@ -185,7 +195,7 @@ public final class Constants {
 
     public static AngularVelocity ShooterRPMThreshold = RPM.of(20);
 
-    public static final AngularVelocity shooterPassingVelocity = RPM.of(2150);
+    public static final AngularVelocity shooterPassingVelocity = RPM.of(2800);
   }
 
   public final class Hood {
@@ -205,12 +215,14 @@ public final class Constants {
 
     public static final Angle hoodAngleThreshold = Degrees.of(0.5);
 
+    public static final Angle passingAngle = Degrees.of(35);
+
     public static final Angle zoneOneHoodAngle = minAngle;
     public static final Angle zoneTwoHoodAngle = Degrees.of(45); // need a real number here
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity = RPM.of(-1500);
+    public static AngularVelocity kKickerVelocity = RPM.of(-3000);
     public static double kKickerVelocityThreshold = 0;
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
@@ -221,7 +233,7 @@ public final class Constants {
   }
 
   public static class Spindexer {
-    public static AngularVelocity kSpindexerVelocity = RPM.of(4300);
+    public static AngularVelocity kSpindexerVelocity = RPM.of(3000);
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;

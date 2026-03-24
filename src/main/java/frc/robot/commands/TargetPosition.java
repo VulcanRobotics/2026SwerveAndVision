@@ -98,7 +98,7 @@ public class TargetPosition extends Command {
 
     double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);*/
 
-    boolean inZoneOne = distance <= Constants.shooterMapOne.lastKey().value;
+    boolean inZoneOne = true; // distance <= Constants.shooterMapOne.lastKey().value;
 
     double shooterVelocity = GetShooterVelocity(distance, inZoneOne);
     /*Constants.shooterMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();*/
@@ -109,7 +109,13 @@ public class TargetPosition extends Command {
                 + 360)
             % 360;
 
-    Angle hoodAngle = inZoneOne ? Constants.Hood.zoneOneHoodAngle : Constants.Hood.zoneTwoHoodAngle;
+    Angle hoodAngle;
+
+    if (targetingParams.isPassing) {
+      hoodAngle = Constants.Hood.passingAngle;
+    } else {
+      hoodAngle = inZoneOne ? Constants.Hood.zoneOneHoodAngle : Constants.Hood.zoneTwoHoodAngle;
+    }
 
     if (hoodSubsystem.SetHoodAngle(hoodAngle)) {
       hoodAtAngle = true;
