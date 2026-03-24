@@ -8,7 +8,6 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
@@ -30,6 +29,7 @@ import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.*;
+import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.commands.TargetPosition;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
@@ -211,6 +211,7 @@ public class RobotContainer {
             turretSubsystem,
             shooterSubsystem,
             kickerSubsystem,
+            hoodSubsystem,
             drive,
             new TargetingParameters(Constants.GetHubPosition()).WithKickerDelayBypassValue(true)));
 
@@ -308,6 +309,7 @@ public class RobotContainer {
             new ShootOnTheMove(drive, kickerSubsystem, shooterSubsystem, turretSubsystem));
 
     operatorController.leftTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
+    operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
 
     /*driverController
     .y()
@@ -385,6 +387,7 @@ public class RobotContainer {
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
+                hoodSubsystem,
                 drive,
                 new TargetingParameters(Constants.GetHubPosition())));
 
@@ -397,6 +400,7 @@ public class RobotContainer {
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
+                hoodSubsystem,
                 drive,
                 new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Left))
                     .WithPassingValue(true)));
@@ -408,6 +412,7 @@ public class RobotContainer {
                 turretSubsystem,
                 shooterSubsystem,
                 kickerSubsystem,
+                hoodSubsystem,
                 drive,
                 new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Right))
                     .WithPassingValue(true)));
@@ -450,5 +455,16 @@ public class RobotContainer {
 
   public void UseVision(boolean use_vision) {
     vision.UseVision(use_vision);
+  }
+
+  public double GetDistanceToHub() { // to the center
+
+    Translation2d drivePos = drive.getPose().getTranslation();
+    Rotation2d robotRotation = drive.getPose().getRotation();
+
+    Translation2d turretPosition =
+        drivePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
+
+    return Constants.GetHubPosition().minus(turretPosition).getNorm();
   }
 }

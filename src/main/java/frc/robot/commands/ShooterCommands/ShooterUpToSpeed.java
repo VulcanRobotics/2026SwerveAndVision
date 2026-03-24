@@ -13,6 +13,8 @@ public class ShooterUpToSpeed extends Command {
   ShooterSubsystem shooterSubsystem;
   KickerSubsystem kickerSubsystem;
 
+  boolean shooterUpToSpeed = false;
+
   public LoggedNetworkNumber shooterTargetVelocity =
       new LoggedNetworkNumber("/Tuning/Shooter/ShooterMotor/targetVelocity", 3000);
   public LoggedNetworkNumber kickerVelocity =
@@ -28,9 +30,19 @@ public class ShooterUpToSpeed extends Command {
   }
 
   @Override
+  public void initialize() {
+    shooterUpToSpeed = false;
+  }
+
+  @Override
   public void execute() {
-    kickerSubsystem.SetKickerVelocity(RPM.of(kickerVelocity.get()));
-    shooterSubsystem.SetShooterVelocity(RPM.of(shooterTargetVelocity.get()));
+    if (shooterSubsystem.SetShooterVelocity(RPM.of(shooterTargetVelocity.get()))) {
+      shooterUpToSpeed = true;
+    }
+
+    if (shooterUpToSpeed) {
+      kickerSubsystem.SetKickerVelocity(RPM.of(kickerVelocity.get()));
+    }
   }
 
   @Override
