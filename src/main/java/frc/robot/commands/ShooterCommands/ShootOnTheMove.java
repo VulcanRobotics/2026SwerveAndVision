@@ -92,10 +92,23 @@ public class ShootOnTheMove extends Command {
             .getInterpolated(new InterpolatingDouble(effectiveDistance.in(Meters)))
             .rpm();
 
-    Rotation2d rotationDifference = turretRotation.minus(robotPose.getRotation());
+    //Translation2d turretPosition =
+    //     futurePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
 
+    // Translation2d toTarget = targetingParams.targetPosition.minus(turretPosition);
+    // double distance = toTarget.getNorm();
+    // Translation2d targetDirection = toTarget.div(distance);
+
+    // double turretAngle =
+    //     (turretRotation.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
+    //             + Constants.Turret.turretRotationOffset
+    //             + 360)
+    //         % 360;
+
+    Rotation2d rotationDifference = turretRotation.minus(robotPose.getRotation());
     double turretAngle =
         (rotationDifference.getDegrees() + Constants.Turret.turretRotationOffset + 360) % 360;
+
 
     shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity));
     kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
@@ -111,6 +124,7 @@ public class ShootOnTheMove extends Command {
   public void end(boolean interrupted) {
     shooterSubsystem.SetShooterVelocity(RPM.of(0));
     kickerSubsystem.SetKickerVelocity(RPM.of(0));
+    turretSubsystem.SetTurretMotorSpeed(0);
   }
 
   // Private methods for computing the physics model for projectile motion,
@@ -157,11 +171,17 @@ public class ShootOnTheMove extends Command {
 
   private ShootParams simpleShootParams(Pose2d robotPose, Translation2d target, Angle launchAngle) {
 
-    Translation2d turretTranslation2dFieldRelative =
-        turretTranslation2d.rotateBy(robotPose.getRotation());
+    // From TargetPosition.java...
+    //Translation2d turretPosition =
+    //     futurePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
+
+    // Previous translation computation...
+    // Translation2d turretTranslation2dFieldRelative =
+        // turretTranslation2d.rotateBy(robotPose.getRotation());
 
     Translation2d turretTranslation =
-        robotPose.getTranslation().plus(turretTranslation2dFieldRelative);
+        // robotPose.getTranslation().plus(turretTranslation2dFieldRelative);
+        robotPose.getTranslation().plus(Constants.Turret.turretOffset.rotateBy(robotPose.getRotation()));
 
     Translation2d delta = target.minus(turretTranslation); // vector robot -> target
 
