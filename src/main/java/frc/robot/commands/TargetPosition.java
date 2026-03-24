@@ -9,6 +9,7 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
+import frc.robot.Constants.ShotParams;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.hood.HoodSubsystem;
 import frc.robot.subsystems.kicker.KickerSubsystem;
@@ -16,6 +17,7 @@ import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.util.TargetingParameters;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
+import java.util.Map;
 import org.littletonrobotics.junction.Logger;
 
 public class TargetPosition extends Command {
@@ -87,7 +89,7 @@ public class TargetPosition extends Command {
     double distance = toTarget.getNorm();
     Translation2d targetDirection = toTarget.div(distance);
 
-    /* ShotParams params = Constants.shooterMap.getInterpolated(new InterpolatingDouble(distance));
+    ShotParams params = Constants.shooterMapOne.getInterpolated(new InterpolatingDouble(distance));
     double horizontalSpeed = distance / params.time();
 
     Translation2d targetVelocity = targetDirection.times(horizontalSpeed);
@@ -96,15 +98,15 @@ public class TargetPosition extends Command {
 
     double requiredSpeed = shotVelocity.getNorm();
 
-    double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);*/
+    double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);
 
     boolean inZoneOne = true; // distance <= Constants.shooterMapOne.lastKey().value;
 
-    double shooterVelocity = GetShooterVelocity(distance, inZoneOne);
-    /*Constants.shooterMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();*/
+    double shooterVelocity = // GetShooterVelocity(distance, inZoneOne);
+        Constants.shooterMapOne.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();
 
     double turretAngle =
-        (targetDirection.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
+        (shotVelocity.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
                 + Constants.Turret.turretRotationOffset
                 + 360)
             % 360;
@@ -164,11 +166,11 @@ public class TargetPosition extends Command {
     }
   }
 
-  /*public double VelocityToEffectiveDistance(double velocity) {
+  public double VelocityToEffectiveDistance(double velocity) {
     double lowerVel = -1;
     double lowerDist = -1;
 
-    for (Map.Entry<InterpolatingDouble, ShotParams> entry : Constants.shooterMap.entrySet()) {
+    for (Map.Entry<InterpolatingDouble, ShotParams> entry : Constants.shooterMapOne.entrySet()) {
       double distance = entry.getKey().value;
       double vel = distance / entry.getValue().time();
 
@@ -186,6 +188,6 @@ public class TargetPosition extends Command {
       lowerVel = vel;
     }
 
-    return Constants.shooterMap.lastKey().value; // returns max value if out of range
-  }*/
+    return Constants.shooterMapOne.lastKey().value; // returns max value if out of range
+  }
 }
