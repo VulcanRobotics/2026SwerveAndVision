@@ -61,6 +61,10 @@ public class TurretIOReal implements TurretIO {
 
     turretEncoder1.getConfigurator().apply(encoderConfig);
     turretEncoder2.getConfigurator().apply(encoderConfig);
+
+    Angle initialAngle = GetCRTAngle();
+
+    turretMotor.setPosition(initialAngle.times(Constants.Turret.turretMotorGearRatio));
   }
 
   @Override
@@ -134,6 +138,10 @@ public class TurretIOReal implements TurretIO {
 
   @Override
   public Angle GetTurretAngle() {
+    return turretMotor.getPosition().getValue().div(Constants.Turret.turretMotorGearRatio);
+  }
+
+  public Angle GetCRTAngle() {
 
     double e1Rot =
         ((turretEncoder1.getAbsolutePosition().getValueAsDouble() + 0.5)

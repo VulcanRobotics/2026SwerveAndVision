@@ -103,24 +103,40 @@ public final class Constants {
     }
   }
 
-  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMap =
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> passingMap =
       new InterpolatingTreeMap<>();
 
   static {
+    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2600, -1)); // 35
+    passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3000, -1)); // 40
+    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3600, -1)); // 45
+  }
+
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapOne =
+      new InterpolatingTreeMap<>();
+
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapTwo =
+      new InterpolatingTreeMap<>();
+
+  static { // must be ordered by distance
     /*shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2525, 0.9758));
     shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2800, 1.1442));
     shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(3000, 1.2915)); dev bot*/
-    shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
-    shooterMap.put(new InterpolatingDouble(2.2072), new ShotParams(2160, 0.9986));
-    shooterMap.put(new InterpolatingDouble(2.4452), new ShotParams(2280, 1.1991));
-    shooterMap.put(new InterpolatingDouble(2.7702), new ShotParams(2310, 1.0892));
-    shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(2350, 1.1512));
-    shooterMap.put(new InterpolatingDouble(3.2322), new ShotParams(2500, 1.3263));
-    shooterMap.put(new InterpolatingDouble(3.4542), new ShotParams(2600, 1.2179));
-    shooterMap.put(new InterpolatingDouble(3.6722), new ShotParams(2650, 1.3493));
-    shooterMap.put(new InterpolatingDouble(3.9542), new ShotParams(2850, 1.3347));
+    shooterMapOne.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
+    shooterMapOne.put(new InterpolatingDouble(2.2072), new ShotParams(2160, 0.9986));
+    shooterMapOne.put(new InterpolatingDouble(2.4452), new ShotParams(2280, 1.1991));
+    shooterMapOne.put(new InterpolatingDouble(2.7702), new ShotParams(2310, 1.0892));
+    shooterMapOne.put(new InterpolatingDouble(2.9542), new ShotParams(2350, 1.1512));
+    shooterMapOne.put(new InterpolatingDouble(3.2322), new ShotParams(2500, 1.3263));
+    shooterMapOne.put(new InterpolatingDouble(3.4542), new ShotParams(2600, 1.2179));
+    shooterMapOne.put(new InterpolatingDouble(3.6722), new ShotParams(2650, 1.3493));
+    shooterMapOne.put(new InterpolatingDouble(3.9542), new ShotParams(2850, 1.3347));
     // shooterMap.put(new InterpolatingDouble(), new ShotParams(, ));
-    shooterMap.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
+    shooterMapOne.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
+  }
+
+  static {
+    shooterMapOne.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
   }
 
   public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
@@ -135,7 +151,7 @@ public final class Constants {
   public static class Turret {
     public static final Angle motorAngleThreshold = Degrees.of(4);
 
-    public static final double kTurretKP = 0.1;
+    public static final double kTurretKP = 0.25;
     public static final double kTurretKI = 0;
     public static final double kTurretKD = 0;
     public static final double kTurretKS = 0.33;
@@ -149,12 +165,14 @@ public final class Constants {
 
     public static final double turretRotationOffset = 180.0;
 
-    public static final double turretEncoderDeadband = 0.005;
+    public static final double turretEncoderDeadband = 0.005; // 0.005
 
     // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
     // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
-    public static final double turretEncoder1ZeroPosition = -0.390 + 0.5;
-    public static final double turretEncoder2ZeroPosition = -0.334 + 0.5;
+    public static final double turretMotorGearRatio = 36.0;
+
+    public static final double turretEncoder1ZeroPosition = -0.367 + 0.5;
+    public static final double turretEncoder2ZeroPosition = 0.145 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
     public static final Angle maxTurretAngle = Degrees.of(360);
@@ -162,9 +180,9 @@ public final class Constants {
     public static final Translation2d turretOffset =
         new Translation2d(Inches.of(-5.75), Inches.of(-6.25));
 
-    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 1.5);
+    public static final AngularVelocity turretMaxVelocity = DegreesPerSecond.of(720.0 * 6);
     public static final AngularAcceleration turretMaxAcceleration =
-        DegreesPerSecondPerSecond.of(360.0 * 1.5);
+        DegreesPerSecondPerSecond.of(360.0 * 6);
 
     public static final double targetingLatencyCompensation = 0.3;
   }
@@ -179,7 +197,7 @@ public final class Constants {
 
     public static AngularVelocity ShooterRPMThreshold = RPM.of(20);
 
-    public static final AngularVelocity shooterPassingVelocity = RPM.of(2150);
+    public static final AngularVelocity shooterPassingVelocity = RPM.of(2800);
   }
 
   public final class Hood {
@@ -199,19 +217,14 @@ public final class Constants {
 
     public static final Angle hoodAngleThreshold = Degrees.of(0.5);
 
-    /*public static final double lowDegree = 0;
-    public static final double maxDegree = 20;
+    public static final Angle passingAngle = Degrees.of(35);
 
-    public static final double lowRotations = 0.28564453125;
-    public static final double maxRotations = 1.142578125;
-    public static final double hoodSpeed = 1;
-
-    public static final double kMinHoodPos = 0.28564453125;
-    public static final double kMaxHoodPos = 1.142578125;*/
+    public static final Angle zoneOneHoodAngle = minAngle;
+    public static final Angle zoneTwoHoodAngle = Degrees.of(45); // need a real number here
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity = RPM.of(-1500);
+    public static AngularVelocity kKickerVelocity = RPM.of(-3000);
     public static double kKickerVelocityThreshold = 0;
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
@@ -222,7 +235,7 @@ public final class Constants {
   }
 
   public static class Spindexer {
-    public static AngularVelocity kSpindexerVelocity = RPM.of(4300);
+    public static AngularVelocity kSpindexerVelocity = RPM.of(3000);
     public static final double kSpindexerKP = 0;
     public static final double kSpindexerKI = 0;
     public static final double kSpindexerKD = 0;

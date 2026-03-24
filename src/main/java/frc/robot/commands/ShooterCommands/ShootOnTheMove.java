@@ -88,7 +88,7 @@ public class ShootOnTheMove extends Command {
     Distance effectiveDistance = shootParams.effectiveDistance;
 
     double shooterVelocity =
-        Constants.shooterMap
+        Constants.shooterMapOne
             .getInterpolated(new InterpolatingDouble(effectiveDistance.in(Meters)))
             .rpm();
 
@@ -111,6 +111,7 @@ public class ShootOnTheMove extends Command {
   public void end(boolean interrupted) {
     shooterSubsystem.SetShooterVelocity(RPM.of(0));
     kickerSubsystem.SetKickerVelocity(RPM.of(0));
+    turretSubsystem.SetTurretMotorSpeed(0);
   }
 
   // Private methods for computing the physics model for projectile motion,
