@@ -3,6 +3,7 @@ package frc.robot.commands;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RPM;
 
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -19,6 +20,7 @@ import frc.robot.util.TargetingParameters;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
 import java.util.Map;
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class TargetPosition extends Command {
 
@@ -33,6 +35,11 @@ public class TargetPosition extends Command {
   boolean hoodAtAngle = false;
 
   private final TargetingParameters targetingParams;
+
+  LoggedNetworkNumber latencyCompenstation =
+      new LoggedNetworkNumber(
+          "/Tuning/Turret/Targeting Latency Compensation",
+          Constants.Turret.targetingLatencyCompensation);
 
   public TargetPosition(
       TurretSubsystem turret,
@@ -76,7 +83,7 @@ public class TargetPosition extends Command {
         driveSubsystem
             .getPose()
             .getTranslation()
-            .plus(robotVelocity.times(Constants.Turret.targetingLatencyCompensation));
+            .plus(robotVelocity.times(latencyCompenstation.getAsDouble()));
     Rotation2d robotRotation =
         driveSubsystem.getPose().getRotation(); // maybe add rotational prediction too
 
@@ -112,6 +119,9 @@ public class TargetPosition extends Command {
             % 360;
 
     Angle hoodAngle;
+
+    Logger.recordOutput(
+        "Future Pos and Shot Direction", new Pose2d(futurePos, shotVelocity.getAngle()));
 
     if (targetingParams.isPassing) {
       hoodAngle = Constants.Hood.passingAngle;
