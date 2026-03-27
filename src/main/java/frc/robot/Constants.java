@@ -106,13 +106,27 @@ public final class Constants {
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> passingMap =
       new InterpolatingTreeMap<>();
 
-  static {
-    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2600, -1)); // 35
-    passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3000, -1)); // 40
-    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3600, -1)); // 45
+  static { // fake time data
+    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2600, 35, 1.5));
+    passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3000, 40, 1.8));
+    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3600, 45, 2.1));
   }
 
-  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapOne =
+  public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shootingMap =
+      new InterpolatingTreeMap<>();
+
+  static { // fake time data
+    shootingMap.put(new InterpolatingDouble(1.93), new ShotParams(2125, 17.9, 1.1654));
+    shootingMap.put(new InterpolatingDouble(2.18), new ShotParams(2195, 17.9, 1.1508));
+    shootingMap.put(new InterpolatingDouble(2.55), new ShotParams(2315, 17.9, 1.2613));
+    shootingMap.put(new InterpolatingDouble(2.73), new ShotParams(2385, 17.9, 1.3030));
+    shootingMap.put(new InterpolatingDouble(3.0), new ShotParams(2410, 22, 1.2717));
+    shootingMap.put(new InterpolatingDouble(3.3), new ShotParams(2440, 24, 1.2723));
+    shootingMap.put(new InterpolatingDouble(3.55), new ShotParams(2475, 26, 1.3405));
+    shootingMap.put(new InterpolatingDouble(3.7), new ShotParams(2540, 27, 1.2550));
+  }
+
+  /*public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapOne =
       new InterpolatingTreeMap<>();
 
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapTwo =
@@ -122,7 +136,7 @@ public final class Constants {
     /*shooterMap.put(new InterpolatingDouble(1.9542), new ShotParams(2525, 0.9758));
     shooterMap.put(new InterpolatingDouble(2.4542), new ShotParams(2800, 1.1442));
     shooterMap.put(new InterpolatingDouble(2.9542), new ShotParams(3000, 1.2915)); dev bot*/
-    shooterMapOne.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
+  /*shooterMapOne.put(new InterpolatingDouble(1.9542), new ShotParams(2120, 1.0708));
     shooterMapOne.put(new InterpolatingDouble(2.2072), new ShotParams(2160, 0.9986));
     shooterMapOne.put(new InterpolatingDouble(2.4452), new ShotParams(2280, 1.1991));
     shooterMapOne.put(new InterpolatingDouble(2.7702), new ShotParams(2310, 1.0892));
@@ -137,13 +151,15 @@ public final class Constants {
 
   static {
     shooterMapOne.put(new InterpolatingDouble(4.4542), new ShotParams(3050, 1.3680));
-  }
+  }*/
 
-  public record ShotParams(double rpm, double time) implements Interpolable<ShotParams> {
+  public record ShotParams(double rpm, double hoodAngle, double time)
+      implements Interpolable<ShotParams> {
     @Override
     public ShotParams interpolate(ShotParams endValue, double t) {
       return new ShotParams(
           MathUtil.interpolate(this.rpm, endValue.rpm, t),
+          MathUtil.interpolate(this.hoodAngle, endValue.hoodAngle, t),
           MathUtil.interpolate(this.time, endValue.time, t));
     }
   }

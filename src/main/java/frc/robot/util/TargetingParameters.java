@@ -1,22 +1,22 @@
 package frc.robot.util;
 
 import edu.wpi.first.math.geometry.Translation2d;
+import frc.robot.Constants.ShotParams;
+import frc.robot.util.interpolatingMap.InterpolatingDouble;
+import frc.robot.util.interpolatingMap.InterpolatingTreeMap;
 
 public class TargetingParameters {
   public Translation2d targetPosition;
 
-  public boolean isPassing = false;
+  public InterpolatingTreeMap<InterpolatingDouble, ShotParams> dataMap;
+
   public boolean bypassKickerDelay = false;
 
-  public TargetingParameters(Translation2d targetPosition) {
+  public TargetingParameters(
+      Translation2d targetPosition, InterpolatingTreeMap<InterpolatingDouble, ShotParams> dataMap) {
 
     this.targetPosition = targetPosition;
-  }
-
-  public TargetingParameters WithPassingValue(boolean isPassing) {
-    this.isPassing = isPassing;
-
-    return this;
+    this.dataMap = dataMap;
   }
 
   public TargetingParameters WithKickerDelayBypassValue(boolean bypassKickerDelay) {
