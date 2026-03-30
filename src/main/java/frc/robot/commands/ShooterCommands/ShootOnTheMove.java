@@ -21,6 +21,7 @@ import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.seasonspecific.rebuilt2026.RebuiltFuelOnFly;
+import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class ShootOnTheMove extends Command {
@@ -36,7 +37,7 @@ public class ShootOnTheMove extends Command {
   private static Translation2d turretTranslation2d =
       new Translation2d(Meters.of(-0.2), Meters.of(-0.2)); // Needs to be updated from CAD
 
-  private static Angle hoodAngle = Degrees.of(60.0); // Measured from videos
+  private static Angle hoodAngle = Degrees.of(75.0); // Measured from videos
   private static Translation2d hubTargetBlue =
       new Translation2d(
           Inches.of(182.11), // x - center of hub
@@ -67,7 +68,21 @@ public class ShootOnTheMove extends Command {
     shooterSubsystem = shooter;
     turretSubsystem = turret;
 
-    addRequirements(drive, kicker, shooter, turret);
+    // addRequirements(drive, kicker, shooter, turret);
+    addRequirements(kicker, shooter, turret);
+
+    // Logger.recordOutput("Shooter/turretAngleRaw", 0);
+    // Logger.recordOutput("Shooter/turretAngle", 0);
+    // Logger.recordOutput("Shooter/effectiveDistance", 0);
+  }
+
+  @Override
+  public void initialize() {
+    turretSubsystem.ResetTurretController();
+
+    // shooterUpToSpeed = false;
+    // turretAtAngle = false;
+    // hoodAtAngle = false;
   }
 
   @Override
@@ -110,6 +125,11 @@ public class ShootOnTheMove extends Command {
     Rotation2d rotationDifference = turretRotation.minus(robotPose.getRotation());
     double turretAngle =
         (rotationDifference.getDegrees() + Constants.Turret.turretRotationOffset + 360) % 360;
+
+    Logger.recordOutput("Shooter/turretAngleRaw", rotationDifference.getDegrees());
+    Logger.recordOutput("Shooter/turretAngle", turretAngle);
+
+    Logger.recordOutput("Shooter/effectiveDistance", effectiveDistance.in(Meters));
 
     if (Constants.currentMode == Constants.Mode.SIM) {
       // Rotation2d targetRotation = shootParams.shootRotation;
@@ -179,8 +199,10 @@ public class ShootOnTheMove extends Command {
     double latency = 0.02; // In seconds... this needs to be tuned
 
     Pose2d futureRobotPose2d = projectedTurretPose2d(robotPose2d, robotDrive, latency);
-    System.out.println("robotPose:" + robotPose2d);
-    System.out.println("futureRobotPose:" + futureRobotPose2d);
+    // System.out.println("robotPose:" + robotPose2d);
+    // System.out.println("futureRobotPose:" + futureRobotPose2d);
+    Logger.recordOutput("Shooter/robotPose", robotPose2d);
+    Logger.recordOutput("Shooter/futureRobotPose", futureRobotPose2d);
 
     ShootParams shootParams_simple = simpleShootParams(futureRobotPose2d, target, launchAngle);
     Rotation2d simple_yaw = shootParams_simple.shootRotation;
