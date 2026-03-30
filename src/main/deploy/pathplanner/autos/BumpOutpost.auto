@@ -1,0 +1,44 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "named",
+          "data": {
+            "name": "EnableVision"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Right Bump to Outpost"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCycle"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "StaticShoot"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": "FromBump",
+  "choreoAuto": false
+}
