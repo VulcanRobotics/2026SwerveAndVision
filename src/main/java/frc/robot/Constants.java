@@ -107,23 +107,26 @@ public final class Constants {
       new InterpolatingTreeMap<>();
 
   static { // fake time data
-    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2600, 35, 1.5));
-    passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3000, 40, 1.8));
-    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3600, 45, 2.1));
+    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2800, 30, 1.1));
+    passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3200, 35, 1.15));
+    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3800, 40, 1.2));
   }
 
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shootingMap =
       new InterpolatingTreeMap<>();
 
-  static { // fake time data
-    shootingMap.put(new InterpolatingDouble(1.93), new ShotParams(2125, 17.9, 1.1654));
-    shootingMap.put(new InterpolatingDouble(2.18), new ShotParams(2195, 17.9, 1.1508));
-    shootingMap.put(new InterpolatingDouble(2.55), new ShotParams(2315, 17.9, 1.2613));
-    shootingMap.put(new InterpolatingDouble(2.73), new ShotParams(2385, 17.9, 1.3030));
-    shootingMap.put(new InterpolatingDouble(3.0), new ShotParams(2410, 22, 1.2717));
-    shootingMap.put(new InterpolatingDouble(3.3), new ShotParams(2440, 24, 1.2723));
-    shootingMap.put(new InterpolatingDouble(3.55), new ShotParams(2475, 26, 1.3405));
-    shootingMap.put(new InterpolatingDouble(3.7), new ShotParams(2540, 27, 1.2550));
+  static { // fake time data'
+    shootingMap.put(new InterpolatingDouble(1.7200), new ShotParams(2100, 17.9, 1.18));
+    shootingMap.put(new InterpolatingDouble(2.0500), new ShotParams(2125, 19, 1.16));
+    shootingMap.put(new InterpolatingDouble(2.2600), new ShotParams(2200, 19, 1.17));
+    shootingMap.put(new InterpolatingDouble(2.5100), new ShotParams(2250, 20, 1.24));
+    shootingMap.put(new InterpolatingDouble(2.7570), new ShotParams(2300, 21, 1.30));
+    shootingMap.put(new InterpolatingDouble(3.0300), new ShotParams(2350, 22, 1.27));
+    shootingMap.put(new InterpolatingDouble(2.2720), new ShotParams(2400, 23, 1.18));
+    shootingMap.put(new InterpolatingDouble(3.5040), new ShotParams(2475, 24, 1.33));
+    shootingMap.put(new InterpolatingDouble(3.7570), new ShotParams(2575, 25, 1.31));
+    shootingMap.put(new InterpolatingDouble(4.0000), new ShotParams(2660, 26, 1.34));
+    shootingMap.put(new InterpolatingDouble(4.2790), new ShotParams(2700, 29, 1.36));
   }
 
   /*public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapOne =
@@ -267,12 +270,12 @@ public final class Constants {
     public static final double kDeployKS = 0;
     public static final double kDeployKV = 0;
     public static final double kDeployKA = 0;
-    public static double kDeployEncoderZeroPosition = 0.381; // -0.0075; - dev
+    public static double kDeployEncoderZeroPosition = -0.35; // -0.0075; - dev
     public static double kDeployEncoderToMotorEncoder =
         (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
-    public static double kDeployMotorDownPos = -6.788;
+    public static double kDeployMotorDownPos = -7.19;
     public static double kIntakeMotorSpeed = 0.9;
 
     // Sim

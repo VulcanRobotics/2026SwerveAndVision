@@ -58,6 +58,8 @@ public class IntakeIOReal implements IntakeIO {
     var offset =
         deployEncoder.getPosition().getValueAsDouble()
             - Constants.Intake.kDeployEncoderZeroPosition;
+
+    // SmartDashboard.putNumber("INTAKE OFFSET", offset);
     deployMotor.setPosition(offset * Constants.Intake.kDeployEncoderToMotorEncoder);
   }
 
