@@ -17,7 +17,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Right Bump to Outpost"
+                  "pathName": "Middle to long pos Right Short Finish"
                 }
               },
               {
@@ -39,6 +39,6 @@
     }
   },
   "resetOdom": true,
-  "folder": "FromBump",
+  "folder": null,
   "choreoAuto": false
 }

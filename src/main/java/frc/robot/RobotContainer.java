@@ -217,6 +217,7 @@ public class RobotContainer {
                 .WithKickerDelayBypassValue(true)));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
+    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(3.5));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",
@@ -227,6 +228,18 @@ public class RobotContainer {
         "ShootFromRightTrench",
         new PresetShoot(
             shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
+
+    NamedCommands.registerCommand(
+        "RightPass",
+        new TargetPosition(
+                turretSubsystem,
+                shooterSubsystem,
+                kickerSubsystem,
+                hoodSubsystem,
+                drive,
+                new TargetingParameters(
+                    Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap))
+            .withTimeout(4));
 
     NamedCommands.registerCommand(
         "ShootFromTower",

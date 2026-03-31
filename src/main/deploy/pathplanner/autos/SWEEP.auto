@@ -34,12 +34,6 @@
                 }
               },
               {
-                "type": "named",
-                "data": {
-                  "name": "RightPass"
-                }
-              },
-              {
                 "type": "sequential",
                 "data": {
                   "commands": [
