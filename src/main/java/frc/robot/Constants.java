@@ -247,7 +247,7 @@ public final class Constants {
   }
 
   public static class Kicker {
-    public static AngularVelocity kKickerVelocity = RPM.of(-3000);
+    public static AngularVelocity kKickerVelocity = RPM.of(-2500);
     public static double kKickerVelocityThreshold = 0;
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
@@ -280,7 +280,7 @@ public final class Constants {
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = -7;
-    public static double kIntakeMotorSpeed = 0.9;
+    public static double kIntakeMotorSpeed = 1;
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
