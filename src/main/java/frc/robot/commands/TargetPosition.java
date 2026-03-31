@@ -75,10 +75,10 @@ public class TargetPosition extends Command {
     chassisSpeeds =
         ChassisSpeeds.fromRobotRelativeSpeeds(chassisSpeeds, driveSubsystem.getRotation());
 
-    /*Translation2d turretTangentialVel =
-    new Translation2d(
-            Constants.Turret.turretOffset.getY(), -Constants.Turret.turretOffset.getX())
-        .times(chassisSpeeds.omegaRadiansPerSecond);*/
+    Translation2d turretTangentialVel =
+        new Translation2d(
+                -Constants.Turret.turretOffset.getY(), Constants.Turret.turretOffset.getX())
+            .times(chassisSpeeds.omegaRadiansPerSecond);
 
     Rotation2d robotRotation = driveSubsystem.getPose().getRotation();
 
@@ -88,10 +88,8 @@ public class TargetPosition extends Command {
                 chassisSpeeds.omegaRadiansPerSecond * latencyCompenstation.get()));
 
     Translation2d turretVelocity =
-        new Translation2d(
-            chassisSpeeds.vxMetersPerSecond,
-            chassisSpeeds
-                .vyMetersPerSecond); // .plus(turretTangentialVel.rotateBy(robotRotation)); // robot
+        new Translation2d(chassisSpeeds.vxMetersPerSecond, chassisSpeeds.vyMetersPerSecond)
+            .plus(turretTangentialVel.rotateBy(robotRotation)); // robot
     // relative
 
     Translation2d futurePos =

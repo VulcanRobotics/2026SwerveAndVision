@@ -4,12 +4,12 @@
     {
       "anchor": {
         "x": 2.234,
-        "y": 6.754
+        "y": 5.77
       },
       "prevControl": null,
       "nextControl": {
         "x": 2.230731469247816,
-        "y": 6.504021367499695
+        "y": 5.520021367499695
       },
       "isLocked": false,
       "linkedName": null

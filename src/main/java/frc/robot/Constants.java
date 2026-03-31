@@ -115,21 +115,19 @@ public final class Constants {
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shootingMap =
       new InterpolatingTreeMap<>();
 
-  static { // fake time data'
-    shootingMap.put(new InterpolatingDouble(1.7200), new ShotParams(2100, 17.9, 0.89));
-    shootingMap.put(new InterpolatingDouble(2.0500), new ShotParams(2125, 19, 0.9041)); // real
-    shootingMap.put(new InterpolatingDouble(2.2600), new ShotParams(2200, 19, 0.967)); // real
-    shootingMap.put(new InterpolatingDouble(2.5100), new ShotParams(2250, 20, 1.019)); // real
-    shootingMap.put(new InterpolatingDouble(2.7570), new ShotParams(2300, 21, 1.1));
-    shootingMap.put(new InterpolatingDouble(3.0300), new ShotParams(2350, 22, 1.13));
-    shootingMap.put(new InterpolatingDouble(2.2720), new ShotParams(2400, 23, 1.16));
-    shootingMap.put(new InterpolatingDouble(3.5040), new ShotParams(2475, 24, 1.2));
+  static { // fake time data
+    shootingMap.put(new InterpolatingDouble(1.7200), new ShotParams(2100, 17.9, 0.89)); // fake time
+    shootingMap.put(new InterpolatingDouble(2.0500), new ShotParams(2125, 19, 0.9041));
+    shootingMap.put(new InterpolatingDouble(2.2600), new ShotParams(2200, 19, 0.967));
+    shootingMap.put(new InterpolatingDouble(2.5100), new ShotParams(2250, 20, 1.019));
+    shootingMap.put(new InterpolatingDouble(2.7570), new ShotParams(2300, 21, 1.10));
+    shootingMap.put(new InterpolatingDouble(3.0300), new ShotParams(2350, 22, 1.1167));
+    shootingMap.put(new InterpolatingDouble(2.2720), new ShotParams(2400, 23, 1.05));
+    shootingMap.put(new InterpolatingDouble(3.5040), new ShotParams(2475, 24, 1.1067));
     shootingMap.put(new InterpolatingDouble(3.7570), new ShotParams(2575, 25, 1.25));
-    shootingMap.put(new InterpolatingDouble(4.0000), new ShotParams(2660, 26, 1.3));
-    shootingMap.put(new InterpolatingDouble(4.2790), new ShotParams(2700, 29, 1.36));
-    shootingMap.put(
-        new InterpolatingDouble(4.52),
-        new ShotParams(2875, 30, 1.4286)); // real times from here down
+    shootingMap.put(new InterpolatingDouble(4.0000), new ShotParams(2660, 26, 1.3708));
+    shootingMap.put(new InterpolatingDouble(4.2790), new ShotParams(2700, 29, 1.2810));
+    shootingMap.put(new InterpolatingDouble(4.52), new ShotParams(2875, 30, 1.4286));
     shootingMap.put(new InterpolatingDouble(4.75), new ShotParams(2900, 31, 1.4190));
     shootingMap.put(new InterpolatingDouble(5.06), new ShotParams(3000, 32, 1.4833));
     shootingMap.put(new InterpolatingDouble(5.4250), new ShotParams(3100, 33, 1.5125));
