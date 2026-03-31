@@ -38,7 +38,7 @@ public class TargetPosition extends Command {
 
   LoggedNetworkNumber latencyCompenstation =
       new LoggedNetworkNumber(
-          "/Tuning/Turret/Targeting Latency Compensation",
+          "/Tuning/Turret/TargetingLatencyCompensation",
           Constants.Turret.targetingLatencyCompensation);
 
   public TargetPosition(
