@@ -16,7 +16,7 @@ public class ShooterUpToSpeed extends Command {
   boolean shooterUpToSpeed = false;
 
   public LoggedNetworkNumber shooterTargetVelocity =
-      new LoggedNetworkNumber("/Tuning/Shooter/ShooterMotor/targetVelocity", 3000);
+      new LoggedNetworkNumber("/Tuning/SetShooterVelocity", 3000);
   public LoggedNetworkNumber kickerVelocity =
       new LoggedNetworkNumber(
           "/Tuning/Kicker/KickerMotor/TargetVelocity", Constants.Kicker.kKickerVelocity.in(RPM));

@@ -2,12 +2,14 @@ package frc.robot.subsystems.intake;
 
 import static edu.wpi.first.units.Units.Amps;
 
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.SensorDirectionValue;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
@@ -51,6 +53,12 @@ public class IntakeIOReal implements IntakeIO {
 
     intakeMotor.getConfigurator().apply(intakeMotorConfig);
 
+    CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
+
+    encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive;
+
+    deployEncoder.getConfigurator().apply(encoderConfig);
+
     ZeroEncoder();
   }
 
@@ -58,6 +66,8 @@ public class IntakeIOReal implements IntakeIO {
     var offset =
         deployEncoder.getPosition().getValueAsDouble()
             - Constants.Intake.kDeployEncoderZeroPosition;
+
+    SmartDashboard.putNumber("INTAKE OFFSET", offset);
     deployMotor.setPosition(offset * Constants.Intake.kDeployEncoderToMotorEncoder);
   }
 

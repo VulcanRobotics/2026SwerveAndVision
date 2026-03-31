@@ -15,12 +15,6 @@
           "data": {
             "commands": [
               {
-                "type": "path",
-                "data": {
-                  "pathName": "Right Bump to Outpost"
-                }
-              },
-              {
                 "type": "named",
                 "data": {
                   "name": "StaticShoot"
@@ -33,12 +27,6 @@
           "type": "parallel",
           "data": {
             "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Outpost to mid"
-                }
-              },
               {
                 "type": "sequential",
                 "data": {
@@ -90,6 +78,6 @@
     }
   },
   "resetOdom": true,
-  "folder": "FromBump",
+  "folder": null,
   "choreoAuto": false
 }

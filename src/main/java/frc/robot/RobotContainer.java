@@ -213,9 +213,11 @@ public class RobotContainer {
             kickerSubsystem,
             hoodSubsystem,
             drive,
-            new TargetingParameters(Constants.GetHubPosition()).WithKickerDelayBypassValue(true)));
+            new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)
+                .WithKickerDelayBypassValue(true)));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
+    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(3.5));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",
@@ -226,6 +228,18 @@ public class RobotContainer {
         "ShootFromRightTrench",
         new PresetShoot(
             shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
+
+    NamedCommands.registerCommand(
+        "RightPass",
+        new TargetPosition(
+                turretSubsystem,
+                shooterSubsystem,
+                kickerSubsystem,
+                hoodSubsystem,
+                drive,
+                new TargetingParameters(
+                    Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap))
+            .withTimeout(4));
 
     NamedCommands.registerCommand(
         "ShootFromTower",
@@ -383,7 +397,7 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
-                new TargetingParameters(Constants.GetHubPosition())));
+                new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
 
     operatorController.x().whileTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
 
@@ -396,8 +410,8 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
-                new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Left))
-                    .WithPassingValue(true)));
+                new TargetingParameters(
+                    Constants.GetPassingTarget(PassingTarget.Left), Constants.passingMap)));
 
     operatorController
         .rightBumper()
@@ -408,8 +422,8 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
-                new TargetingParameters(Constants.GetPassingTarget(PassingTarget.Right))
-                    .WithPassingValue(true)));
+                new TargetingParameters(
+                    Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)));
 
     operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));
 

@@ -4,10 +4,12 @@
   "holonomicMode": true,
   "pathFolders": [
     "From Start",
+    "Testing",
     "Stay"
   ],
   "autoFolders": [
     "AllianceSideOnly",
+    "Testing",
     "ShortMid",
     "SitAndShoot"
   ],
