@@ -122,13 +122,13 @@ public final class Constants {
     shootingMap.put(new InterpolatingDouble(2.5100), new ShotParams(2250, 20, 1.019));
     shootingMap.put(new InterpolatingDouble(2.7570), new ShotParams(2300, 21, 1.10));
     shootingMap.put(new InterpolatingDouble(3.0300), new ShotParams(2350, 22, 1.1167));
-    shootingMap.put(new InterpolatingDouble(2.2720), new ShotParams(2400, 23, 1.05)); // under
-    shootingMap.put(new InterpolatingDouble(3.5040), new ShotParams(2475, 24, 1.1067)); // under
+    shootingMap.put(new InterpolatingDouble(2.2720), new ShotParams(2400, 23, 1.12)); // under
+    shootingMap.put(new InterpolatingDouble(3.5040), new ShotParams(2475, 24, 1.23)); // under
     shootingMap.put(new InterpolatingDouble(3.7570), new ShotParams(2575, 25, 1.25));
     shootingMap.put(new InterpolatingDouble(4.0000), new ShotParams(2660, 26, 1.3708));
-    shootingMap.put(new InterpolatingDouble(4.2790), new ShotParams(2700, 29, 1.2810)); // under
+    shootingMap.put(new InterpolatingDouble(4.2790), new ShotParams(2700, 29, 1.39)); // under
     shootingMap.put(new InterpolatingDouble(4.52), new ShotParams(2875, 30, 1.4286));
-    shootingMap.put(new InterpolatingDouble(4.75), new ShotParams(2900, 31, 1.4190)); // under
+    shootingMap.put(new InterpolatingDouble(4.75), new ShotParams(2900, 31, 1.445)); // under
     shootingMap.put(new InterpolatingDouble(5.06), new ShotParams(3000, 32, 1.4833));
     shootingMap.put(new InterpolatingDouble(5.4250), new ShotParams(3100, 33, 1.5125));
   }
