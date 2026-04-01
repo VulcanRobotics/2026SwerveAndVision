@@ -195,7 +195,10 @@ public class RobotContainer {
         turretSubsystem = new TurretSubsystem(new TurretIOSim());
         break;
     }
-    NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(5));
+    NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(4));
+
+    NamedCommands.registerCommand(
+        "FastIntakeCycle", new RunIntake(intakeSubsystem).withTimeout(2.5));
 
     NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem));
 
@@ -217,7 +220,7 @@ public class RobotContainer {
                 .WithKickerDelayBypassValue(true)));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
-    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(3.5));
+    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(1));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",
