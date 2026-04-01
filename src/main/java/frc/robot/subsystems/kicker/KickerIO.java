@@ -35,4 +35,6 @@ public interface KickerIO {
   default void updateInputs(KickerIOInputs inputs) {}
 
   default void SetKickerVelocity(AngularVelocity velocity) {}
+
+  public default void StopVelocityCommand() {}
 }

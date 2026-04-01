@@ -162,8 +162,8 @@ public class TargetPosition extends Command {
 
   @Override
   public void end(boolean interrupted) {
-    shooterSubsystem.SetShooterVelocity(RPM.of(0));
-    kickerSubsystem.SetKickerVelocity(RPM.of(0));
+    shooterSubsystem.StopVelocityCommand();
+    kickerSubsystem.StopVelocityCommand();
     turretSubsystem.SetTurretMotorSpeed(0);
 
     hoodSubsystem.SetHoodAngle(Constants.Hood.minAngle);

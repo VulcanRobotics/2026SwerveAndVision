@@ -22,6 +22,10 @@ public class ShooterSubsystem extends SubsystemBase {
     return io.SetShooterVelocity(velocity);
   }
 
+  public void StopVelocityCommand() {
+    io.StopVelocityCommand();
+  }
+
   public AngularVelocity GetTargetShooterVelocity() {
     return shooterInputs.targetShooterMotorVelocity;
   }
