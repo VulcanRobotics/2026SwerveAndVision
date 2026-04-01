@@ -44,6 +44,11 @@ public class KickerIOReal implements KickerIO {
   }
 
   @Override
+  public void StopVelocityCommand() {
+    motor.set(0);
+  }
+
+  @Override
   public void ApplyPID() {
     var slot0Configs = kickerMotorConfig.Slot0;
     slot0Configs.kP = kickerKP.get();

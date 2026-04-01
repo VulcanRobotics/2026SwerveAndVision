@@ -47,7 +47,7 @@ public class ShooterUpToSpeed extends Command {
 
   @Override
   public void end(boolean interrupted) {
-    shooterSubsystem.SetShooterVelocity(RPM.of(0));
-    kickerSubsystem.SetKickerVelocity(RPM.of(0));
+    shooterSubsystem.StopVelocityCommand();
+    kickerSubsystem.StopVelocityCommand();
   }
 }

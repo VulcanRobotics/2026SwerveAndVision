@@ -20,6 +20,10 @@ public class KickerSubsystem extends SubsystemBase {
     io.SetKickerVelocity(velocity);
   }
 
+  public void StopVelocityCommand() {
+    io.StopVelocityCommand();
+  }
+
   public boolean AtSpeed() {
     return Math.abs(
             inputs.kickerMotorVelocity.magnitude() - inputs.targetKickerMotorVelocity.magnitude())

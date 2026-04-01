@@ -211,7 +211,7 @@ public final class Constants {
   }
 
   public final class Shooter {
-    public static double shooterKP = 0;
+    public static double shooterKP = 0.7;
     public static double shooterKI = 0;
     public static double shooterKD = 0;
     public static double shooterKS = 0.215; // 0.21; - dev bot

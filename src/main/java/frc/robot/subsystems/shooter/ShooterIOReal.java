@@ -53,6 +53,12 @@ public class ShooterIOReal implements ShooterIO {
   }
 
   @Override
+  public void StopVelocityCommand() {
+    shooterMotor.set(0);
+    followerMotor.set(0);
+  }
+
+  @Override
   public void ApplyPID() {
     var slot0Configs = motorConfig.Slot0;
     slot0Configs.kS = shooterKS.get();

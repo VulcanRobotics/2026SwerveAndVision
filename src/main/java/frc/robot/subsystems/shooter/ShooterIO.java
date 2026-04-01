@@ -38,6 +38,8 @@ public interface ShooterIO {
     return false;
   }
 
+  public default void StopVelocityCommand() {}
+
   public default void ApplyPID() {}
 
   public default void updateInputs(ShooterIOInputs inputs) {}
