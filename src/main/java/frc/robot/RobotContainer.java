@@ -27,6 +27,7 @@ import frc.robot.commands.HoodCommands.SetHoodAngle;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
+import frc.robot.commands.IntakeCommands.ShakeIntake;
 import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
@@ -328,6 +329,8 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
+    driverController.rightTrigger().whileTrue(new ShakeIntake(intakeSubsystem));
+
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
     driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
 
