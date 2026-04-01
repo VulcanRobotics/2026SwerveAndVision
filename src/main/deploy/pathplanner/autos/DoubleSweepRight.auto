@@ -84,7 +84,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "Index"
+                        "name": "Index2"
                       }
                     }
                   ]
@@ -106,7 +106,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "IntakeCycle"
+                  "name": "FastIntakeCycle"
                 }
               },
               {
