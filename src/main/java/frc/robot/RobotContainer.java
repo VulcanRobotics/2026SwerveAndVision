@@ -201,7 +201,7 @@ public class RobotContainer {
     NamedCommands.registerCommand(
         "FastIntakeCycle", new RunIntake(intakeSubsystem).withTimeout(2.5));
 
-    NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem));
+    NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem).withTimeout(1));
 
     NamedCommands.registerCommand(
         "shoot",
@@ -233,7 +233,7 @@ public class RobotContainer {
             .withTimeout(4));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
-    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(1.5));
+    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(3));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",

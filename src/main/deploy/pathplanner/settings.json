@@ -4,8 +4,9 @@
   "holonomicMode": true,
   "pathFolders": [
     "From Start",
-    "Testing",
-    "Stay"
+    "DoubleSweep",
+    "Stay",
+    "Testing"
   ],
   "autoFolders": [
     "AllianceSideOnly",
