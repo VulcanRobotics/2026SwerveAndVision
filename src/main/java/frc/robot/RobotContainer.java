@@ -208,7 +208,7 @@ public class RobotContainer {
 
     NamedCommands.registerCommand(
         "IntakeShakeTimeout",
-        new PeriodicShakeIntake(intakeSubsystem).repeatedly().withTimeout(1.5));
+        new PeriodicShakeIntake(intakeSubsystem).repeatedly().withTimeout(4.8));
 
     NamedCommands.registerCommand(
         "SpeedUpShooter", new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));

@@ -90,7 +90,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeUp"
+                        "name": "IntakeShakeTimeout"
                       }
                     }
                   ]
@@ -179,7 +179,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeUp"
+                        "name": "IntakeShake"
                       }
                     }
                   ]
