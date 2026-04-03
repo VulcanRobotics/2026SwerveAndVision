@@ -233,7 +233,7 @@ public class RobotContainer {
             .withTimeout(4));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
-    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(3));
+    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(4));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",
