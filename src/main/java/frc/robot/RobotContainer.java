@@ -203,6 +203,8 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem).withTimeout(1));
 
+    NamedCommands.registerCommand("IntakeShake", new ShakeIntake(intakeSubsystem).withTimeout(0.8));
+
     NamedCommands.registerCommand(
         "shoot",
         Commands.sequence(
