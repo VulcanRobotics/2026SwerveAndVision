@@ -5,7 +5,7 @@ import frc.robot.Constants;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 
 public class ShakeIntake extends Command {
- IntakeSubsystem intakeSubsystem;
+  IntakeSubsystem intakeSubsystem;
 
   public ShakeIntake(IntakeSubsystem intake) {
 

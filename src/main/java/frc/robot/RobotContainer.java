@@ -248,6 +248,7 @@ public class RobotContainer {
             shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(2700), Degrees.of(180)));
 
     NamedCommands.registerCommand("EnableVision", new InstantCommand(() -> UseVision(true)));
+    NamedCommands.registerCommand("DisableVision", new InstantCommand(() -> UseVision(false)));
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
