@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.769,
-        "y": 1.924
+        "x": 2.45,
+        "y": 2.57
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.9323863570601856,
-        "y": 1.123401403356481
+        "x": 2.6133863570601856,
+        "y": 1.7694014033564809
       },
       "isLocked": false,
       "linkedName": null
@@ -20,8 +20,8 @@
         "y": 0.6727882667824077
       },
       "prevControl": {
-        "x": 3.2705611802083334,
-        "y": 0.6762210803686027
+        "x": 2.7705693637538573,
+        "y": 0.6790817583570986
       },
       "nextControl": {
         "x": 5.500524681595295,
@@ -55,7 +55,7 @@
   "eventMarkers": [
     {
       "name": "DisableVision",
-      "waypointRelativePos": 1.015500597133758,
+      "waypointRelativePos": 0.6042247213375794,
       "endWaypointRelativePos": null,
       "command": null
     }
