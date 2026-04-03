@@ -23,11 +23,10 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.HoodCommands.SetHoodAngle;
 import frc.robot.commands.IntakeCommands.EjectIntake;
+import frc.robot.commands.IntakeCommands.PeriodicShakeIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
-import frc.robot.commands.IntakeCommands.ShakeIntake;
 import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
@@ -203,13 +202,15 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem).withTimeout(1));
 
-    NamedCommands.registerCommand("IntakeShake", new ShakeIntake(intakeSubsystem).withTimeout(0.8));
+    NamedCommands.registerCommand(
+        "IntakeShake", new PeriodicShakeIntake(intakeSubsystem).repeatedly());
 
     NamedCommands.registerCommand(
-        "shoot",
-        Commands.sequence(
-            new FeedTurret(spindexerSubsystem),
-            new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
+        "IntakeShakeTimeout",
+        new PeriodicShakeIntake(intakeSubsystem).repeatedly().withTimeout(1.5));
+
+    NamedCommands.registerCommand(
+        "SpeedUpShooter", new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
 
     NamedCommands.registerCommand(
         "StaticShoot",
@@ -332,7 +333,9 @@ public class RobotContainer {
                 .ignoringDisable(true));
 
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
-    driverController.rightTrigger().whileTrue(new ShakeIntake(intakeSubsystem));
+    driverController
+        .rightTrigger()
+        .whileTrue(new PeriodicShakeIntake(intakeSubsystem).repeatedly());
 
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
     driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
@@ -446,7 +449,7 @@ public class RobotContainer {
                 new TargetingParameters(
                     Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)));
 
-    operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));
+    operatorController.start().whileTrue(new BackdriveShooter(shooterSubsystem));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
