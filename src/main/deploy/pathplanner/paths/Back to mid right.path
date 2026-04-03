@@ -57,7 +57,12 @@
       "name": "DisableVision",
       "waypointRelativePos": 0.6042247213375794,
       "endWaypointRelativePos": null,
-      "command": null
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "DisableVision"
+        }
+      }
     }
   ],
   "globalConstraints": {

@@ -57,7 +57,12 @@
       "name": "EnableVision",
       "waypointRelativePos": 1.3539012738853502,
       "endWaypointRelativePos": null,
-      "command": null
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "EnableVision"
+        }
+      }
     }
   ],
   "globalConstraints": {
