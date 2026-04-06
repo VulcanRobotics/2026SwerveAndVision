@@ -71,39 +71,46 @@ public class TargetPosition extends Command {
 
   @Override
   public void execute() {
+
+    // Field-relative velocity (x,y) of our robot
     ChassisSpeeds chassisSpeeds = driveSubsystem.getChassisSpeeds();
     chassisSpeeds =
         ChassisSpeeds.fromRobotRelativeSpeeds(chassisSpeeds, driveSubsystem.getRotation());
 
+    // Robot-relative additional velocity at the turret due to rotation of the robot
     Translation2d turretTangentialVel =
         new Translation2d(
                 -Constants.Turret.turretOffset.getY(), Constants.Turret.turretOffset.getX())
             .times(chassisSpeeds.omegaRadiansPerSecond);
 
+    // Current field-relative rotation of the robot
     Rotation2d robotRotation = driveSubsystem.getPose().getRotation();
 
-    Rotation2d futureRotation =
+    // Projected future field-relative rotation of the robot
+    Rotation2d futureRobotRotation =
         robotRotation.plus(
             Rotation2d.fromRadians(
                 chassisSpeeds.omegaRadiansPerSecond * latencyCompenstation.get()));
 
+    // Field-relative velocity at the turret
     Translation2d turretVelocity =
         new Translation2d(chassisSpeeds.vxMetersPerSecond, chassisSpeeds.vyMetersPerSecond)
             .plus(turretTangentialVel.rotateBy(robotRotation)); // robot
     // relative
 
-    Translation2d futurePos =
+    // Projected future field-relative position of the robot with rotation projection
+    Translation2d futureRobotPosition =
         driveSubsystem
             .getPose()
             .getTranslation()
             .plus(turretVelocity.times(latencyCompenstation.getAsDouble()));
 
-    // add compenstation for turret velocity when rotating
+    // Add compensation for turret position to account for when robot is rotating
+    Translation2d futureTurretPosition =
+        futureRobotPosition.plus(Constants.Turret.turretOffset.rotateBy(futureRobotRotation));
 
-    Translation2d turretPosition =
-        futurePos.plus(Constants.Turret.turretOffset.rotateBy(futureRotation));
-
-    Translation2d toTarget = targetingParams.targetPosition.minus(turretPosition);
+    // Compute distance and direction from target hub to projected turret position
+    Translation2d toTarget = targetingParams.targetPosition.minus(futureTurretPosition);
     double distance = toTarget.getNorm();
     Translation2d targetDirection = toTarget.div(distance);
 
@@ -111,7 +118,8 @@ public class TargetPosition extends Command {
     double horizontalSpeed = distance / params.time();
 
     Translation2d targetVelocity = targetDirection.times(horizontalSpeed);
-
+    
+    // Subtract robot/turret velocity from stationary shooting velocity
     Translation2d shotVelocity = targetVelocity.minus(turretVelocity);
 
     double requiredSpeed = shotVelocity.getNorm();
@@ -121,13 +129,14 @@ public class TargetPosition extends Command {
     double shooterVelocity =
         targetingParams.dataMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();
 
+    // Compute turretAngle, from absolute angle, now relative to robotRotation
     double turretAngle =
         (shotVelocity.getAngle().getMeasure().minus(robotRotation.getMeasure()).in(Degrees)
                 + Constants.Turret.turretRotationOffset
                 + 360)
             % 360;
 
-    Logger.recordOutput("Future Pose", new Pose2d(futurePos, futureRotation));
+    Logger.recordOutput("Future Pose", new Pose2d(futureRobotPosition, futureRobotRotation));
 
     Angle hoodAngle =
         Degrees.of(
