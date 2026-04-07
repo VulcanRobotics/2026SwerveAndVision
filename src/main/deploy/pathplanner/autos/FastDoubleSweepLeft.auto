@@ -5,12 +5,6 @@
     "data": {
       "commands": [
         {
-          "type": "named",
-          "data": {
-            "name": "EnableVision"
-          }
-        },
-        {
           "type": "parallel",
           "data": {
             "commands": [
@@ -96,7 +90,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeUp"
+                        "name": "IntakeShakeTimeout"
                       }
                     }
                   ]
@@ -185,7 +179,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeUp"
+                        "name": "IntakeShake"
                       }
                     }
                   ]

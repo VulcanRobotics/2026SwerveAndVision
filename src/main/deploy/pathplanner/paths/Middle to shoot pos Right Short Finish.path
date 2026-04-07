@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.878725075306647,
-        "y": 0.5820039366071338
+        "x": 4.148674406828705,
+        "y": 0.5643996672453706
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.7692785734953707,
-        "y": 1.9240467303240747
+        "x": 2.180489655671297,
+        "y": 1.7928256655092594
       },
       "prevControl": {
-        "x": 2.611354021990741,
-        "y": 0.2745979456018519
+        "x": 1.9223122106481487,
+        "y": 0.3554301215277782
       },
       "nextControl": null,
       "isLocked": false,
@@ -36,7 +36,19 @@
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "EnableVision",
+      "waypointRelativePos": 0.40345093550955413,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "EnableVision"
+        }
+      }
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 3.5,
     "maxAcceleration": 3.0,
@@ -47,7 +59,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 52.95939720162551
+    "rotation": 119.99999999999999
   },
   "reversed": false,
   "folder": null,

@@ -20,24 +20,24 @@
         "y": 0.6424105902777786
       },
       "prevControl": {
-        "x": 7.809807725694446,
-        "y": 0.7303943142361118
+        "x": 7.403260036934045,
+        "y": 0.76941452486805
       },
       "nextControl": {
-        "x": 4.651332511862655,
-        "y": 0.6196821501420005
+        "x": 3.1035642361111115,
+        "y": 0.5098117042824072
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.7692785734953707,
-        "y": 1.9240467303240747
+        "x": 2.18,
+        "y": 1.793
       },
       "prevControl": {
-        "x": 2.371547526041667,
-        "y": 0.4418391927083336
+        "x": 1.7822689525462967,
+        "y": 0.31079246238425884
       },
       "nextControl": null,
       "isLocked": false,
@@ -55,9 +55,14 @@
   "eventMarkers": [
     {
       "name": "EnableVision",
-      "waypointRelativePos": 1.4670830015923568,
+      "waypointRelativePos": 1.3539012738853502,
       "endWaypointRelativePos": null,
-      "command": null
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "EnableVision"
+        }
+      }
     }
   ],
   "globalConstraints": {

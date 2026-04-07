@@ -91,13 +91,13 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 5.0
+                        "waitTime": 6.0
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeUp"
+                        "name": "IntakeShake"
                       }
                     }
                   ]

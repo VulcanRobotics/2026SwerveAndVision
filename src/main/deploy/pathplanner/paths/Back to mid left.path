@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.769,
-        "y": 6.126
+        "x": 2.45,
+        "y": 5.24
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.932392724887496,
-        "y": 6.926597297069389
+        "x": 2.756090856481482,
+        "y": 7.398851996527778
       },
       "isLocked": false,
       "linkedName": null
@@ -52,7 +52,19 @@
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "DisableVision",
+      "waypointRelativePos": 0.3239948248407646,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "DisableVision"
+        }
+      }
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 3.5,
     "maxAcceleration": 3.0,
@@ -63,7 +75,7 @@
   },
   "goalEndState": {
     "velocity": 2.5,
-    "rotation": 90.0
+    "rotation": -90.0
   },
   "reversed": false,
   "folder": "DoubleSweep",

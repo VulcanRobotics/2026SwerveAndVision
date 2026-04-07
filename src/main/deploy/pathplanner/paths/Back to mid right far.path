@@ -3,29 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.769,
-        "y": 1.924
+        "x": 2.45,
+        "y": 2.57
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.9323863570601856,
-        "y": 1.123401403356481
+        "x": 2.6133863570601856,
+        "y": 1.7694014033564809
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.870551359953704,
-        "y": 0.6727882667824077
+        "x": 3.9250737123842594,
+        "y": 0.636111979166667
       },
       "prevControl": {
-        "x": 3.2705611802083334,
-        "y": 0.6762210803686027
+        "x": 2.614831380208334,
+        "y": 0.6900438368055553
       },
       "nextControl": {
-        "x": 5.500524681595295,
-        "y": 0.663462456539911
+        "x": 5.553694618994328,
+        "y": 0.5690751045931335
       },
       "isLocked": false,
       "linkedName": null
@@ -37,7 +37,7 @@
       },
       "prevControl": {
         "x": 8.430782262731498,
-        "y": 0.5949085648148147
+        "y": 0.5949085648148142
       },
       "nextControl": null,
       "isLocked": false,
@@ -52,7 +52,19 @@
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "DisableVision",
+      "waypointRelativePos": 0.572875199044586,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "DisableVision"
+        }
+      }
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 3.5,
     "maxAcceleration": 3.0,

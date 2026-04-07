@@ -26,7 +26,7 @@ public class ShakeIntake extends Command {
 
   @Override
   public void end(boolean interrupted) {
-    intakeSubsystem.SetIntakeMotorSpeed(0);
+    // intakeSubsystem.SetIntakeMotorSpeed(0);
     intakeSubsystem.SetDeployMotorPosition(Constants.Intake.kDeployMotorDownPos);
   }
 }

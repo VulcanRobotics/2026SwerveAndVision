@@ -16,6 +16,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -23,8 +24,8 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.HoodCommands.SetHoodAngle;
 import frc.robot.commands.IntakeCommands.EjectIntake;
+import frc.robot.commands.IntakeCommands.PeriodicShakeIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.IntakeCommands.ShakeIntake;
@@ -204,10 +205,14 @@ public class RobotContainer {
     NamedCommands.registerCommand("IntakeUp", new RetractIntake(intakeSubsystem).withTimeout(1));
 
     NamedCommands.registerCommand(
-        "shoot",
-        Commands.sequence(
-            new FeedTurret(spindexerSubsystem),
-            new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem)));
+        "IntakeShake", new PeriodicShakeIntake(intakeSubsystem).repeatedly());
+
+    NamedCommands.registerCommand(
+        "IntakeShakeTimeout",
+        new PeriodicShakeIntake(intakeSubsystem).repeatedly().withTimeout(4.8));
+
+    NamedCommands.registerCommand(
+        "SpeedUpShooter", new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
 
     NamedCommands.registerCommand(
         "StaticShoot",
@@ -233,7 +238,7 @@ public class RobotContainer {
             .withTimeout(4));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
-    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(3));
+    NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(4));
 
     NamedCommands.registerCommand(
         "ShootFromLeftTrench",
@@ -444,7 +449,16 @@ public class RobotContainer {
                 new TargetingParameters(
                     Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)));
 
-    operatorController.start().whileTrue(new SetHoodAngle(hoodSubsystem));
+    operatorController
+        .button(9)
+        .onTrue(
+            new InstantCommand(
+                () -> {
+                  Constants.shootOnTheMove = !Constants.shootOnTheMove;
+                  SmartDashboard.putBoolean("ShootOnTheMoveEnabled", Constants.shootOnTheMove);
+                }));
+
+    operatorController.start().whileTrue(new BackdriveShooter(shooterSubsystem));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));

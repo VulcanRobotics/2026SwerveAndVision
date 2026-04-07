@@ -120,7 +120,7 @@
     "rotation": 180.0
   },
   "reversed": false,
-  "folder": "back from mid",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0.5,
     "rotation": 90.0
