@@ -8,36 +8,36 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.969044487847222,
-        "y": 0.21351453993055536
+        "x": 7.603265769675925,
+        "y": 0.05913295717592648
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 5.299745587384259,
-        "y": 0.6424105902777786
+        "x": 5.282227575231482,
+        "y": 0.65
       },
       "prevControl": {
-        "x": 7.403260036934045,
-        "y": 0.76941452486805
+        "x": 8.332606052635034,
+        "y": 0.7856051397464907
       },
       "nextControl": {
-        "x": 3.1035642361111115,
-        "y": 0.5098117042824072
+        "x": 3.933559579112071,
+        "y": 0.5900447146345383
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.18,
-        "y": 1.793
+        "x": 3.58,
+        "y": 0.65
       },
       "prevControl": {
-        "x": 1.7822689525462967,
-        "y": 0.31079246238425884
+        "x": 3.829214034378131,
+        "y": 0.6301917928884126
       },
       "nextControl": null,
       "isLocked": false,
@@ -46,27 +46,15 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 1.1,
+      "waypointRelativePos": 0.578782894736842,
       "rotationDegrees": 0.0
     }
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [
-    {
-      "name": "EnableVision",
-      "waypointRelativePos": 1.3539012738853502,
-      "endWaypointRelativePos": null,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "EnableVision"
-        }
-      }
-    }
-  ],
+  "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.5,
+    "maxVelocity": 3.0,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -75,7 +63,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -29.999999999999996
+    "rotation": 0.0
   },
   "reversed": false,
   "folder": "DoubleSweep",
