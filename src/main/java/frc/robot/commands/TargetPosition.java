@@ -126,6 +126,8 @@ public class TargetPosition extends Command {
 
     double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);
 
+    // double distanceToUse = Constants.shootOnTheMove ? effectiveDistance : distance;
+
     double shooterVelocity =
         targetingParams.dataMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();
 
