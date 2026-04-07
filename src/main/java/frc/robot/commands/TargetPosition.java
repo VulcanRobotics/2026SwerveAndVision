@@ -118,7 +118,7 @@ public class TargetPosition extends Command {
     double horizontalSpeed = distance / params.time();
 
     Translation2d targetVelocity = targetDirection.times(horizontalSpeed);
-    
+
     // Subtract robot/turret velocity from stationary shooting velocity
     Translation2d shotVelocity = targetVelocity.minus(turretVelocity);
 

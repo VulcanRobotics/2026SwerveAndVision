@@ -196,7 +196,7 @@ public class RobotContainer {
         turretSubsystem = new TurretSubsystem(new TurretIOSim());
         break;
     }
-    NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(4));
+    NamedCommands.registerCommand("IntakeCycle", new RunIntake(intakeSubsystem).withTimeout(3.5));
 
     NamedCommands.registerCommand(
         "FastIntakeCycle", new RunIntake(intakeSubsystem).withTimeout(2.5));
