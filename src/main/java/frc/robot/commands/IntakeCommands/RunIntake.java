@@ -1,12 +1,17 @@
 package frc.robot.commands.IntakeCommands;
 
+import static edu.wpi.first.units.Units.RPM;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.intake.IntakeSubsystem;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class RunIntake extends Command {
 
   IntakeSubsystem intakeSubsystem;
+  public LoggedNetworkNumber IntakeTargetVelocity =
+      new LoggedNetworkNumber("/Tuning/SetIntakeVelocity", 4000);
 
   public RunIntake(IntakeSubsystem intake) {
 
@@ -22,11 +27,11 @@ public class RunIntake extends Command {
 
   @Override
   public void execute() {
-    intakeSubsystem.SetIntakeMotorSpeed(Constants.Intake.kIntakeMotorSpeed);
+    intakeSubsystem.SetIntakeMotorVelocity(RPM.of(IntakeTargetVelocity.get()));
   }
 
   @Override
   public void end(boolean interrupted) {
-    intakeSubsystem.SetIntakeMotorSpeed(0);
+    intakeSubsystem.SetIntakeMotorVelocity(RPM.of(0));
   }
 }

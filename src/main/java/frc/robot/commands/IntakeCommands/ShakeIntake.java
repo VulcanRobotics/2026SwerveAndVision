@@ -1,5 +1,7 @@
 package frc.robot.commands.IntakeCommands;
 
+import static edu.wpi.first.units.Units.RPM;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.subsystems.intake.IntakeSubsystem;
@@ -21,7 +23,7 @@ public class ShakeIntake extends Command {
 
   @Override
   public void execute() {
-    intakeSubsystem.SetIntakeMotorSpeed(Constants.Intake.kIntakeMotorSpeed);
+    intakeSubsystem.SetIntakeMotorVelocity(RPM.of(Constants.Intake.kIntakeMotorSpeed));
   }
 
   @Override

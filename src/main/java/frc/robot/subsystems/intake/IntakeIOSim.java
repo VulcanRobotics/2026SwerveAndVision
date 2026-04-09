@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake;
 
+import edu.wpi.first.units.measure.AngularVelocity;
 import frc.robot.Constants;
 import org.ironmaple.simulation.IntakeSimulation;
 import org.ironmaple.simulation.IntakeSimulation.IntakeSide;
@@ -28,13 +29,13 @@ public class IntakeIOSim implements IntakeIO {
   }
 
   @Override
-  public void SetIntakeMotorSpeed(double speed) {
-    intakeMotorSpeed = speed;
+  public void SetIntakeMotorVelocity(AngularVelocity velocity) {
+    // intakeMotorSpeed = velocity.getValueAsDouble();
   }
 
   @Override
   public void updateInputs(IntakeIOInputs inputs) {
-    inputs.intakeMotorSpeed = intakeMotorSpeed;
+    // inputs.intakeMotorSpeed = intakeMotorSpeed;
     inputs.deployMotorTargetPostion = deployMotorPostion;
 
     inputs.numFuel = intakeSimulation.getGamePiecesAmount();

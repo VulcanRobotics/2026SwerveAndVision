@@ -276,13 +276,20 @@ public final class Constants {
     public static final double kDeployKS = 0;
     public static final double kDeployKV = 0;
     public static final double kDeployKA = 0;
+
+    public static final double kIntakeKP = 0;
+    public static final double kIntakeKI = 0;
+    public static final double kIntakeKD = 0;
+    public static final double kIntakeKS = 0;
+    public static final double kIntakeKV = 0.105;
+    public static final double kIntakeKA = 0;
     public static double kDeployEncoderZeroPosition = 0.35; // -0.0075; - dev
     public static double kDeployEncoderToMotorEncoder =
         (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = -7;
-    public static double kIntakeMotorSpeed = 1;
+    public static double kIntakeMotorSpeed = 3000;
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
