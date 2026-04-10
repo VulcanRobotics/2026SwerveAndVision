@@ -24,6 +24,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.HoodCommands.SetHoodAngle;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.PeriodicShakeIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
@@ -458,7 +459,9 @@ public class RobotContainer {
                   SmartDashboard.putBoolean("ShootOnTheMoveEnabled", Constants.shootOnTheMove);
                 }));
 
-    operatorController.start().whileTrue(new BackdriveShooter(shooterSubsystem));
+    operatorController
+        .start()
+        .whileTrue(new SetHoodAngle(hoodSubsystem)); // new BackdriveShooter(shooterSubsystem));
 
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
