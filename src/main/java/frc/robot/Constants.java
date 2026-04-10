@@ -188,16 +188,14 @@ public final class Constants {
 
     public static final int turretGearTeeth = 90;
 
-    public static final double turretRotationOffset = 180.0;
+    public static final double turretRotationOffset = 90.0;
 
     public static final double turretEncoderDeadband = 0.005; // 0.005
 
-    // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
-    // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
     public static final double turretMotorGearRatio = 36.0;
 
-    public static final double turretEncoder1ZeroPosition = -0.367 + 0.5;
-    public static final double turretEncoder2ZeroPosition = 0.145 + 0.5;
+    public static final double turretEncoder1ZeroPosition = -0.149 + 0.5; // -0.367 + 0.5;
+    public static final double turretEncoder2ZeroPosition = -0.393 + 0.5; // 0.145 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
     public static final Angle maxTurretAngle = Degrees.of(360);
