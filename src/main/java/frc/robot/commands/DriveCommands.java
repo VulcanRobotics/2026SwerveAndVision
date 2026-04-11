@@ -22,11 +22,13 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.Constants;
 import frc.robot.subsystems.drive.Drive;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
@@ -64,7 +66,8 @@ public class DriveCommands {
       Drive drive,
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
-      DoubleSupplier omegaSupplier) {
+      DoubleSupplier omegaSupplier,
+      BooleanSupplier shootingSupplier) {
     return Commands.run(
         () -> {
           // Get linear velocity
@@ -76,6 +79,19 @@ public class DriveCommands {
 
           // Square rotation value for more precise control
           omega = Math.copySign(omega * omega, omega);
+
+          if (shootingSupplier.getAsBoolean()) { // if we are shooting clamp input percentage
+            if (linearVelocity.getNorm() > Constants.maxDrivingInputWhileShooting) {
+              linearVelocity =
+                  (linearVelocity
+                      .div(linearVelocity.getNorm())
+                      .times(Constants.maxDrivingInputWhileShooting));
+            }
+
+            if (Math.abs(omega) > Constants.maxSteeringInputWhileShooting) {
+              omega = Math.copySign(Constants.maxSteeringInputWhileShooting, omega);
+            }
+          }
 
           // Convert to field relative speeds & send command
           ChassisSpeeds speeds =
