@@ -210,7 +210,7 @@ public final class Constants {
     public static final AngularAcceleration turretMaxAcceleration =
         DegreesPerSecondPerSecond.of(360.0 * 6);
 
-    public static final double targetingLatencyCompensation = 0.01;
+    public static final double targetingLatencyCompensation = 0.02;
   }
 
   public final class Shooter {
