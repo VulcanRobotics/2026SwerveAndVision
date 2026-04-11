@@ -69,6 +69,8 @@ public final class Constants {
     Right
   }
 
+  public static boolean shootOnTheMove = true;
+
   public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 3.5);
   public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
 
@@ -122,7 +124,7 @@ public final class Constants {
     shootingMap.put(new InterpolatingDouble(2.5100), new ShotParams(2250, 20, 1.019));
     shootingMap.put(new InterpolatingDouble(2.7570), new ShotParams(2300, 21, 1.10));
     shootingMap.put(new InterpolatingDouble(3.0300), new ShotParams(2350, 22, 1.1167));
-    shootingMap.put(new InterpolatingDouble(2.2720), new ShotParams(2400, 23, 1.12)); // under
+    shootingMap.put(new InterpolatingDouble(3.2720), new ShotParams(2400, 23, 1.12)); // under
     shootingMap.put(new InterpolatingDouble(3.5040), new ShotParams(2475, 24, 1.23)); // under
     shootingMap.put(new InterpolatingDouble(3.7570), new ShotParams(2575, 25, 1.25));
     shootingMap.put(new InterpolatingDouble(4.0000), new ShotParams(2660, 26, 1.3708));
@@ -186,16 +188,14 @@ public final class Constants {
 
     public static final int turretGearTeeth = 90;
 
-    public static final double turretRotationOffset = 180.0;
+    public static final double turretRotationOffset = 90.0;
 
     public static final double turretEncoderDeadband = 0.005; // 0.005
 
-    // public static final double turretEncoder1ZeroPosition = -0.276 + 0.5;
-    // public static final double turretEncoder2ZeroPosition = 0.463 + 0.5;
     public static final double turretMotorGearRatio = 36.0;
 
-    public static final double turretEncoder1ZeroPosition = -0.367 + 0.5;
-    public static final double turretEncoder2ZeroPosition = 0.145 + 0.5;
+    public static final double turretEncoder1ZeroPosition = -0.149 + 0.5; // -0.367 + 0.5;
+    public static final double turretEncoder2ZeroPosition = -0.393 + 0.5; // 0.145 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
     public static final Angle maxTurretAngle = Degrees.of(360);
