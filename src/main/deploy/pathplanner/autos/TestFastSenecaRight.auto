@@ -36,7 +36,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Event Marker Full Fast Middle to shoot pos Right Short Finish"
+                  "pathName": "Event Marker Middle to shoot pos Right Short Finish"
                 }
               }
             ]
@@ -56,12 +56,6 @@
                 "type": "sequential",
                 "data": {
                   "commands": [
-                    {
-                      "type": "wait",
-                      "data": {
-                        "waitTime": 0.8
-                      }
-                    },
                     {
                       "type": "named",
                       "data": {
@@ -87,7 +81,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Full Fast middle to right short 2"
+                  "pathName": " Fast middle to right short 2"
                 }
               },
               {
@@ -97,7 +91,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 2.8
+                        "waitTime": 1.8
                       }
                     },
                     {
@@ -122,7 +116,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 3.0
+                        "waitTime": 2.3
                       }
                     },
                     {
