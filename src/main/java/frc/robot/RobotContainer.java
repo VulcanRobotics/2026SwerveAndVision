@@ -223,8 +223,7 @@ public class RobotContainer {
             kickerSubsystem,
             hoodSubsystem,
             drive,
-            new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)
-                .WithKickerDelayBypassValue(true)));
+            new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
 
     NamedCommands.registerCommand(
         "FastStaticShoot",
@@ -234,9 +233,8 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
-                new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)
-                    .WithKickerDelayBypassValue(true))
-            .withTimeout(4));
+                new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap))
+            .withTimeout(5));
 
     NamedCommands.registerCommand("Index", new FeedTurret(spindexerSubsystem));
     NamedCommands.registerCommand("Index2", new FeedTurret(spindexerSubsystem).withTimeout(4));
