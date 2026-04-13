@@ -38,7 +38,7 @@ public class IntakeIOReal implements IntakeIO {
     deployMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
     deployMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
     deployMotorConfig.MotionMagic.MotionMagicJerk = 1600;
-    // deploymotorConfig.MotorOutput.NeutralMode.Brake;
+    deployMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     deployMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     deployMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
 
