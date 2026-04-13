@@ -21,6 +21,10 @@ public class IntakeSubsystem extends SubsystemBase {
     io.SetIntakeMotorVelocity(velocity);
   }
 
+  public void StopIntakeMotors() {
+    io.StopIntakeMotors();
+  }
+
   public void ApplyPID() {
     io.ApplyPID();
   }

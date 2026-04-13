@@ -55,5 +55,7 @@ public interface IntakeIO {
 
   public default void SetIntakeMotorVelocity(AngularVelocity velocity) {}
 
+  public default void StopIntakeMotors() {}
+
   public default void updateInputs(IntakeIOInputs inputs) {}
 }

@@ -133,6 +133,12 @@ public class IntakeIOReal implements IntakeIO {
   }
 
   @Override
+  public void StopIntakeMotors() {
+    intakeMotor.set(0);
+    followerMotor.set(0);
+  }
+
+  @Override
   public void updateInputs(IntakeIOInputs inputs) {
     SmartDashboard.putNumber(
         "Intake Deploy Motor Actual Position:", deployMotor.getPosition().getValueAsDouble());
@@ -143,7 +149,11 @@ public class IntakeIOReal implements IntakeIO {
     inputs.deployMotorTargetPostion = deployMotorTargetPostion;
     inputs.deployMotorActualPosition = deployMotor.getPosition().getValueAsDouble();
 
-    inputs.intakeMotorStatorCurrent = intakeMotor.getStatorCurrent().getValue().in(Amps) + followerMotor.getStatorCurrent().getValue().in(Amps);
-    inputs.intakeMotorSupplyCurrent = intakeMotor.getSupplyCurrent().getValue().in(Amps) + followerMotor.getSupplyCurrent().getValue().in(Amps);
+    inputs.intakeMotorStatorCurrent =
+        intakeMotor.getStatorCurrent().getValue().in(Amps)
+            + followerMotor.getStatorCurrent().getValue().in(Amps);
+    inputs.intakeMotorSupplyCurrent =
+        intakeMotor.getSupplyCurrent().getValue().in(Amps)
+            + followerMotor.getSupplyCurrent().getValue().in(Amps);
   }
 }
