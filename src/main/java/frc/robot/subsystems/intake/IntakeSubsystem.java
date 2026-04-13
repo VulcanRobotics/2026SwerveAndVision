@@ -1,5 +1,6 @@
 package frc.robot.subsystems.intake;
 
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.BatteryLogger;
 import org.littletonrobotics.junction.Logger;
@@ -16,8 +17,8 @@ public class IntakeSubsystem extends SubsystemBase {
     io = newIo;
   }
 
-  public void SetIntakeMotorSpeed(double speed) {
-    io.SetIntakeMotorSpeed(speed);
+  public void SetIntakeMotorVelocity(AngularVelocity velocity) {
+    io.SetIntakeMotorVelocity(velocity);
   }
 
   public void ApplyPID() {

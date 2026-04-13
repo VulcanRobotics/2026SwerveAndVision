@@ -1,39 +1,65 @@
 package frc.robot.subsystems.intake;
 
 import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.RPM;
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
+import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class IntakeIOReal implements IntakeIO {
   TalonFX deployMotor = new TalonFX(10);
+
   TalonFX intakeMotor = new TalonFX(11);
+  TalonFX followerMotor = new TalonFX(17);
+
   CANcoder deployEncoder = new CANcoder(9);
 
   TalonFXConfiguration deployMotorConfig = new TalonFXConfiguration();
   TalonFXConfiguration intakeMotorConfig = new TalonFXConfiguration();
-
-  double intakeMotorSpeed = 0.0;
+  AngularVelocity intakeMotorVelocity = RPM.of(0);
+  AngularVelocity intakeMotorTargetVelocity = RPM.of(0);
   double deployMotorPostion = 0.0;
   double deployMotorTargetPostion = 0.0;
 
+  Follower followerControl = new Follower(11, MotorAlignmentValue.Opposed);
+
   public IntakeIOReal() {
 
-    var slot0Configs = deployMotorConfig.Slot0;
-    slot0Configs.kS = deployKS.get();
-    slot0Configs.kV = deployKV.get();
-    slot0Configs.kA = deployKA.get();
-    slot0Configs.kP = deployKP.get();
-    slot0Configs.kI = deployKI.get();
-    slot0Configs.kD = deployKD.get();
+    var deploySlot0 = deployMotorConfig.Slot0;
+    deploySlot0.kS = deployKS.get();
+    deploySlot0.kV = deployKV.get();
+    deploySlot0.kA = deployKA.get();
+    deploySlot0.kP = deployKP.get();
+    deploySlot0.kI = deployKI.get();
+    deploySlot0.kD = deployKD.get();
+
+    var intakeSlot0 = intakeMotorConfig.Slot0;
+    intakeSlot0.kS = intakeKS.get();
+    intakeSlot0.kV = intakeKV.get();
+    intakeSlot0.kA = intakeKA.get();
+    intakeSlot0.kP = intakeKP.get();
+    intakeSlot0.kI = intakeKI.get();
+    intakeSlot0.kD = intakeKD.get();
+
+    intakeMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
+    intakeMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
+    intakeMotorConfig.MotionMagic.MotionMagicJerk = 1600;
+
+    intakeMotorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+    intakeMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+    intakeMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
 
     deployMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
     deployMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
@@ -42,14 +68,7 @@ public class IntakeIOReal implements IntakeIO {
     deployMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     deployMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
 
-    deployMotor.setNeutralMode(NeutralModeValue.Coast);
-
     deployMotor.getConfigurator().apply(deployMotorConfig);
-
-    intakeMotorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-
-    intakeMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
-    intakeMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
 
     intakeMotor.getConfigurator().apply(intakeMotorConfig);
 
@@ -67,13 +86,11 @@ public class IntakeIOReal implements IntakeIO {
         deployEncoder.getPosition().getValueAsDouble()
             - Constants.Intake.kDeployEncoderZeroPosition;
 
-    SmartDashboard.putNumber("INTAKE OFFSET", offset);
     deployMotor.setPosition(offset * Constants.Intake.kDeployEncoderToMotorEncoder);
   }
 
   @Override
   public boolean SetDeployMotorPosition(double position) {
-    // System.out.println(position);
     double actualpos = deployMotor.getPosition().getValueAsDouble();
 
     if (Math.abs(actualpos - position) <= Constants.Intake.kDeployMotorAccuracy) {
@@ -96,12 +113,23 @@ public class IntakeIOReal implements IntakeIO {
     slot0Configs.kD = deployKD.get();
 
     deployMotor.getConfigurator().apply(deployMotorConfig);
+
+    var intakeSlot0 = intakeMotorConfig.Slot0;
+    intakeSlot0.kS = intakeKS.get();
+    intakeSlot0.kV = intakeKV.get();
+    intakeSlot0.kA = intakeKA.get();
+    intakeSlot0.kP = intakeKP.get();
+    intakeSlot0.kI = intakeKI.get();
+    intakeSlot0.kD = intakeKD.get();
+
+    intakeMotor.getConfigurator().apply(intakeMotorConfig);
   }
 
   @Override
-  public void SetIntakeMotorSpeed(double speed) {
-    intakeMotor.set(speed);
-    intakeMotorSpeed = speed;
+  public void SetIntakeMotorVelocity(AngularVelocity velocity) {
+    intakeMotor.setControl(new VelocityVoltage(velocity));
+    followerMotor.setControl(followerControl);
+    intakeMotorTargetVelocity = velocity;
   }
 
   @Override
@@ -110,11 +138,12 @@ public class IntakeIOReal implements IntakeIO {
         "Intake Deploy Motor Actual Position:", deployMotor.getPosition().getValueAsDouble());
     SmartDashboard.putNumber(
         "Intake Deploy Encoder Actual Position:", deployEncoder.getPosition().getValueAsDouble());
-    inputs.intakeMotorSpeed = intakeMotorSpeed;
+    inputs.intakeMotorVelocity = intakeMotor.getVelocity().getValue();
+    inputs.intakeMotorTargetVelocity = intakeMotorTargetVelocity;
     inputs.deployMotorTargetPostion = deployMotorTargetPostion;
     inputs.deployMotorActualPosition = deployMotor.getPosition().getValueAsDouble();
 
-    inputs.intakeMotorStatorCurrent = intakeMotor.getStatorCurrent().getValue().in(Amps);
-    inputs.intakeMotorSupplyCurrent = intakeMotor.getSupplyCurrent().getValue().in(Amps);
+    inputs.intakeMotorStatorCurrent = intakeMotor.getStatorCurrent().getValue().in(Amps) + followerMotor.getStatorCurrent().getValue().in(Amps);
+    inputs.intakeMotorSupplyCurrent = intakeMotor.getSupplyCurrent().getValue().in(Amps) + followerMotor.getSupplyCurrent().getValue().in(Amps);
   }
 }
