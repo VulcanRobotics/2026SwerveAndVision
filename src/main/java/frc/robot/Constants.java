@@ -71,6 +71,9 @@ public final class Constants {
 
   public static boolean shootOnTheMove = true;
 
+  public static final double maxDrivingInputWhileShooting = 0.2;
+  public static final double maxSteeringInputWhileShooting = 0.2;
+
   public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 3.5);
   public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
 
@@ -207,7 +210,7 @@ public final class Constants {
     public static final AngularAcceleration turretMaxAcceleration =
         DegreesPerSecondPerSecond.of(360.0 * 6);
 
-    public static final double targetingLatencyCompensation = 0.01;
+    public static final double targetingLatencyCompensation = 0.02;
   }
 
   public final class Shooter {

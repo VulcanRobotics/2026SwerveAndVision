@@ -17,11 +17,11 @@
     {
       "anchor": {
         "x": 6.5,
-        "y": 3.3
+        "y": 3.8
       },
       "prevControl": {
         "x": 6.370771918402778,
-        "y": 0.04784794560185235
+        "y": 0.5478479456018523
       },
       "nextControl": null,
       "isLocked": false,
@@ -38,7 +38,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 3.5,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,

@@ -8,8 +8,8 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.042653645833335,
-        "y": 7.488672815393519
+        "x": 7.2686520543981485,
+        "y": 7.475681929976852
       },
       "isLocked": false,
       "linkedName": null
@@ -17,11 +17,11 @@
     {
       "anchor": {
         "x": 6.5,
-        "y": 4.75
+        "y": 4.25
       },
       "prevControl": {
-        "x": 6.280785311353474,
-        "y": 7.455091682240544
+        "x": 6.485984013310185,
+        "y": 7.09284447337963
       },
       "nextControl": null,
       "isLocked": false,
@@ -30,8 +30,12 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.18802425986842108,
+      "waypointRelativePos": 0.1272512335526316,
       "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 0.8027138157894738,
+      "rotationDegrees": -90.0
     }
   ],
   "constraintZones": [],
