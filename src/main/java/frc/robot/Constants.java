@@ -121,14 +121,10 @@ public final class Constants {
       new InterpolatingTreeMap<>();
 
   static { // fake time data
-    shootingMap.put(new InterpolatingDouble(1.7200), new ShotParams(2050, 17.9, 1.054));
-    shootingMap.put(new InterpolatingDouble(2.05), new ShotParams(2150, 17.9, 1.177));
-    shootingMap.put(new InterpolatingDouble(2.25), new ShotParams(2200, 17.9, 1.192));
-    shootingMap.put(new InterpolatingDouble(2.5), new ShotParams(2300, 19, 1.252));
-    shootingMap.put(new InterpolatingDouble(2.75), new ShotParams(2320, 21, 1.275));
-    shootingMap.put(new InterpolatingDouble(3.0), new ShotParams(2375, 23, 1.308));
-    shootingMap.put(new InterpolatingDouble(3.26), new ShotParams(2400, 24, 1.315));
-    shootingMap.put(new InterpolatingDouble(3.5), new ShotParams(2450, 25, 1.320));
+    shootingMap.put(new InterpolatingDouble(2.0), new ShotParams(2000, 17.9, 0.847));
+    shootingMap.put(new InterpolatingDouble(2.5), new ShotParams(2125, 19, 0.991));
+    shootingMap.put(new InterpolatingDouble(3.0), new ShotParams(2250, 23, 1.031));
+    shootingMap.put(new InterpolatingDouble(3.5), new ShotParams(2450, 25, 1.156));
     shootingMap.put(new InterpolatingDouble(3.75), new ShotParams(2575, 26, 1.27712)); //
     shootingMap.put(new InterpolatingDouble(4.0), new ShotParams(2625, 27.5, 1.342));
     shootingMap.put(new InterpolatingDouble(4.25), new ShotParams(2675, 29, 1.34384));
