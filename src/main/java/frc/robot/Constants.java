@@ -125,7 +125,7 @@ public final class Constants {
     shootingMap.put(new InterpolatingDouble(2.5), new ShotParams(2125, 19, 0.991));
     shootingMap.put(new InterpolatingDouble(3.0), new ShotParams(2250, 23, 1.031));
     shootingMap.put(new InterpolatingDouble(3.5), new ShotParams(2450, 25, 1.156));
-    shootingMap.put(new InterpolatingDouble(4.0), new ShotParams(2625, 27.5, 1.342));
+    shootingMap.put(new InterpolatingDouble(4.0), new ShotParams(2625, 27.5, 1.27));
     shootingMap.put(new InterpolatingDouble(4.5), new ShotParams(2725, 30, 1.378818182));
     shootingMap.put(new InterpolatingDouble(5.0), new ShotParams(2900, 32, 1.4637));
     shootingMap.put(new InterpolatingDouble(5.75), new ShotParams(3150, 32, 1.475565217));
