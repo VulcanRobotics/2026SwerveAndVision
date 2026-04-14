@@ -24,6 +24,6 @@ public class EjectIntake extends Command {
 
   @Override
   public void end(boolean interrupted) {
-    intakeSubsystem.SetIntakeMotorVelocity(RPM.of(0));
+    intakeSubsystem.StopIntakeMotors();
   }
 }
