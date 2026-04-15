@@ -3,7 +3,6 @@ package frc.robot.commands;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RPM;
 
-import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -18,7 +17,6 @@ import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.util.TargetingParameters;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
-import java.util.Map;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
@@ -87,48 +85,23 @@ public class TargetPosition extends Command {
     Rotation2d robotRotation = driveSubsystem.getPose().getRotation();
 
     // Projected future field-relative rotation of the robot
-    Rotation2d futureRobotRotation =
-        robotRotation.plus(
-            Rotation2d.fromRadians(
-                chassisSpeeds.omegaRadiansPerSecond * latencyCompenstation.get()));
+    /*Rotation2d futureRobotRotation =
+    robotRotation.plus(
+        Rotation2d.fromRadians(
+            chassisSpeeds.omegaRadiansPerSecond * latencyCompenstation.get()));*/
 
     // Field-relative velocity at the turret
     Translation2d turretVelocity =
         new Translation2d(chassisSpeeds.vxMetersPerSecond, chassisSpeeds.vyMetersPerSecond)
-            .plus(turretTangentialVel.rotateBy(robotRotation)); // robot
-    // relative
+            ;//.plus(turretTangentialVel.rotateBy(robotRotation)); // robot
 
-    // Projected future field-relative position of the robot with rotation projection
-    Translation2d futureRobotPosition =
+    Translation2d turretPosition =
         driveSubsystem
             .getPose()
             .getTranslation()
-            .plus(turretVelocity.times(latencyCompenstation.getAsDouble()));
+            .plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
 
-    // Add compensation for turret position to account for when robot is rotating
-    Translation2d futureTurretPosition =
-        futureRobotPosition.plus(Constants.Turret.turretOffset.rotateBy(futureRobotRotation));
-
-    // Compute distance and direction from target hub to projected turret position
-    Translation2d toTarget = targetingParams.targetPosition.minus(futureTurretPosition);
-    double distance = toTarget.getNorm();
-    Translation2d targetDirection = toTarget.div(distance);
-
-    ShotParams params = targetingParams.dataMap.getInterpolated(new InterpolatingDouble(distance));
-    double horizontalSpeed = distance / params.time();
-
-    Translation2d targetVelocity = targetDirection.times(horizontalSpeed);
-
-    // Subtract robot/turret velocity from stationary shooting velocity
-    Translation2d shotVelocity = targetVelocity.minus(turretVelocity);
-
-    double requiredSpeed = shotVelocity.getNorm();
-
-    double effectiveDistance = VelocityToEffectiveDistance(requiredSpeed);
-
-    // double distanceToUse = Constants.shootOnTheMove ? effectiveDistance : distance;
-
-    double shooterVelocity =
+    /*double shooterVelocity =
         targetingParams.dataMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).rpm();
 
     // Compute turretAngle, from absolute angle, now relative to robotRotation
@@ -138,20 +111,29 @@ public class TargetPosition extends Command {
                 + 360)
             % 360;
 
-    Logger.recordOutput("Future Pose", new Pose2d(futureRobotPosition, futureRobotRotation));
+    Logger.recordOutput("Future Pose", new Pose2d(futureRobotPosition, futureRobotRotation));*/
 
-    Angle hoodAngle =
-        Degrees.of(
-            targetingParams
-                .dataMap
-                .getInterpolated(new InterpolatingDouble(effectiveDistance))
-                .hoodAngle());
+    ShotParams shotParams = GetShotParamsIteratively(turretPosition, turretVelocity);
+
+    Translation2d futurePosition = turretPosition.plus(turretVelocity.times(shotParams.time()));
+
+    Angle shotAngle = targetingParams.targetPosition.minus(futurePosition).getAngle().getMeasure();
+
+    // Compute turretAngle, from absolute angle, now relative to robotRotation
+
+    double turretAngle =
+        (shotAngle.minus(robotRotation.getMeasure()).in(Degrees)
+                + Constants.Turret.turretRotationOffset
+                + 360)
+            % 360;
+
+    Angle hoodAngle = Degrees.of(shotParams.hoodAngle());
 
     if (hoodSubsystem.SetHoodAngle(hoodAngle)) {
       hoodAtAngle = true;
     }
 
-    if (shooterSubsystem.SetShooterVelocity(RPM.of(shooterVelocity))) {
+    if (shooterSubsystem.SetShooterVelocity(RPM.of(shotParams.rpm()))) {
       shooterUpToSpeed = true;
     }
 
@@ -163,12 +145,12 @@ public class TargetPosition extends Command {
       kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
     }
 
-    Logger.recordOutput("distance", distance);
+    /*Logger.recordOutput("distance", distance);
     Logger.recordOutput("Dynamic Effective distance", effectiveDistance);
     Logger.recordOutput("Required Vel", requiredSpeed);
 
     Logger.recordOutput("Robot vel X", turretVelocity.getX());
-    Logger.recordOutput("Robot vel Y", turretVelocity.getY());
+    Logger.recordOutput("Robot vel Y", turretVelocity.getY());*/
   }
 
   @Override
@@ -180,28 +162,36 @@ public class TargetPosition extends Command {
     hoodSubsystem.SetHoodAngle(Constants.Hood.minAngle);
   }
 
-  public double VelocityToEffectiveDistance(double velocity) {
-    double lowerVel = -1;
-    double lowerDist = -1;
+  private ShotParams GetShotParamsIteratively(
+      Translation2d currentPosition, Translation2d velocity) {
 
-    for (Map.Entry<InterpolatingDouble, ShotParams> entry : targetingParams.dataMap.entrySet()) {
-      double distance = entry.getKey().value;
-      double vel = distance / entry.getValue().time();
+    double initialDistance = targetingParams.targetPosition.minus(currentPosition).getNorm();
 
-      if (vel >= velocity) {
-        if (lowerVel == -1) {
-          return distance;
-        }
+    double tof =
+        Constants.shootingMap.getInterpolated(new InterpolatingDouble(initialDistance)).time();
+    double lastTof = 0;
 
-        double t = (velocity - lowerVel) / (vel - lowerVel);
+    double effectiveDistance = initialDistance;
 
-        return (distance - lowerDist) * t + lowerDist;
+    for (int i = 0; i < Constants.maxShotInterations; ) {
+
+      Translation2d futurePosition = currentPosition.plus(velocity.times(tof));
+
+      effectiveDistance = targetingParams.targetPosition.getDistance(futurePosition);
+
+      lastTof = tof;
+      tof =
+          Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).time();
+
+      if (Math.abs(tof - lastTof) < Constants.tofTolerance) {
+        Logger.recordOutput("Shooting Iteration Count", i);
+
+        break;
       }
-
-      lowerDist = distance;
-      lowerVel = vel;
     }
 
-    return targetingParams.dataMap.lastKey().value; // returns max value if out of range
+    Logger.recordOutput("Dynamic Effective distance", effectiveDistance);
+
+    return Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
   }
 }

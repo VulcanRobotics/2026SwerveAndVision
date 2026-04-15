@@ -74,6 +74,9 @@ public final class Constants {
   public static final double maxDrivingInputWhileShooting = 0.2;
   public static final double maxSteeringInputWhileShooting = 0.2;
 
+  public static final int maxShotInterations = 20;
+  public static final double tofTolerance = 0.005;
+
   public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 3.5);
   public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
 
