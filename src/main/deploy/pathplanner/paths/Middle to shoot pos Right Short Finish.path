@@ -62,7 +62,7 @@
     "rotation": 119.99999999999999
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Finishes",
   "idealStartingState": {
     "velocity": 1.5,
     "rotation": 180.0
