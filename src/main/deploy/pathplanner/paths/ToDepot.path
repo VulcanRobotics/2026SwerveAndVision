@@ -48,7 +48,7 @@
   "eventMarkers": [
     {
       "name": "IntakeCycle",
-      "waypointRelativePos": 0.5941133720930232,
+      "waypointRelativePos": 0.0,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
