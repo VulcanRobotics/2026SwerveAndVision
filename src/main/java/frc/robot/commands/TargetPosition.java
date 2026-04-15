@@ -73,24 +73,42 @@ public class TargetPosition extends Command {
     chassisSpeeds =
         ChassisSpeeds.fromRobotRelativeSpeeds(chassisSpeeds, driveSubsystem.getRotation());
 
-    double rotVelocity = chassisSpeeds.omegaRadiansPerSecond;
+    double angularVelocity = chassisSpeeds.omegaRadiansPerSecond;
+
+    Pose2d robotPose = driveSubsystem.getPose();
+
+    Translation2d chasisVelocity =
+        new Translation2d(chassisSpeeds.vxMetersPerSecond, chassisSpeeds.vyMetersPerSecond);
+
+    Pose2d compensatedRobotPose =
+        GetFutureRobotPose(
+            robotPose,
+            chasisVelocity,
+            angularVelocity,
+            Constants.Turret.targetingLatencyCompensation);
+
+    TargetingSolution solution =
+        GetShotParamsIteratively(compensatedRobotPose, chasisVelocity, angularVelocity);
+
+    Translation2d totalRequiredVel =
+        targetingParams
+            .targetPosition
+            .minus(solution.futureTurretPosition)
+            .div(solution.shotParams.time());
 
     // Robot-relative additional velocity at the turret due to rotation of the robot
     Translation2d turretTangentialVel =
         new Translation2d(
                 -Constants.Turret.turretOffset.getY(), Constants.Turret.turretOffset.getX())
-            .times(rotVelocity);
-    
-    Pose2d robotPose = driveSubsystem.getPose();
+            .times(angularVelocity);
 
     // Field-relative velocity at the turret
-    Translation2d turretVelocity =
-        new Translation2d(chassisSpeeds.vxMetersPerSecond, chassisSpeeds.vyMetersPerSecond)
-            .plus(turretTangentialVel.rotateBy(robotPose.getRotation())); // robot
+    Translation2d velocityAtTurret =
+        chasisVelocity.plus(turretTangentialVel.rotateBy(robotPose.getRotation()));
 
-    TargetingSolution solution = GetShotParamsIteratively(robotPose, turretVelocity, rotVelocity);
+    Translation2d shotVel = totalRequiredVel.minus(velocityAtTurret);
 
-    Angle shotAngle = targetingParams.targetPosition.minus(solution.virtualTurretPosition).getAngle().getMeasure();
+    Angle shotAngle = shotVel.getAngle().getMeasure();
 
     // Compute turretAngle, from absolute angle, now relative to robotRotation
 
@@ -129,7 +147,7 @@ public class TargetPosition extends Command {
   }
 
   private TargetingSolution GetShotParamsIteratively(
-      Pose2d robotPose, Translation2d velocity, double angularVel) {
+      Pose2d robotPose, Translation2d chasisVelocity, double angularVel) {
 
     Translation2d turretPosition = GetTurretPosition(robotPose);
 
@@ -153,14 +171,9 @@ public class TargetPosition extends Command {
 
       numOfIterations++;
 
-      Rotation2d futureRobotRotation =
-      robotPose.getRotation().plus(
-        Rotation2d.fromRadians(
-            angularVel * tof));
+      Pose2d futureRobotPose = GetFutureRobotPose(robotPose, chasisVelocity, angularVel, tof);
 
-      Translation2d futureRobotPosition = robotPose.getTranslation().plus(velocity.times(tof));
-
-      futureTurretPosition = GetTurretPosition(new Pose2d(futureRobotPosition, futureRobotRotation));
+      futureTurretPosition = GetTurretPosition(futureRobotPose);
 
       effectiveDistance = targetingParams.targetPosition.getDistance(futureTurretPosition);
 
@@ -170,20 +183,32 @@ public class TargetPosition extends Command {
           Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).time();
     }
 
-    Logger.recordOutput("Average Shot Iteration Count", averageIterationCount.calculate(numOfIterations));
+    Logger.recordOutput(
+        "Average Shot Iteration Count", averageIterationCount.calculate(numOfIterations));
 
     Logger.recordOutput("Dynamic Effective distance", effectiveDistance);
 
-    ShotParams shotParams = Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
+    ShotParams shotParams =
+        Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
 
     return new TargetingSolution(shotParams, futureTurretPosition);
   }
 
   private Translation2d GetTurretPosition(Pose2d robotPose) {
     return robotPose
-            .getTranslation()
-            .plus(Constants.Turret.turretOffset.rotateBy(robotPose.getRotation()));
+        .getTranslation()
+        .plus(Constants.Turret.turretOffset.rotateBy(robotPose.getRotation()));
   }
 
-  public record TargetingSolution(ShotParams shotParams, Translation2d virtualTurretPosition) {}
+  private Pose2d GetFutureRobotPose(
+      Pose2d currentPose, Translation2d velocity, double angularVel, double time) {
+    Rotation2d futureRobotRotation =
+        currentPose.getRotation().plus(Rotation2d.fromRadians(angularVel * time));
+
+    Translation2d futureRobotPosition = currentPose.getTranslation().plus(velocity.times(time));
+
+    return new Pose2d(futureRobotPosition, futureRobotRotation);
+  }
+
+  public record TargetingSolution(ShotParams shotParams, Translation2d futureTurretPosition) {}
 }
