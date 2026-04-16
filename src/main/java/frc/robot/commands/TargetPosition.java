@@ -106,7 +106,7 @@ public class TargetPosition extends Command {
 
     // Field-relative velocity at the turret
     Translation2d velocityAtTurret =
-        chasisVelocity.plus(turretTangentialVel.rotateBy(robotPose.getRotation()));
+        chasisVelocity.plus(turretTangentialVel.rotateBy(robotPose.getRotation().times(-1.0)));
 
     Translation2d shotVel = totalRequiredVel.minus(velocityAtTurret);
 
@@ -139,6 +139,11 @@ public class TargetPosition extends Command {
     if (turretAtAngle && hoodAtAngle && (shooterUpToSpeed || targetingParams.bypassKickerDelay)) {
       kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
     }
+
+    Logger.recordOutput("/ShootingInfo/TurretPose", new Pose2d(GetTurretPosition(robotPose), robotPose.getRotation()));
+    Logger.recordOutput("/ShootingInfo/TotalRequiredVelocity", new Pose2d(totalRequiredVel, new Rotation2d()));
+    Logger.recordOutput("/ShootingInfo/VelocityAtTurret", new Pose2d(velocityAtTurret, new Rotation2d()));
+    Logger.recordOutput("/ShootingInfo/ShotVelocity", new Pose2d(shotVel, new Rotation2d()));
   }
 
   @Override
