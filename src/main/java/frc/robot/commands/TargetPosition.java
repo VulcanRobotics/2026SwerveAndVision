@@ -110,7 +110,12 @@ public class TargetPosition extends Command {
 
     Translation2d shotVel = totalRequiredVel.minus(velocityAtTurret);
 
-    Angle shotAngle = shotVel.getAngle().getMeasure();
+    Angle shotAngle =
+        targetingParams
+            .targetPosition
+            .minus(solution.futureTurretPosition)
+            .getAngle()
+            .getMeasure(); // shotVel.getAngle().getMeasure();
 
     // Compute turretAngle, from absolute angle, now relative to robotRotation
 
@@ -140,9 +145,13 @@ public class TargetPosition extends Command {
       kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
     }
 
-    Logger.recordOutput("/ShootingInfo/TurretPose", new Pose2d(GetTurretPosition(robotPose), robotPose.getRotation()));
-    Logger.recordOutput("/ShootingInfo/TotalRequiredVelocity", new Pose2d(totalRequiredVel, new Rotation2d()));
-    Logger.recordOutput("/ShootingInfo/VelocityAtTurret", new Pose2d(velocityAtTurret, new Rotation2d()));
+    Logger.recordOutput(
+        "/ShootingInfo/TurretPose",
+        new Pose2d(GetTurretPosition(robotPose), robotPose.getRotation()));
+    Logger.recordOutput(
+        "/ShootingInfo/TotalRequiredVelocity", new Pose2d(totalRequiredVel, new Rotation2d()));
+    Logger.recordOutput(
+        "/ShootingInfo/VelocityAtTurret", new Pose2d(velocityAtTurret, new Rotation2d()));
     Logger.recordOutput("/ShootingInfo/ShotVelocity", new Pose2d(shotVel, new Rotation2d()));
   }
 
