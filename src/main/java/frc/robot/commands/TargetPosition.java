@@ -153,6 +153,12 @@ public class TargetPosition extends Command {
     Logger.recordOutput(
         "/ShootingInfo/VelocityAtTurret", new Pose2d(velocityAtTurret, new Rotation2d()));
     Logger.recordOutput("/ShootingInfo/ShotVelocity", new Pose2d(shotVel, new Rotation2d()));
+
+    Logger.recordOutput(
+        "/ShootingInfo/ShotProjection",
+        new Pose2d(
+            robotPose.getTranslation().plus(totalRequiredVel.times(solution.shotParams.time())),
+            new Rotation2d()));
   }
 
   @Override
