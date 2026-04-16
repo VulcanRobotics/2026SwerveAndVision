@@ -45,7 +45,7 @@
     "rotation": 180.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "First part of back",
   "idealStartingState": {
     "velocity": 2.5,
     "rotation": 90.0

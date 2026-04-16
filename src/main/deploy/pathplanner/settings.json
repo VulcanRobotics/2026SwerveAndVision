@@ -3,8 +3,10 @@
   "robotLength": 0.914,
   "holonomicMode": true,
   "pathFolders": [
-    "From Start",
     "DoubleSweep",
+    "First part of back",
+    "From Start",
+    "Finishes",
     "Stay",
     "Testing"
   ],
