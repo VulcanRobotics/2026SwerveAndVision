@@ -20,6 +20,7 @@ import frc.robot.subsystems.turret.TurretSubsystem;
 import frc.robot.util.TargetingParameters;
 import frc.robot.util.interpolatingMap.InterpolatingDouble;
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public class TargetPosition extends Command {
 
@@ -36,6 +37,10 @@ public class TargetPosition extends Command {
   private final TargetingParameters targetingParams;
 
   private LinearFilter averageIterationCount = LinearFilter.movingAverage(50);
+
+  LoggedNetworkNumber latencyCompensation =
+      new LoggedNetworkNumber(
+          "/Tuning/targetingLatencyCompensation", Constants.Turret.targetingLatencyCompensation);
 
   public TargetPosition(
       TurretSubsystem turret,
@@ -82,10 +87,7 @@ public class TargetPosition extends Command {
 
     Pose2d compensatedRobotPose =
         GetFutureRobotPose(
-            robotPose,
-            chasisVelocity,
-            angularVelocity,
-            Constants.Turret.targetingLatencyCompensation);
+            robotPose, chasisVelocity, angularVelocity, latencyCompensation.getAsDouble());
 
     TargetingSolution solution =
         GetShotParamsIteratively(compensatedRobotPose, chasisVelocity, angularVelocity);
