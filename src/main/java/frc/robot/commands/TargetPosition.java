@@ -113,7 +113,9 @@ public class TargetPosition extends Command {
     // Compute turretAngle, from absolute angle, now relative to robotRotation
 
     double turretAngle =
-        (shotAngle.minus(robotPose.getRotation().getMeasure()).in(Degrees)
+        (shotAngle
+                    .minus(compensatedRobotPose.getRotation().getMeasure())
+                    .in(Degrees) // changed to use compensated rotation - maybe revert?
                 + Constants.Turret.turretRotationOffset
                 + 360)
             % 360;
