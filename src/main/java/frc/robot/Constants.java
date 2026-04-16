@@ -72,7 +72,7 @@ public final class Constants {
   public static boolean shootOnTheMove = true;
 
   public static final double maxDrivingInputWhileShooting = 0.2;
-  public static final double maxSteeringInputWhileShooting = 0.2;
+  public static final double maxSteeringInputWhileShooting = 0.15;
 
   public static final int maxShotInterations = 20;
   public static final double tofTolerance = 0.005;
