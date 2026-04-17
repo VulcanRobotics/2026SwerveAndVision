@@ -255,7 +255,7 @@ public final class Constants {
 
   public static class Kicker {
     public static AngularVelocity kKickerVelocity = RPM.of(-2500);
-    public static AngularVelocity kickerRPMThreshold = RPM.of(20);
+    public static AngularVelocity kickerRPMThreshold = RPM.of(50);
     public static final double kKickerKP = 0;
     public static final double kKickerKI = 0;
     public static final double kKickerKD = 0;

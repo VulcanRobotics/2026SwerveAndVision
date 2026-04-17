@@ -35,9 +35,9 @@ import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.*;
 import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
+import frc.robot.commands.SpindexerAndKickerCommands.FeedTurretAfterKicker;
 import frc.robot.commands.TargetPosition;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
-import frc.robot.commands.TurretCommands.SetTurretAngle;
 import frc.robot.commands.TurretCommands.TurretTrackPosition;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.*;
@@ -344,7 +344,9 @@ public class RobotContainer {
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
     driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
 
-    operatorController.leftTrigger().whileTrue(new FeedTurret(spindexerSubsystem));
+    operatorController
+        .leftTrigger()
+        .whileTrue(new FeedTurretAfterKicker(spindexerSubsystem, kickerSubsystem));
     operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
 
     /*driverController
@@ -391,7 +393,7 @@ public class RobotContainer {
     final Runnable toggleVision = () -> vision.ToggleVision();
     operatorController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
 
-    operatorController.a().whileTrue(new SetTurretAngle(turretSubsystem));
+    operatorController.a().whileTrue(new FeedTurret(spindexerSubsystem));
 
     operatorController
         .b()
