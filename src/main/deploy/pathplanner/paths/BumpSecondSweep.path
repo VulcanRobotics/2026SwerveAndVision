@@ -1,0 +1,95 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.955,
+        "y": 2.178
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.726500506365741,
+        "y": 0.9616058304398154
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.666472728587963,
+        "y": 0.6211527777777781
+      },
+      "prevControl": {
+        "x": 2.7885680700231488,
+        "y": 0.6719353298611108
+      },
+      "nextControl": {
+        "x": 6.415694207986171,
+        "y": 0.5738500936517841
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.25,
+        "y": 3.8
+      },
+      "prevControl": {
+        "x": 6.1503861400462965,
+        "y": 0.7899686776620376
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.75,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 0.9952713815789478,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.7220805921052627,
+      "rotationDegrees": 90.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "IntakeCycle",
+      "waypointRelativePos": 0.0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "IntakeCycle"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.5,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0.0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "DoubleSweep",
+  "idealStartingState": {
+    "velocity": 0.0,
+    "rotation": -179.0
+  },
+  "useDefaultConstraints": false
+}

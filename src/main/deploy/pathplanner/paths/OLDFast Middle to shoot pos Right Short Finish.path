@@ -9,7 +9,7 @@
       "prevControl": null,
       "nextControl": {
         "x": 5.878725075306647,
-        "y": 0.5820039366071337
+        "y": 0.5820039366071336
       },
       "isLocked": false,
       "linkedName": null
@@ -50,7 +50,7 @@
     "rotation": -29.999999999999996
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Finishes",
   "idealStartingState": {
     "velocity": 1.5,
     "rotation": 0.0
