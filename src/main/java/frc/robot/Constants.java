@@ -72,15 +72,23 @@ public final class Constants {
   public static boolean shootOnTheMove = true;
 
   public static final double maxDrivingInputWhileShooting = 0.2;
-  public static final double maxSteeringInputWhileShooting = 0.2;
+  public static final double maxSteeringInputWhileShooting = 0.15;
 
-  public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 3.5);
-  public static final Distance rightPassingY = Inches.of(0 + 12.0 * 3.5);
+  public static final int maxShotInterations = 20;
+  public static final double tofTolerance = 0.005;
+
+  public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 4.3);
+  public static final Distance rightPassingY = Inches.of(0 + 12.0 * 4.3);
+
+  public static final Distance passingXOffsetFromBack = Inches.of(12 * 3.75);
 
   public static Translation2d GetPassingTarget(PassingTarget passingLocation) {
     Alliance alliance = DriverStation.getAlliance().get();
 
-    Distance backWallX = alliance == Alliance.Red ? backWallX = Inches.of(651.22) : Inches.of(0);
+    Distance backWallX =
+        alliance == Alliance.Red
+            ? backWallX = Inches.of(651.22).minus(passingXOffsetFromBack)
+            : Inches.of(0).plus(passingXOffsetFromBack);
 
     switch (passingLocation) {
       case Left:
@@ -127,8 +135,9 @@ public final class Constants {
     shootingMap.put(new InterpolatingDouble(3.5), new ShotParams(2450, 25, 1.156));
     shootingMap.put(new InterpolatingDouble(4.0), new ShotParams(2625, 27.5, 1.27));
     shootingMap.put(new InterpolatingDouble(4.5), new ShotParams(2725, 30, 1.378818182));
-    shootingMap.put(new InterpolatingDouble(5.0), new ShotParams(2900, 32, 1.4637));
-    shootingMap.put(new InterpolatingDouble(5.75), new ShotParams(3150, 32, 1.475565217));
+    shootingMap.put(new InterpolatingDouble(5.0), new ShotParams(2900, 32, 1.433));
+    shootingMap.put(new InterpolatingDouble(5.5), new ShotParams(3150, 32, 1.4945));
+    shootingMap.put(new InterpolatingDouble(6.0), new ShotParams(3350, 32, 1.581));
   }
 
   /*public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shooterMapOne =
