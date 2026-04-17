@@ -293,6 +293,12 @@ public class Robot extends LoggedRobot {
       timer = (timer - 30.0) % 25;
     }
 
+    if (timer < 3 && timer != -1) {
+      robotContainer.SetDriverRumble(0.3);
+    } else {
+      robotContainer.SetDriverRumble(0);
+    }
+
     Logger.recordOutput("Phase Timer", timer);
   }
 }

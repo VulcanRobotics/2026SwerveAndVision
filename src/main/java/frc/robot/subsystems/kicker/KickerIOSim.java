@@ -9,8 +9,10 @@ public class KickerIOSim implements KickerIO {
   AngularVelocity kickerVelocity = RPM.of(0);
 
   @Override
-  public void SetKickerVelocity(AngularVelocity velocity) {
+  public boolean SetKickerVelocity(AngularVelocity velocity) {
     kickerVelocity = velocity;
+
+    return true;
   }
 
   @Override

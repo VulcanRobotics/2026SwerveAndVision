@@ -3,7 +3,6 @@ package frc.robot.subsystems.kicker;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.BatteryLogger;
-import frc.robot.Constants;
 import org.littletonrobotics.junction.Logger;
 
 public class KickerSubsystem extends SubsystemBase {
@@ -16,19 +15,12 @@ public class KickerSubsystem extends SubsystemBase {
     this.io = io;
   }
 
-  public void SetKickerVelocity(AngularVelocity velocity) {
-    io.SetKickerVelocity(velocity);
+  public boolean SetKickerVelocity(AngularVelocity velocity) {
+    return io.SetKickerVelocity(velocity);
   }
 
   public void StopVelocityCommand() {
     io.StopVelocityCommand();
-  }
-
-  public boolean AtSpeed() {
-    return Math.abs(
-            inputs.kickerMotorVelocity.magnitude() - inputs.targetKickerMotorVelocity.magnitude())
-        <= Constants.Kicker.kKickerVelocityThreshold;
-    // Velocity is in RadPS
   }
 
   public void ApplyPID() {

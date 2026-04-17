@@ -36,11 +36,14 @@ public class KickerIOReal implements KickerIO {
   }
 
   @Override
-  public void SetKickerVelocity(AngularVelocity velocity) {
+  public boolean SetKickerVelocity(AngularVelocity velocity) {
 
     targetKickerMotorVelocity = velocity;
 
     motor.setControl(new MotionMagicVelocityVoltage(velocity));
+
+    return motor.getVelocity().getValue().minus(velocity).abs(RPM)
+        <= Constants.Kicker.kickerRPMThreshold.in(RPM);
   }
 
   @Override

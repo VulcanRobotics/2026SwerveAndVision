@@ -15,6 +15,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.GenericHID;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -223,6 +224,7 @@ public class RobotContainer {
             kickerSubsystem,
             hoodSubsystem,
             drive,
+            operatorController,
             new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
 
     NamedCommands.registerCommand(
@@ -233,6 +235,7 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
+                operatorController,
                 new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap))
             .withTimeout(5));
 
@@ -257,6 +260,7 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
+                operatorController,
                 new TargetingParameters(
                     Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap))
             .withTimeout(4));
@@ -421,6 +425,7 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
+                operatorController,
                 new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
 
     operatorController.x().whileTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
@@ -434,6 +439,7 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
+                operatorController,
                 new TargetingParameters(
                     Constants.GetPassingTarget(PassingTarget.Left), Constants.passingMap)));
 
@@ -446,6 +452,7 @@ public class RobotContainer {
                 kickerSubsystem,
                 hoodSubsystem,
                 drive,
+                operatorController,
                 new TargetingParameters(
                     Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)));
 
@@ -509,5 +516,9 @@ public class RobotContainer {
         drivePos.plus(Constants.Turret.turretOffset.rotateBy(robotRotation));
 
     return Constants.GetHubPosition().minus(turretPosition).getNorm();
+  }
+
+  public void SetDriverRumble(double rumble) {
+    driverController.setRumble(RumbleType.kBothRumble, rumble);
   }
 }
