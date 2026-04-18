@@ -243,7 +243,7 @@ public final class Constants {
     public static final double outputToMotorGearRatio = 10.0 * (36.0 / 24.0) * (120.0 / 15.0);
 
     public static final Angle minAngle = Degree.of(17.9);
-    public static final Angle maxAngle = Degree.of(51.8);
+    public static final Angle maxAngle = Degree.of(51.8); // 51.8
 
     public static final Angle hoodAngleThreshold = Degrees.of(0.5);
 

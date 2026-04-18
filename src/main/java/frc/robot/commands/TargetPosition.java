@@ -187,15 +187,17 @@ public class TargetPosition extends Command {
     hoodSubsystem.SetHoodAngle(Constants.Hood.minAngle);
   }
 
-  private TargetingSolution GetShotParamsIteratively(
-      Pose2d robotPose, Translation2d chasisVelocity, double angularVel) {
+  private TargetingSolution
+      GetShotParamsIteratively( // consider using targetingParams.dataMap instead of only the
+          // shootingMap
+          Pose2d robotPose, Translation2d chasisVelocity, double angularVel) {
 
     Translation2d turretPosition = GetTurretPosition(robotPose);
 
     double initialDistance = targetingParams.targetPosition.minus(turretPosition).getNorm();
 
     double tof =
-        Constants.shootingMap.getInterpolated(new InterpolatingDouble(initialDistance)).time();
+        targetingParams.dataMap.getInterpolated(new InterpolatingDouble(initialDistance)).time();
     double lastTof = 9999; // something large so that intial check always fails
 
     double effectiveDistance = initialDistance;
@@ -221,7 +223,10 @@ public class TargetPosition extends Command {
       lastTof = tof;
 
       tof =
-          Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).time();
+          targetingParams
+              .dataMap
+              .getInterpolated(new InterpolatingDouble(effectiveDistance))
+              .time();
     }
 
     Logger.recordOutput(
@@ -230,7 +235,7 @@ public class TargetPosition extends Command {
     Logger.recordOutput("Dynamic Effective distance", effectiveDistance);
 
     ShotParams shotParams =
-        Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
+        targetingParams.dataMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
 
     return new TargetingSolution(shotParams, futureTurretPosition);
   }

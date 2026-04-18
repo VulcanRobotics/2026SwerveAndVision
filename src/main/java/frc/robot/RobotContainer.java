@@ -310,7 +310,7 @@ public class RobotContainer {
             () -> -driverController.getLeftY(),
             () -> -driverController.getLeftX(),
             () -> -driverController.getRightX(),
-            () -> operatorController.rightTrigger().getAsBoolean()));
+            () -> operatorController.leftTrigger().getAsBoolean()));
 
     // turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
 
