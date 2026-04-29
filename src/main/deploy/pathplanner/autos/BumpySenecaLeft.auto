@@ -5,13 +5,38 @@
     "data": {
       "commands": [
         {
+          "type": "named",
+          "data": {
+            "name": "EnableVision"
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
               {
+                "type": "path",
+                "data": {
+                  "pathName": "Left to Bump Sweep"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Back to Left to Bump Sweep"
+                }
+              },
+              {
                 "type": "named",
                 "data": {
-                  "name": "IntakeCycle"
+                  "name": "FastStaticShoot"
                 }
               },
               {
@@ -21,13 +46,13 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.4
+                        "waitTime": 0.15
                       }
                     },
                     {
-                      "type": "path",
+                      "type": "named",
                       "data": {
-                        "pathName": "Right side to middle"
+                        "name": "Index2"
                       }
                     }
                   ]
@@ -41,15 +66,9 @@
           "data": {
             "commands": [
               {
-                "type": "named",
-                "data": {
-                  "name": "IntakeCycle"
-                }
-              },
-              {
                 "type": "path",
                 "data": {
-                  "pathName": "Middle to outpost"
+                  "pathName": "2nd Left to Bump Sweep"
                 }
               }
             ]
@@ -59,6 +78,12 @@
           "type": "parallel",
           "data": {
             "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Left to Bump Sweep end"
+                }
+              },
               {
                 "type": "named",
                 "data": {
@@ -72,7 +97,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.1
+                        "waitTime": 0.15
                       }
                     },
                     {
@@ -91,13 +116,13 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 1.5
+                        "waitTime": 2.5
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeUp"
+                        "name": "IntakeShakeTimeout"
                       }
                     }
                   ]
@@ -110,6 +135,6 @@
     }
   },
   "resetOdom": true,
-  "folder": null,
+  "folder": "ShortMid",
   "choreoAuto": false
 }

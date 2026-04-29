@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5301639178240745,
-        "y": 2.0239059606481486
+        "x": 3.591,
+        "y": 5.475
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.434629123263889,
-        "y": 2.2112896412037037
+        "x": 3.4222345920138895,
+        "y": 6.16937622974537
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 0.47684657118055607,
-        "y": 0.5993044704861108
+        "x": 3.435356698495371,
+        "y": 7.525021050347222
       },
       "prevControl": {
-        "x": 1.5045699508101857,
-        "y": 0.890615234375
+        "x": 3.3782099247685187,
+        "y": 6.821348090277778
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,7 +33,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 0.8,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -41,14 +41,14 @@
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
-    "rotation": 0.0
+    "velocity": 0.0,
+    "rotation": 180.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "DoubleBumpSweep",
   "idealStartingState": {
-    "velocity": 0,
-    "rotation": 0.0
+    "velocity": 0.0,
+    "rotation": 180.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

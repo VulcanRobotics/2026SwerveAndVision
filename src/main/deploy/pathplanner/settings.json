@@ -4,15 +4,14 @@
   "holonomicMode": true,
   "pathFolders": [
     "DoubleSweep",
+    "Finishes",
     "First part of back",
     "From Start",
-    "Finishes",
+    "DoubleBumpSweep",
     "Stay",
     "Testing"
   ],
   "autoFolders": [
-    "AllianceSideOnly",
-    "Testing",
     "ShortMid",
     "SitAndShoot"
   ],

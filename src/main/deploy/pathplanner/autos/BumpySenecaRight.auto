@@ -17,13 +17,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Right side to middle short"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "IntakeCycle"
+                  "pathName": "Right side Bump Sweep"
                 }
               }
             ]
@@ -34,57 +28,31 @@
           "data": {
             "commands": [
               {
+                "type": "path",
+                "data": {
+                  "pathName": "Back to Right side Bump Sweep"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "FastStaticShoot"
+                }
+              },
+              {
                 "type": "sequential",
                 "data": {
                   "commands": [
                     {
-                      "type": "path",
+                      "type": "wait",
                       "data": {
-                        "pathName": "Mid Bump Shoot"
+                        "waitTime": 0.15
                       }
                     },
                     {
                       "type": "named",
                       "data": {
                         "name": "Index2"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "sequential",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "wait",
-                      "data": {
-                        "waitTime": 2.7
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "IntakeShakeTimeout"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "sequential",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "wait",
-                      "data": {
-                        "waitTime": 2.0
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "FastStaticShoot"
                       }
                     }
                   ]
@@ -100,7 +68,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "BumpSecondSweep"
+                  "pathName": "2nd Right side Bump Sweep"
                 }
               }
             ]
@@ -111,13 +79,25 @@
           "data": {
             "commands": [
               {
+                "type": "path",
+                "data": {
+                  "pathName": "Right side Bump Sweep end"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "StaticShoot"
+                }
+              },
+              {
                 "type": "sequential",
                 "data": {
                   "commands": [
                     {
-                      "type": "path",
+                      "type": "wait",
                       "data": {
-                        "pathName": "BumpBackFromSecond"
+                        "waitTime": 0.15
                       }
                     },
                     {
@@ -134,40 +114,15 @@
                 "data": {
                   "commands": [
                     {
-                      "type": "named",
-                      "data": {
-                        "name": "FastIntakeCycle"
-                      }
-                    },
-                    {
                       "type": "wait",
                       "data": {
-                        "waitTime": 1.5
+                        "waitTime": 2.5
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeShake"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "sequential",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "wait",
-                      "data": {
-                        "waitTime": 1.6
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "StaticShoot"
+                        "name": "IntakeShakeTimeout"
                       }
                     }
                   ]
