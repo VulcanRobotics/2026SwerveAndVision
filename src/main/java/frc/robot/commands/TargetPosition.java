@@ -9,7 +9,9 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants;
 import frc.robot.Constants.ShotParams;
 import frc.robot.subsystems.drive.Drive;
@@ -30,9 +32,12 @@ public class TargetPosition extends Command {
   private final HoodSubsystem hoodSubsystem;
   private final Drive driveSubsystem;
 
+  private final CommandXboxController operatorController;
+
   boolean turretAtAngle = false;
   boolean shooterUpToSpeed = false;
   boolean hoodAtAngle = false;
+  boolean kickerUpToSpeed = false;
 
   private final TargetingParameters targetingParams;
 
@@ -48,6 +53,7 @@ public class TargetPosition extends Command {
       KickerSubsystem kicker,
       HoodSubsystem hood,
       Drive drive,
+      CommandXboxController operatorController,
       TargetingParameters params) {
 
     turretSubsystem = turret;
@@ -55,6 +61,8 @@ public class TargetPosition extends Command {
     shooterSubsystem = shooter;
     kickerSubsystem = kicker;
     hoodSubsystem = hood;
+
+    this.operatorController = operatorController;
 
     targetingParams = params;
 
@@ -68,6 +76,7 @@ public class TargetPosition extends Command {
     shooterUpToSpeed = false;
     turretAtAngle = false;
     hoodAtAngle = false;
+    kickerUpToSpeed = false;
   }
 
   @Override
@@ -142,7 +151,13 @@ public class TargetPosition extends Command {
     }
 
     if (turretAtAngle && hoodAtAngle && (shooterUpToSpeed || targetingParams.bypassKickerDelay)) {
-      kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity);
+      if (kickerSubsystem.SetKickerVelocity(Constants.Kicker.kKickerVelocity)) {
+        kickerUpToSpeed = true;
+      }
+    }
+
+    if (kickerUpToSpeed) {
+      operatorController.setRumble(RumbleType.kBothRumble, 0.3);
     }
 
     Logger.recordOutput(
@@ -167,18 +182,22 @@ public class TargetPosition extends Command {
     kickerSubsystem.StopVelocityCommand();
     turretSubsystem.SetTurretMotorSpeed(0);
 
+    operatorController.setRumble(RumbleType.kBothRumble, 0);
+
     hoodSubsystem.SetHoodAngle(Constants.Hood.minAngle);
   }
 
-  private TargetingSolution GetShotParamsIteratively(
-      Pose2d robotPose, Translation2d chasisVelocity, double angularVel) {
+  private TargetingSolution
+      GetShotParamsIteratively( // consider using targetingParams.dataMap instead of only the
+          // shootingMap
+          Pose2d robotPose, Translation2d chasisVelocity, double angularVel) {
 
     Translation2d turretPosition = GetTurretPosition(robotPose);
 
     double initialDistance = targetingParams.targetPosition.minus(turretPosition).getNorm();
 
     double tof =
-        Constants.shootingMap.getInterpolated(new InterpolatingDouble(initialDistance)).time();
+        targetingParams.dataMap.getInterpolated(new InterpolatingDouble(initialDistance)).time();
     double lastTof = 9999; // something large so that intial check always fails
 
     double effectiveDistance = initialDistance;
@@ -204,7 +223,10 @@ public class TargetPosition extends Command {
       lastTof = tof;
 
       tof =
-          Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance)).time();
+          targetingParams
+              .dataMap
+              .getInterpolated(new InterpolatingDouble(effectiveDistance))
+              .time();
     }
 
     Logger.recordOutput(
@@ -213,7 +235,7 @@ public class TargetPosition extends Command {
     Logger.recordOutput("Dynamic Effective distance", effectiveDistance);
 
     ShotParams shotParams =
-        Constants.shootingMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
+        targetingParams.dataMap.getInterpolated(new InterpolatingDouble(effectiveDistance));
 
     return new TargetingSolution(shotParams, futureTurretPosition);
   }
