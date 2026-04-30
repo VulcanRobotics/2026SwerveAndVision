@@ -115,7 +115,7 @@
                   {
                     "type": "named",
                     "data": {
-                      "name": "Index2"
+                      "name": "Index"
                     }
                   }
                 ]
@@ -147,7 +147,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -75.0
+    "rotation": -125.00000000000001
   },
   "reversed": false,
   "folder": null,

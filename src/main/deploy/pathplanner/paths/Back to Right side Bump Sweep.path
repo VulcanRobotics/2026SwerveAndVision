@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.521,
+        "x": 3.5,
         "y": 2.502
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.0965081741898155,
+        "x": 2.0755081741898156,
         "y": 0.9603592303240749
       },
       "isLocked": false,
