@@ -58,25 +58,6 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "IntakeCycle"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "sequential",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "wait",
-                      "data": {
-                        "waitTime": 5.0
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
                         "name": "IntakeShake"
                       }
                     }
