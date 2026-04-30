@@ -120,9 +120,16 @@ public final class Constants {
       new InterpolatingTreeMap<>();
 
   static { // fake time data
-    passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2800, 30, 1.1));
+    /*passingMap.put(new InterpolatingDouble(6.3), new ShotParams(2800, 30, 1.1));
     passingMap.put(new InterpolatingDouble(8.45), new ShotParams(3200, 35, 1.15));
-    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3800, 40, 1.2));
+    passingMap.put(new InterpolatingDouble(10.82), new ShotParams(3800, 40, 1.2));*/
+
+    passingMap.put(new InterpolatingDouble(6.0), new ShotParams(2850, 43, 1.2));
+    passingMap.put(new InterpolatingDouble(8.2), new ShotParams(3350, 46.5, 1.3));
+    passingMap.put(new InterpolatingDouble(10.46), new ShotParams(4200, 50, 1.5));
+    passingMap.put(new InterpolatingDouble(11.4), new ShotParams(5000, 51, 1.7));
+    passingMap.put(new InterpolatingDouble(12.26), new ShotParams(5300, 51, 1.9));
+    passingMap.put(new InterpolatingDouble(13.0), new ShotParams(5920, 51, 2));
   }
 
   public static final InterpolatingTreeMap<InterpolatingDouble, ShotParams> shootingMap =
@@ -288,12 +295,12 @@ public final class Constants {
     public static final double kIntakeKS = 0;
     public static final double kIntakeKV = 0.0965;
     public static final double kIntakeKA = 0;
-    public static double kDeployEncoderZeroPosition = 0.35; // -0.0075; - dev
+    public static double kDeployEncoderZeroPosition = 0.367; // -0.0075; - dev
     public static double kDeployEncoderToMotorEncoder =
         (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
-    public static double kDeployMotorDownPos = -7;
+    public static double kDeployMotorDownPos = -6.933;
     public static double kIntakeMotorSpeed = 5200;
 
     // Sim

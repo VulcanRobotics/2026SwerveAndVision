@@ -83,6 +83,7 @@ public class Vision extends SubsystemBase {
       List<Pose3d> robotPoses = new LinkedList<>();
       List<Pose3d> robotPosesAccepted = new LinkedList<>();
       List<Pose3d> robotPosesRejected = new LinkedList<>();
+      List<Double> ambiguityValuesAccepted = new LinkedList<>();
 
       // Add tag poses
       for (int tagId : inputs[cameraIndex].tagIds) {
@@ -113,6 +114,7 @@ public class Vision extends SubsystemBase {
         if (rejectPose) {
           robotPosesRejected.add(observation.pose());
         } else {
+          ambiguityValuesAccepted.add(observation.ambiguity());
           robotPosesAccepted.add(observation.pose());
         }
 
@@ -157,6 +159,11 @@ public class Vision extends SubsystemBase {
       Logger.recordOutput(
           "Vision/Camera" + Integer.toString(cameraIndex) + "/RobotPosesRejected",
           robotPosesRejected.toArray(new Pose3d[0]));
+
+      Logger.recordOutput(
+          "Vision/Camera" + Integer.toString(cameraIndex) + "/AmbiguityValuesAccepted",
+          ambiguityValuesAccepted.stream().mapToDouble(Double::doubleValue).toArray());
+
       allTagPoses.addAll(tagPoses);
       allRobotPoses.addAll(robotPoses);
       allRobotPosesAccepted.addAll(robotPosesAccepted);
