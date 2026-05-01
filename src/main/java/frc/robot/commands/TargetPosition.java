@@ -98,14 +98,7 @@ public class TargetPosition extends Command {
         GetFutureRobotPose(
             robotPose, chasisVelocity, angularVelocity, latencyCompensation.getAsDouble());
 
-    TargetingSolution solution =
-        GetShotParamsIteratively(compensatedRobotPose, chasisVelocity, angularVelocity);
-
-    Translation2d totalRequiredVel =
-        targetingParams
-            .targetPosition
-            .minus(solution.futureTurretPosition)
-            .div(solution.shotParams.time());
+    Translation2d compensatedTurretPosition = GetTurretPosition(compensatedRobotPose);
 
     // Robot-relative additional velocity at the turret due to rotation of the robot
     Translation2d turretTangentialVel =
@@ -117,7 +110,14 @@ public class TargetPosition extends Command {
     Translation2d velocityAtTurret =
         chasisVelocity.plus(turretTangentialVel.rotateBy(robotPose.getRotation().times(-1.0)));
 
-    Translation2d shotVel = totalRequiredVel.minus(velocityAtTurret);
+    TargetingSolution solution =
+        GetShotParamsIteratively(compensatedTurretPosition, velocityAtTurret);
+
+    Translation2d totalRequiredVel =
+        targetingParams
+            .targetPosition
+            .minus(solution.futureTurretPosition)
+            .div(solution.shotParams.time()); // just for logging
 
     Angle shotAngle =
         targetingParams
@@ -167,7 +167,6 @@ public class TargetPosition extends Command {
         "/ShootingInfo/TotalRequiredVelocity", new Pose2d(totalRequiredVel, new Rotation2d()));
     Logger.recordOutput(
         "/ShootingInfo/VelocityAtTurret", new Pose2d(velocityAtTurret, new Rotation2d()));
-    Logger.recordOutput("/ShootingInfo/ShotVelocity", new Pose2d(shotVel, new Rotation2d()));
 
     Logger.recordOutput(
         "/ShootingInfo/ShotProjection",
@@ -187,12 +186,8 @@ public class TargetPosition extends Command {
     hoodSubsystem.SetHoodAngle(Constants.Hood.minAngle);
   }
 
-  private TargetingSolution
-      GetShotParamsIteratively( // consider using targetingParams.dataMap instead of only the
-          // shootingMap
-          Pose2d robotPose, Translation2d chasisVelocity, double angularVel) {
-
-    Translation2d turretPosition = GetTurretPosition(robotPose);
+  private TargetingSolution GetShotParamsIteratively(
+      Translation2d turretPosition, Translation2d turretVel) {
 
     double initialDistance = targetingParams.targetPosition.minus(turretPosition).getNorm();
 
@@ -214,9 +209,7 @@ public class TargetPosition extends Command {
 
       numOfIterations++;
 
-      Pose2d futureRobotPose = GetFutureRobotPose(robotPose, chasisVelocity, angularVel, tof);
-
-      futureTurretPosition = GetTurretPosition(futureRobotPose);
+      futureTurretPosition = turretPosition.plus(turretVel.times(tof));
 
       effectiveDistance = targetingParams.targetPosition.getDistance(futureTurretPosition);
 
