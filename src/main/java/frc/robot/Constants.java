@@ -82,6 +82,11 @@ public final class Constants {
 
   public static final Distance passingXOffsetFromBack = Inches.of(12 * 3.75);
 
+  /*public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 171.01);
+  public static final Distance rightPassingY = Inches.of(0 + 171.01);
+
+  public static final Distance passingXOffsetFromBack = Inches.of(98.36);*/
+
   public static Translation2d GetPassingTarget(PassingTarget passingLocation) {
     Alliance alliance = DriverStation.getAlliance().get();
 
@@ -300,7 +305,7 @@ public final class Constants {
         (48.0 / 14.0) * (60.0 / 16.0) * (34.0 / 12.0); // (60.0 / 12.0) * (36.0 / 22.0); - dev
     public static double kDeployMotorAccuracy = 0.1;
     public static double kDeployMotorUpPos = 0;
-    public static double kDeployMotorDownPos = -6.933;
+    public static double kDeployMotorDownPos = -7.8;
     public static double kIntakeMotorSpeed = 5200;
 
     // Sim
