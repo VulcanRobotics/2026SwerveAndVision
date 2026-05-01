@@ -442,7 +442,8 @@ public class RobotContainer {
                 drive,
                 operatorController,
                 new TargetingParameters(
-                    Constants.GetPassingTarget(PassingTarget.Left), Constants.passingMap)));
+                        Constants.GetPassingTarget(PassingTarget.Left), Constants.passingMap)
+                    .WithKickerDelayBypassValue(true)));
 
     operatorController
         .rightBumper()
@@ -455,7 +456,8 @@ public class RobotContainer {
                 drive,
                 operatorController,
                 new TargetingParameters(
-                    Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)));
+                        Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)
+                    .WithKickerDelayBypassValue(true)));
 
     operatorController
         .button(9)
