@@ -77,15 +77,15 @@ public final class Constants {
   public static final int maxShotInterations = 20;
   public static final double tofTolerance = 0.005;
 
-  public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 4.3);
+  /*public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 12.0 * 4.3);
   public static final Distance rightPassingY = Inches.of(0 + 12.0 * 4.3);
 
-  public static final Distance passingXOffsetFromBack = Inches.of(12 * 3.75);
+  public static final Distance passingXOffsetFromBack = Inches.of(12 * 3.75);*/
 
-  /*public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 171.01);
-  public static final Distance rightPassingY = Inches.of(0 + 171.01);
+  public static final Distance leftPassingY = Inches.of(158.32 * 2.0 - 99);
+  public static final Distance rightPassingY = Inches.of(0 + 99);
 
-  public static final Distance passingXOffsetFromBack = Inches.of(98.36);*/
+  public static final Distance passingXOffsetFromBack = Inches.of(98.36 - 12 * 1.5);
 
   public static Translation2d GetPassingTarget(PassingTarget passingLocation) {
     Alliance alliance = DriverStation.getAlliance().get();
