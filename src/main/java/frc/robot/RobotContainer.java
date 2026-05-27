@@ -11,6 +11,7 @@ import static edu.wpi.first.units.Units.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -61,6 +62,7 @@ import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -70,6 +72,13 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  */
 public class RobotContainer {
   // Subsystems
+  private static final LoggedNetworkNumber maxSpeedMult =
+      new LoggedNetworkNumber("/Tuning/Drive/MaxSpeedMult", 1.0);
+
+  private static double getMaxSpeedMult() {
+    return MathUtil.clamp(maxSpeedMult.get(), 0.0, 1.0);
+  }
+
   private final Drive drive;
   private SwerveDriveSimulation driveSimulation = null;
 
@@ -307,9 +316,9 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
-            () -> -driverController.getLeftY(),
-            () -> -driverController.getLeftX(),
-            () -> -driverController.getRightX(),
+            () -> -driverController.getLeftY() * getMaxSpeedMult(),
+            () -> -driverController.getLeftX() * getMaxSpeedMult(),
+            () -> -driverController.getRightX() * getMaxSpeedMult(),
             () -> operatorController.leftTrigger().getAsBoolean()));
 
     // turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
