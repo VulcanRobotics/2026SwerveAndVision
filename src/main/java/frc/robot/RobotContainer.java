@@ -306,9 +306,9 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
-            () -> -driverController.getLeftY(),
-            () -> -driverController.getLeftX(),
-            () -> -driverController.getRightX(),
+            () -> -driverController.getLeftY() / 2.75,
+            () -> -driverController.getLeftX() / 2.75,
+            () -> -driverController.getRightX() / 2.75,
             () -> operatorController.leftTrigger().getAsBoolean()));
 
     // turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
@@ -319,8 +319,8 @@ public class RobotContainer {
         .whileTrue(
             DriveCommands.joystickDriveAtAngle(
                 drive,
-                () -> -driverController.getLeftY(),
-                () -> -driverController.getLeftX(),
+                () -> -driverController.getLeftY() / 2.75,
+                () -> -driverController.getLeftX() / 2.75,
                 () -> Rotation2d.kZero));
 
     // Switch to X pattern when X button is pressed
