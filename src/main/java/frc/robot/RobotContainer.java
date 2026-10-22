@@ -313,29 +313,8 @@ public class RobotContainer {
 
     // turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
 
-    // Lock to 0° when A button is held
-    driverController
-        .a()
-        .whileTrue(
-            DriveCommands.joystickDriveAtAngle(
-                drive,
-                () -> -driverController.getLeftY(),
-                () -> -driverController.getLeftX(),
-                () -> Rotation2d.kZero));
-
     // Switch to X pattern when X button is pressed
     // driverController.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
-
-    // Reset gyro to 0° when B button is pressed
-    driverController
-        .b()
-        .onTrue(
-            Commands.runOnce(
-                    () ->
-                        drive.setPose(
-                            new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
-                    drive)
-                .ignoringDisable(true));
 
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
     driverController.rightTrigger().whileTrue(new ShakeIntake(intakeSubsystem));
@@ -343,9 +322,9 @@ public class RobotContainer {
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
     driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
 
-    operatorController
-        .leftTrigger()
-        .whileTrue(new FeedTurretAfterKicker(spindexerSubsystem, kickerSubsystem));
+    // operatorController
+    //     .leftTrigger()
+    //     .whileTrue(new FeedTurretAfterKicker(spindexerSubsystem, kickerSubsystem));
     operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
 
     /*driverController
@@ -359,50 +338,21 @@ public class RobotContainer {
     /*operatorController.povUp().whileTrue(new RunHoodMotorUp(hoodSubsystem));
     operatorController.povDown().whileTrue(new RunHoodMotorDown(hoodSubsystem));*/
 
-    operatorController
-        .povDown()
-        .whileTrue(
-            new PresetShoot(
-                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(2700), Degrees.of(180)));
-    operatorController
-        .povLeft()
-        .whileTrue(
-            new PresetShoot(
-                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(198)));
-
-    operatorController
-        .povRight()
-        .whileTrue(
-            new PresetShoot(
-                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(3000), Degrees.of(163)));
-
-    driverController
-        .start()
-        .onTrue(
-            new InstantCommand(
-                () -> {
-                  spindexerSubsystem.ApplyPID();
-                  kickerSubsystem.ApplyPID();
-                  turretSubsystem.ApplyPID();
-                  shooterSubsystem.ApplyPID();
-                  intakeSubsystem.ApplyPID();
-                  hoodSubsystem.ApplyPID();
-                }));
+    // driverController
+    //     .start()
+    //     .onTrue(
+    //         new InstantCommand(
+    //             () -> {
+    //               spindexerSubsystem.ApplyPID();
+    //               kickerSubsystem.ApplyPID();
+    //               turretSubsystem.ApplyPID();
+    //               shooterSubsystem.ApplyPID();
+    //               intakeSubsystem.ApplyPID();
+    //               hoodSubsystem.ApplyPID();
+    //             }));
 
     final Runnable toggleVision = () -> vision.ToggleVision();
     operatorController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
-
-    operatorController.a().whileTrue(new FeedTurret(spindexerSubsystem));
-
-    operatorController
-        .b()
-        .whileTrue(
-            new TurretTrackPosition(
-                turretSubsystem,
-                drive,
-                new Pose2d(
-                    new Translation2d(Inches.of(181.56), Inches.of(158.32)),
-                    new Rotation2d(Math.PI)))); // tracks to center of hub position
 
     operatorController
         .y()
@@ -428,8 +378,6 @@ public class RobotContainer {
                 drive,
                 operatorController,
                 new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
-
-    operatorController.x().whileTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
 
     operatorController
         .leftBumper()
@@ -467,11 +415,6 @@ public class RobotContainer {
                   Constants.shootOnTheMove = !Constants.shootOnTheMove;
                   SmartDashboard.putBoolean("ShootOnTheMoveEnabled", Constants.shootOnTheMove);
                 }));
-
-    operatorController
-        .start()
-        .whileTrue(new SetHoodAngle(hoodSubsystem)); // new BackdriveShooter(shooterSubsystem));
-
     // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
     // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
   }
