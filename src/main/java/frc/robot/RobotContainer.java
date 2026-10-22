@@ -11,14 +11,8 @@ import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
-import org.ironmaple.simulation.SimulatedArena;
-import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
-import org.littletonrobotics.junction.Logger;
-import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
-
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
-
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -32,16 +26,16 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.PresetShoot;
-import frc.robot.commands.TargetPosition;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.PeriodicShakeIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.IntakeCommands.ShakeIntake;
+import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.ShooterUpToSpeed;
 import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
+import frc.robot.commands.TargetPosition;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.Drive;
@@ -77,6 +71,10 @@ import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.TargetingParameters;
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -383,7 +381,7 @@ public class RobotContainer {
                             new Rotation2d(
                                 Math.PI))))); // Used to tell robot where it is - robot must be
     // physically at this position
-    
+
     operatorController
         .povDown()
         .whileTrue(
