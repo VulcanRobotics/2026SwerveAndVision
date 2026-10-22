@@ -7,10 +7,18 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.*;
+import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Inches;
+import static edu.wpi.first.units.Units.RPM;
+
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -24,29 +32,42 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.HoodCommands.SetHoodAngle;
+import frc.robot.commands.PresetShoot;
+import frc.robot.commands.TargetPosition;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.PeriodicShakeIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
 import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.IntakeCommands.ShakeIntake;
-import frc.robot.commands.PresetShoot;
-import frc.robot.commands.ShooterCommands.*;
+import frc.robot.commands.ShooterCommands.ShooterUpToSpeed;
 import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
-import frc.robot.commands.SpindexerAndKickerCommands.FeedTurretAfterKicker;
-import frc.robot.commands.TargetPosition;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
-import frc.robot.commands.TurretCommands.TurretTrackPosition;
 import frc.robot.generated.TunerConstants;
-import frc.robot.subsystems.drive.*;
+import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.drive.GyroIO;
+import frc.robot.subsystems.drive.GyroIOPigeon2;
+import frc.robot.subsystems.drive.GyroIOSim;
+import frc.robot.subsystems.drive.ModuleIO;
+import frc.robot.subsystems.drive.ModuleIOSim;
+import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import frc.robot.subsystems.hood.HoodIOReal;
 import frc.robot.subsystems.hood.HoodIOSim;
 import frc.robot.subsystems.hood.HoodSubsystem;
-import frc.robot.subsystems.intake.*;
-import frc.robot.subsystems.kicker.*;
-import frc.robot.subsystems.shooter.*;
-import frc.robot.subsystems.spindexer.*;
+import frc.robot.subsystems.intake.IntakeIOReal;
+import frc.robot.subsystems.intake.IntakeIOSim;
+import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.kicker.KickerIO;
+import frc.robot.subsystems.kicker.KickerIOReal;
+import frc.robot.subsystems.kicker.KickerIOSim;
+import frc.robot.subsystems.kicker.KickerSubsystem;
+import frc.robot.subsystems.shooter.ShooterIOReal;
+import frc.robot.subsystems.shooter.ShooterIOSim;
+import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.spindexer.SpindexerIO;
+import frc.robot.subsystems.spindexer.SpindexerIOReal;
+import frc.robot.subsystems.spindexer.SpindexerIOSim;
+import frc.robot.subsystems.spindexer.SpindexerSubsystem;
 import frc.robot.subsystems.turret.TurretIOReal;
 import frc.robot.subsystems.turret.TurretIOSim;
 import frc.robot.subsystems.turret.TurretSubsystem;
@@ -56,10 +77,6 @@ import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import frc.robot.util.TargetingParameters;
-import org.ironmaple.simulation.SimulatedArena;
-import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
-import org.littletonrobotics.junction.Logger;
-import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -366,6 +383,12 @@ public class RobotContainer {
                             new Rotation2d(
                                 Math.PI))))); // Used to tell robot where it is - robot must be
     // physically at this position
+    
+    operatorController
+        .povDown()
+        .whileTrue(
+            new PresetShoot(
+                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(2700), Degrees.of(180)));
 
     operatorController
         .rightTrigger()
