@@ -382,12 +382,7 @@ public class RobotContainer {
                                 Math.PI))))); // Used to tell robot where it is - robot must be
     // physically at this position
 
-    operatorController
-        .povDown()
-        .whileTrue(
-            new PresetShoot(
-                shooterSubsystem, kickerSubsystem, turretSubsystem, RPM.of(2700), Degrees.of(180)));
-
+    
     operatorController
         .rightTrigger()
         .whileTrue(
