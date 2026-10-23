@@ -8,7 +8,6 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Degrees;
-import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.RPM;
 
 import com.pathplanner.lib.auto.AutoBuilder;
@@ -317,6 +316,9 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
+
+    // DRIVER Controls: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
     // Default command, normal field-relative drive
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
@@ -326,69 +328,22 @@ public class RobotContainer {
             () -> -driverController.getRightX(),
             () -> operatorController.leftTrigger().getAsBoolean()));
 
-    // turretSubsystem.setDefaultCommand(GetTurretDefaultCommand());
-
-    // Switch to X pattern when X button is pressed
-    // driverController.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
-
+    // Intake At "kIntakeMotorSpeed" RPM
     driverController.leftTrigger().whileTrue(new RunIntake(intakeSubsystem));
+    // Bring the intake up while holding and spins the intake at "kIntakeMotorSpeed" RPM
     driverController.rightTrigger().whileTrue(new ShakeIntake(intakeSubsystem));
-
+    // Outtake at "kIntakeMotorSpeed" RPM
     driverController.rightBumper().whileTrue(new EjectIntake(intakeSubsystem));
+    // Bring the intake up while holding
     driverController.leftBumper().whileTrue(new RetractIntake(intakeSubsystem));
 
-    // operatorController
-    //     .leftTrigger()
-    //     .whileTrue(new FeedTurretAfterKicker(spindexerSubsystem, kickerSubsystem));
-    
-//DRIVER:
+    // OPERATOR Controls: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-//OPERATOR:
-
+    // Back drives the spindexer and kicker to un-jam
     operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
-
+    // Feeds the Turret, can be pressed anytime. but ONLY PRESS AFTER TURRET IS READY
     operatorController.a().whileTrue(new FeedTurret(spindexerSubsystem));
-    /*driverController
-    .y()
-    .onTrue(
-        new SimShootFuel(
-            shooterSubsystem,
-            driveSimulation));*/
-    // remove this at some point - it crashes the code when running
-    // on the real robot
-    /*operatorController.povUp().whileTrue(new RunHoodMotorUp(hoodSubsystem));
-    operatorController.povDown().whileTrue(new RunHoodMotorDown(hoodSubsystem));*/
-
-    // driverController
-    //     .start()
-    //     .onTrue(
-    //         new InstantCommand(
-    //             () -> {
-    //               spindexerSubsystem.ApplyPID();
-    //               kickerSubsystem.ApplyPID();
-    //               turretSubsystem.ApplyPID();
-    //               shooterSubsystem.ApplyPID();
-    //               intakeSubsystem.ApplyPID();
-    //               hoodSubsystem.ApplyPID();
-    //             }));
-
-    final Runnable toggleVision = () -> vision.ToggleVision();
-    operatorController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
-
-    operatorController
-        .y()
-        .onTrue(
-            new InstantCommand(
-                () ->
-                    drive.setPose(
-                        new Pose2d(
-                            new Translation2d(
-                                Inches.of(182.11 - 23.5 - 13.5 - 4), Inches.of(158.32)),
-                            new Rotation2d(
-                                Math.PI))))); // Used to tell robot where it is - robot must be
-    // physically at this position
-
-    
+    // Shoots, but the spindexer is currently broken so use "FeedTurret" to shoot
     operatorController
         .rightTrigger()
         .whileTrue(
@@ -401,6 +356,7 @@ public class RobotContainer {
                 operatorController,
                 new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
 
+    // Passes from anywhere on the field to the LEFT side
     operatorController
         .leftBumper()
         .whileTrue(
@@ -415,6 +371,7 @@ public class RobotContainer {
                         Constants.GetPassingTarget(PassingTarget.Left), Constants.passingMap)
                     .WithKickerDelayBypassValue(true)));
 
+    // Passes from anywhere on the field to the RIGHT side
     operatorController
         .rightBumper()
         .whileTrue(
@@ -429,6 +386,12 @@ public class RobotContainer {
                         Constants.GetPassingTarget(PassingTarget.Right), Constants.passingMap)
                     .WithKickerDelayBypassValue(true)));
 
+    // USELSS COMMANDS: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    // toggles vision. DON'T PRESS ONG
+    final Runnable toggleVision = () -> vision.ToggleVision();
+    operatorController.back().onTrue(Commands.runOnce(toggleVision).ignoringDisable(true));
+    // Toggles shoot on the move, left joystick down. DO NOT PRESS
     operatorController
         .button(9)
         .onTrue(
@@ -437,8 +400,6 @@ public class RobotContainer {
                   Constants.shootOnTheMove = !Constants.shootOnTheMove;
                   SmartDashboard.putBoolean("ShootOnTheMoveEnabled", Constants.shootOnTheMove);
                 }));
-    // Simulation Only: Shoot Fuel (RebuiltFuelOnFly object)
-    // controller.rightTrigger().whileTrue(ShooterCommands.ShootFuel(driveSimulation));
   }
 
   /**
