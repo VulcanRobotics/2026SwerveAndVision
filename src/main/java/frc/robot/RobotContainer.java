@@ -340,8 +340,14 @@ public class RobotContainer {
     // operatorController
     //     .leftTrigger()
     //     .whileTrue(new FeedTurretAfterKicker(spindexerSubsystem, kickerSubsystem));
+    
+//DRIVER:
+
+//OPERATOR:
+
     operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
 
+    operatorController.a().whileTrue(new FeedTurret(spindexerSubsystem));
     /*driverController
     .y()
     .onTrue(
