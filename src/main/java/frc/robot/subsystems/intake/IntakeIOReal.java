@@ -58,8 +58,11 @@ public class IntakeIOReal implements IntakeIO {
     intakeMotorConfig.MotionMagic.MotionMagicJerk = 1600;
 
     intakeMotorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-    intakeMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     intakeMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.globalStatorCurrentLimit;
+    intakeMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+
+    intakeMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+    intakeMotorConfig.CurrentLimits.SupplyCurrentLimit = Constants.globalStatorCurrentLimit;
 
     deployMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
     deployMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
@@ -71,6 +74,7 @@ public class IntakeIOReal implements IntakeIO {
     deployMotor.getConfigurator().apply(deployMotorConfig);
 
     intakeMotor.getConfigurator().apply(intakeMotorConfig);
+    followerMotor.getConfigurator().apply(intakeMotorConfig);
 
     CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
 
@@ -136,6 +140,7 @@ public class IntakeIOReal implements IntakeIO {
   public void StopIntakeMotors() {
     intakeMotor.set(0);
     followerMotor.set(0);
+    intakeMotorTargetVelocity = RPM.of(0);
   }
 
   @Override
