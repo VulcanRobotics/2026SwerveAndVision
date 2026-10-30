@@ -25,7 +25,6 @@ public class IntakeIOReal implements IntakeIO {
   TalonFX followerMotor = new TalonFX(17);
 
   CANcoder deployEncoder = new CANcoder(9);
-  double statorlimit = Constants.Intake.kRollerMotorStatorLimit; 
   TalonFXConfiguration deployMotorConfig = new TalonFXConfiguration();
   TalonFXConfiguration intakeMotorConfig = new TalonFXConfiguration();
   AngularVelocity intakeMotorVelocity = RPM.of(0);
@@ -58,11 +57,11 @@ public class IntakeIOReal implements IntakeIO {
     intakeMotorConfig.MotionMagic.MotionMagicJerk = 1600;
 
     intakeMotorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-    intakeMotorConfig.CurrentLimits.StatorCurrentLimit = statorlimit;
+    intakeMotorConfig.CurrentLimits.StatorCurrentLimit = Constants.Intake.kRollerMotorStatorLimit;
     intakeMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
 
     intakeMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
-    intakeMotorConfig.CurrentLimits.SupplyCurrentLimit = statorlimit;
+    intakeMotorConfig.CurrentLimits.SupplyCurrentLimit = Constants.Intake.kRollerMotorStatorLimit;
 
     deployMotorConfig.MotionMagic.MotionMagicCruiseVelocity = 300;
     deployMotorConfig.MotionMagic.MotionMagicAcceleration = 500;
