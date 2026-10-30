@@ -307,6 +307,7 @@ public final class Constants {
     public static double kDeployMotorUpPos = 0;
     public static double kDeployMotorDownPos = -7.8;
     public static double kIntakeMotorSpeed = 5200;
+    public static double kRollerMotorStatorLimit = 35;  //////////change ™™™¢∞¢∞£™£™∞¢£™™¢£¶§∞£•§∞¢§∞¥©˙π¶¥©©∂®§
 
     // Sim
     public static final Distance simIntakeWidth = Inches.of(27.5);
