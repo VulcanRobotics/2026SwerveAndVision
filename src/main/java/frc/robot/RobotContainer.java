@@ -341,6 +341,9 @@ public class RobotContainer {
 
     // Back drives the spindexer and kicker to un-jam
     operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
+    turretSubsystem.setDefaultCommand(
+        new ManualTurretJoystick(turretSubsystem, () -> operatorController.getLeftX()));
+
     // Feeds the Turret, can be pressed anytime. but ONLY PRESS AFTER TURRET IS READY
     operatorController.a().whileTrue(new FeedTurret(spindexerSubsystem));
     // Shoots, but the spindexer is currently broken so use "FeedTurret" to shoot
