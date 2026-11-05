@@ -25,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants.PassingTarget;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.HoodCommands.JoystickHood;
 import frc.robot.commands.IntakeCommands.EjectIntake;
 import frc.robot.commands.IntakeCommands.PeriodicShakeIntake;
 import frc.robot.commands.IntakeCommands.RetractIntake;
@@ -32,7 +33,6 @@ import frc.robot.commands.IntakeCommands.RunIntake;
 import frc.robot.commands.IntakeCommands.ShakeIntake;
 import frc.robot.commands.PresetShoot;
 import frc.robot.commands.ShooterCommands.ShooterUpToSpeed;
-import frc.robot.commands.SpindexerAndKickerCommands.BackDrive;
 import frc.robot.commands.SpindexerAndKickerCommands.FeedTurret;
 import frc.robot.commands.TargetPosition;
 import frc.robot.commands.TurretCommands.ManualTurretJoystick;
@@ -340,24 +340,28 @@ public class RobotContainer {
     // OPERATOR Controls: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     // Back drives the spindexer and kicker to un-jam
-    operatorController.y().whileTrue(new BackDrive(spindexerSubsystem, kickerSubsystem));
+    operatorController
+        .rightTrigger()
+        .whileTrue(new ShooterUpToSpeed(kickerSubsystem, shooterSubsystem));
+
     turretSubsystem.setDefaultCommand(
         new ManualTurretJoystick(turretSubsystem, () -> operatorController.getLeftX()));
-
+    operatorController.povUp().whileTrue(new JoystickHood(hoodSubsystem, -1));
+    operatorController.povDown().whileTrue(new JoystickHood(hoodSubsystem, 1));
     // Feeds the Turret, can be pressed anytime. but ONLY PRESS AFTER TURRET IS READY
     operatorController.a().whileTrue(new FeedTurret(spindexerSubsystem));
     // Shoots, but the spindexer is currently broken so use "FeedTurret" to shoot
-    operatorController
-        .rightTrigger()
-        .whileTrue(
-            new TargetPosition(
-                turretSubsystem,
-                shooterSubsystem,
-                kickerSubsystem,
-                hoodSubsystem,
-                drive,
-                operatorController,
-                new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
+    // operatorController
+    //     .rightTrigger()
+    //     .whileTrue(
+    //         new TargetPosition(
+    //             turretSubsystem,
+    //             shooterSubsystem,
+    //             kickerSubsystem,
+    //             hoodSubsystem,
+    //             drive,
+    //             operatorController,
+    //             new TargetingParameters(Constants.GetHubPosition(), Constants.shootingMap)));
 
     // Passes from anywhere on the field to the LEFT side
     operatorController

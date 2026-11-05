@@ -213,8 +213,8 @@ public final class Constants {
 
     public static final double turretMotorGearRatio = 36.0;
 
-    public static final double turretEncoder1ZeroPosition = -0.149 + 0.5; // -0.367 + 0.5;
-    public static final double turretEncoder2ZeroPosition = -0.393 + 0.5; // 0.145 + 0.5;
+    public static final double turretEncoder1ZeroPosition = -0.127 + 0.5; // -0.367 + 0.5;
+    public static final double turretEncoder2ZeroPosition = 0.489 + 0.5; // 0.145 + 0.5;
 
     public static final Angle minTurretAngle = Degrees.of(0);
     public static final Angle maxTurretAngle = Degrees.of(360);

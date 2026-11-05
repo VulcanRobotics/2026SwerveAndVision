@@ -21,6 +21,10 @@ public class HoodSubsystem extends SubsystemBase {
     Logger.processInputs("Hood", hoodInputs);
   }
 
+  public Angle GetHoodAngle() {
+    return io.GetHoodAngle();
+  }
+
   public void SetHoodSpeed(double speed) {
     io.SetHoodSpeed(speed);
   }

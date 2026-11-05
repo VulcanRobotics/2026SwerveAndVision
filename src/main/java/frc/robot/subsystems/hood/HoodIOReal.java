@@ -67,7 +67,7 @@ public class HoodIOReal implements HoodIO {
   @Override
   public boolean SetHoodAngle(Angle angle) {
     Angle currentAngle = GetHoodAngle();
-
+    System.out.println(angle);
     angle =
         Degrees.of(
             MathUtil.clamp(
@@ -83,6 +83,8 @@ public class HoodIOReal implements HoodIO {
         ControlType.kPosition);
 
     targetHoodAngle = angle;
+    System.out.println(targetHoodAngle);
+    System.out.println("--");
 
     return currentAngle.minus(angle).abs(Degrees) < Constants.Hood.hoodAngleThreshold.in(Degrees);
   }
